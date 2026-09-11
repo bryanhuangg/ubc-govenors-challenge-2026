@@ -17,5 +17,6 @@ src/govchallenge/   Python package (models, data loading, forecasting)
 data/raw/           Raw downloaded data (not committed)
 data/processed/     Cleaned data (not committed)
 notebooks/          Exploratory analysis
+references/         Papers and reading material
 tests/              Tests
 ```
