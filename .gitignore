@@ -10,12 +10,6 @@ build/
 # Jupyter
 .ipynb_checkpoints/
 
-# Data (keep folder structure, ignore contents)
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-
 # Env / IDE
 .env
 .vscode/
