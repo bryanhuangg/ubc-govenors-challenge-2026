@@ -8,4 +8,4 @@ See `data_sources.md` for the series inventory.
 
 ## Papers
 
-- (none yet)
+- ToTEM II: An Updated Version of the Bank of Canada’s Quarterly Projection Model. New Keynesian model that is the backbone of the Bank of Canada's economic theory, helps us understand what causes what.
