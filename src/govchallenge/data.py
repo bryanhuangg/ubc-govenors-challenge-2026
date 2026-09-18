@@ -68,3 +68,65 @@ def _num(v):
         return float(v)
     except (TypeError, ValueError):
         return None
+
+
+def statcan_vector(
+    *vectors: str, n: int = 2000, start: str | None = None
+) -> pd.DataFrame:
+    """Return one or more StatCan vectors (e.g. "v2062815") as a DataFrame.
+
+    Indexed by reference period. Vector IDs may be given with or without the
+    leading "v". Release timestamps are available via :func:`statcan_vector_meta`.
+    """
+    ids = [str(v).lower().lstrip("v") for v in vectors]
+    r = requests.post(
+        f"{STATCAN_WDS}/getDataFromVectorsAndLatestNPeriods",
+        json=[{"vectorId": int(i), "latestN": n} for i in ids],
+        timeout=90,
+    )
+    r.raise_for_status()
+    cols = {}
+    for item in r.json():
+        if item.get("status") != "SUCCESS":
+            continue
+        obj = item["object"]
+        vid = f"v{obj['vectorId']}"
+        points = obj.get("vectorDataPoint", [])
+        cols[vid] = pd.Series(
+            {pd.Timestamp(p["refPer"]): _num(p["value"]) for p in points}
+        )
+    df = pd.DataFrame(cols).sort_index()
+    if start:
+        df = df.loc[pd.Timestamp(start) :]
+    return df
+
+
+def statcan_vector_meta(vector: str) -> dict:
+    """Return WDS metadata for a single vector (title, frequency, PID, release time)."""
+    vid = str(vector).lower().lstrip("v")
+    r = requests.post(
+        f"{STATCAN_WDS}/getSeriesInfoFromVector",
+        json=[{"vectorId": int(vid)}],
+        timeout=60,
+    )
+    r.raise_for_status()
+    item = r.json()[0]
+    if item.get("status") != "SUCCESS":
+        return {}
+    return item.get("object", {})
+
+
+def statcan_last_release(vector: str) -> str | None:
+    """Return the release timestamp of a vector's most recent observation."""
+    vid = str(vector).lower().lstrip("v")
+    r = requests.post(
+        f"{STATCAN_WDS}/getDataFromVectorsAndLatestNPeriods",
+        json=[{"vectorId": int(vid), "latestN": 1}],
+        timeout=60,
+    )
+    r.raise_for_status()
+    item = r.json()[0]
+    if item.get("status") != "SUCCESS":
+        return None
+    points = item["object"].get("vectorDataPoint", [])
+    return points[-1].get("releaseTime") if points else None
