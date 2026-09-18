@@ -12,6 +12,8 @@ dependencies = [
     "numpy",
     "matplotlib",
     "requests",
+    "statsmodels",
+    "scipy",
 ]
 
 [project.optional-dependencies]
