@@ -32,10 +32,10 @@ Rules that came out of deliberate decisions, so do not undo them casually:
 - **Generated output never lives inside a package.** It goes under `reports/`.
 - **Notebooks do not prescribe an environment.** Teammates use different
   editors and kernels. At most, one line saying to `pip install -e ".[dev]"`.
-- **The shared `tests/backtesting/results_log.csv` is the team record.**
-  Scratch or notebook runs must pass a `log_path` elsewhere (a temp file is
-  fine). This is slated to change to one file per deliberate run under
-  `reports/`; until then, do not append junk to it.
+- **Backtest rows go to `reports/backtesting/results_log.csv`, gitignored.**
+  Nothing under `reports/` is committed, so runs never dirty the tree. The
+  plan is one file per deliberate run there, plus a helper that reads them
+  back into one table; until then the log is a scratch record, not the team's.
 - **`.gitkeep` only where a folder would otherwise be empty.** Remove it the
   moment the folder gets a real file.
 
@@ -79,8 +79,8 @@ There is no test suite. Use these, in increasing cost:
   (the null-simulation RNG is unseeded). When comparing backtester output
   before and after a change, drop `test_method == "monte_carlo"` rows.
 
-After any run, `git status` must be clean. Revert `results_log.csv` if an
-example wrote to it, and delete anything under `reports/`.
+After any run, `git status` must be clean. Delete anything under `reports/`
+that you do not mean to keep.
 
 ## Data-source gotchas
 

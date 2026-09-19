@@ -2,9 +2,9 @@
 
 Forecasts Total CPI 8 quarters ahead and backtests candidate specs against a
 fixed slate of naive benchmarks, logging every result to one running CSV
-(results_log.csv, in this folder). See README.md for usage.
+(reports/backtesting/results_log.csv, gitignored). See README.md for usage.
 
-This folder is the workspace: the manual, the shared results log, the worked
+This folder is the workspace: the README, the worked
 example and, soon, one file per candidate idea. The code lives in ``engine/``:
 
     engine/spec.py         ModelSpec - the strict, validated model contract

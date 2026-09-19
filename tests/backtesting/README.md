@@ -3,7 +3,7 @@
 A shared harness for backtesting candidate VAR/BVAR/SVAR/VARX specs against a
 fixed slate of naive benchmarks and the Bank's own MPR forecasts, forecasting
 **Total CPI 8 quarters ahead**. Every run appends to one CSV log
-([`results_log.csv`](results_log.csv)) — there's no pass/fail verdict, just
+(`reports/backtesting/results_log.csv`, gitignored) — there's no pass/fail verdict, just
 numbers for the team to filter and compare. This doc is the "how do I use it"
 companion to the code; see each module's docstring for implementation detail.
 
@@ -186,7 +186,7 @@ discard rows the others had already produced.
 
 ## 7. Reading the CSV log
 
-[`results_log.csv`](results_log.csv) columns:
+`results_log.csv` columns:
 
 | Column | Meaning |
 |---|---|
