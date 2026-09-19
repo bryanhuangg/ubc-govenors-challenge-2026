@@ -130,3 +130,16 @@ def statcan_last_release(vector: str) -> str | None:
         return None
     points = item["object"].get("vectorDataPoint", [])
     return points[-1].get("releaseTime") if points else None
+
+
+def valet_meta(series_id: str) -> dict:
+    """Return Valet's ``seriesDetails`` for one series (label, description).
+
+    Returns ``{}`` on any failure: metadata is a nicety, never worth failing a run.
+    """
+    try:
+        r = requests.get(f"{VALET}/series/{series_id}/json", timeout=30)
+        r.raise_for_status()
+        return r.json().get("seriesDetails", {})
+    except Exception:
+        return {}

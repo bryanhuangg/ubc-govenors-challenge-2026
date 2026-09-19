@@ -1,8 +1,8 @@
 # Variable EDA
 
-This folder is where candidate series get screened for the model. `screen.py`
-is the code; the rest of the folder holds what we run with it and what we
-decide to keep.
+This folder is where candidate series get screened for the model. The `eda`
+package is the code; the rest of the folder holds what we run with it and
+what we decide to keep.
 
 ```bash
 python -m eda valet FXUSDCAD --start 2000-01-01
@@ -17,6 +17,35 @@ var = screen.from_valet("CPI_TRIM", start="2000-01-01")
 result = screen.analyze(var, target_keys=["gdp_m", "unemp"])
 print(result["verdict"]["recommendation"])
 ```
+
+Screening many candidates? Fetch the targets once and reuse them:
+
+```python
+targets, skipped = screen.load_targets()          # the five default targets
+for var in candidates:
+    result = screen.analyze(var, targets=targets)
+    screen.save(result, f"tests/eda/reports/{var.slug}")
+```
+
+## Module map
+
+`screen.py` re-exports everything, so `from eda import screen` is all a
+notebook needs. Behind it:
+
+| Module | What it holds |
+|---|---|
+| `config.py` | every threshold and constant (seasonal strength cut-offs, correlation floors, red-flag limits) |
+| `variable.py` | the `Variable` dataclass; loaders from Valet, StatCan and CSV; the shortlist loader |
+| `series.py` | frequency inference and alignment; the named transforms |
+| `diagnostics.py` | coverage, moments, stationarity, seasonality, persistence, outliers, structural breaks |
+| `relationships.py` | lead/lag, Granger, rolling correlation, predictive regression, out-of-sample gain; redundancy and VIF |
+| `verdict.py` | transform choice heuristics and the keep/drop recommendation |
+| `analyze.py` | orchestration; `load_targets` for batch runs |
+| `figures.py` | the eight diagnostic charts |
+| `report.py` | `report.md` and `summary.json` |
+| `cli.py` | `python -m eda` |
+
+## Output
 
 Each run writes `reports/<slug>/` here with `report.md` (verdict first),
 `summary.json` (every number, for ranking candidates against each other) and
