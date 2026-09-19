@@ -29,7 +29,7 @@ for var in candidates:
 
 ## Module map
 
-`screen.py` re-exports everything, so `from eda import screen` is all a
+All code lives in `engine/`. `screen.py` re-exports everything, so `from eda import screen` is all a
 notebook needs. Behind it:
 
 | Module | What it holds |

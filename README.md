@@ -15,8 +15,8 @@ pip install -e ".[dev]"
 ```
 src/helpers/        Shared helpers: data fetchers, policy targets (panel builder later)
 tests/              Everything we run to evaluate things (no unit tests)
-  backtesting/      Model backtesting framework: candidates vs benchmarks (see its MANUAL.md)
-  eda/              Variable screening (screen.py) and its runs: shortlist, kept reports
+  backtesting/      Model backtesting framework (code in engine/): candidates vs benchmarks, see MANUAL.md
+  eda/              Variable screening package (code in engine/) and its runs: shortlist, kept reports
 data/raw/           Raw downloaded data
 data/processed/     Cleaned data
 notebooks/          Exploratory analysis
@@ -25,7 +25,7 @@ references/         Papers and reading material
 
 ## Variable EDA
 
-`python -m eda` (code in `tests/eda/screen.py`) works out whether a candidate series earns a slot in the
+`python -m eda` (code in `tests/eda/engine/`) works out whether a candidate series earns a slot in the
 model, and in what form. Point it at a variable and it reports data quality and
 publication lag, picks a transform, establishes the order of integration,
 checks seasonality and persistence, flags outliers and structural breaks,

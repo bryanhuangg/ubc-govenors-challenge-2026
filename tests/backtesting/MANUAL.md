@@ -253,15 +253,15 @@ print(total_models_tested())
 ## 9. Extending the framework
 
 Benchmarks, metrics, and test methods are each in their own name → function
-`Registry` (see [`registry.py`](registry.py)).
+`Registry` (see [`registry.py`](engine/registry.py)).
 
-**A new benchmark** (in [`benchmarks.py`](benchmarks.py)): write a
+**A new benchmark** (in [`benchmarks.py`](engine/benchmarks.py)): write a
 `fit(train_df, target, **params) -> FittedBenchmark` function (an object with
 `.forecast(horizon)`) and decorate it `@BENCHMARK_REGISTRY.register("name")`.
-`runner.py`/`backtesting.py` never need to change.
+`runner.py`/`rolling.py` never need to change.
 
 **A new metric**: write the function, then register it with
-`register_metric("NAME", fn, shape=...)` in [`metrics.py`](metrics.py) — the
+`register_metric("NAME", fn, shape=...)` in [`metrics.py`](engine/metrics.py) — the
 *shape* (declared once, at registration, not guessed by `runner.py`) decides
 how it's dispatched:
 
@@ -286,10 +286,10 @@ frozensets in `runner.py`, disconnected from the registry itself - a metric
 registered exactly per the documented pattern could still silently get the
 wrong row shape. Fixed by making the registration the one source of truth.)
 
-**A new test method** (in [`runner.py`](runner.py)): a
+**A new test method** (in [`runner.py`](engine/runner.py)): a
 `(spec, panel, RunConfig, data_range) -> list[dict]` function, registered
 `@TEST_METHOD_REGISTRY.register("name")`; use
-[`results_log.make_row`](results_log.py) to build each row.
+[`results_log.make_row`](engine/results_log.py) to build each row.
 
 Candidates for later, per the team's Backtesting Field Guide: block
 bootstrap confidence intervals, ablation/sensitivity analysis, an automatic
@@ -301,14 +301,14 @@ forecast, directional accuracy.
 
 | File | Role |
 |---|---|
-| [`spec.py`](spec.py) | `ModelSpec` — the strict, validated model contract |
-| [`config.py`](config.py) | `DataConfig` / `RunConfig` |
-| [`data_utils.py`](data_utils.py) | load/trim the input panel, compute `data_range` |
-| [`benchmarks.py`](benchmarks.py) | the 4 benchmark models |
-| [`metrics.py`](metrics.py) | RMSE/RMSFE, MASE, Diebold-Mariano |
-| [`backtesting.py`](backtesting.py) | rolling-window backtest with embargo |
-| [`monte_carlo.py`](monte_carlo.py) | Monte Carlo null-simulation test |
-| [`results_log.py`](results_log.py) | CSV schema + append/read/count helpers |
-| [`runner.py`](runner.py) | orchestrator (`run_model_tests`) |
-| [`registry.py`](registry.py) | generic registry used by the three extension points above |
+| [`spec.py`](engine/spec.py) | `ModelSpec` — the strict, validated model contract |
+| [`config.py`](engine/config.py) | `DataConfig` / `RunConfig` |
+| [`data_utils.py`](engine/data_utils.py) | load/trim the input panel, compute `data_range` |
+| [`benchmarks.py`](engine/benchmarks.py) | the 4 benchmark models |
+| [`metrics.py`](engine/metrics.py) | RMSE/RMSFE, MASE, Diebold-Mariano |
+| [`rolling.py`](engine/rolling.py) | rolling-window backtest with embargo |
+| [`monte_carlo.py`](engine/monte_carlo.py) | Monte Carlo null-simulation test |
+| [`results_log.py`](engine/results_log.py) | CSV schema + append/read/count helpers |
+| [`runner.py`](engine/runner.py) | orchestrator (`run_model_tests`) |
+| [`registry.py`](engine/registry.py) | generic registry used by the three extension points above |
 | [`examples/example_var_model.py`](examples/example_var_model.py) | worked example, runnable standalone |

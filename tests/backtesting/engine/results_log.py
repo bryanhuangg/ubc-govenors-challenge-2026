@@ -18,7 +18,7 @@ import pandas as pd
 
 _UNSET = object()
 
-DEFAULT_LOG_PATH = Path(__file__).resolve().parent / "results_log.csv"
+DEFAULT_LOG_PATH = Path(__file__).resolve().parents[1] / "results_log.csv"  # tests/backtesting/results_log.csv
 
 CSV_COLUMNS = [
     "model_id",

@@ -1,6 +1,6 @@
 """Orchestrator: ModelSpec + DataConfig + RunConfig -> CSV rows.
 
-Ties together data_utils (load/trim the panel), backtesting.py and
+Ties together data_utils (load/trim the panel), rolling.py and
 monte_carlo.py (produce raw forecast errors), metrics.py (turn errors into
 numbers), and results_log.py (write/read the running CSV log). Test methods
 and metrics are looked up in TEST_METHOD_REGISTRY / METRIC_REGISTRY - a
@@ -42,8 +42,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .backtesting import BacktestResult, run_rolling_backtest
-from .backtesting import TEST_METHOD_NAME as ROLLING_BACKTEST
+from .rolling import BacktestResult, run_rolling_backtest
+from .rolling import TEST_METHOD_NAME as ROLLING_BACKTEST
 from .benchmarks import BENCHMARK_REGISTRY
 from .config import DataConfig, RunConfig
 from .data_utils import data_range_quarters, load_panel
