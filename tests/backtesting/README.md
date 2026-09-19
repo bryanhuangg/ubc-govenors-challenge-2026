@@ -7,6 +7,14 @@ fixed slate of naive benchmarks and the Bank's own MPR forecasts, forecasting
 numbers for the team to filter and compare. This doc is the "how do I use it"
 companion to the code; see each module's docstring for implementation detail.
 
+## 0. Does it work?
+
+Open [`examples/backtesting_smoke_test.ipynb`](examples/backtesting_smoke_test.ipynb)
+and run it top to bottom. It backtests the worked example on synthetic data and on
+a real CPI / policy-rate panel, writing to a scratch log rather than the shared one.
+[`examples/example_var_model.py`](examples/example_var_model.py) is the same run as
+a script.
+
 ## 1. Setup
 
 From the repo root, with the project's `.venv` active:

@@ -44,6 +44,7 @@ notebook needs. Behind it:
 | `figures.py` | the eight diagnostic charts |
 | `report.py` | `report.md` and `summary.json` |
 | `../cli.py` | `python -m eda` (sits beside `screen.py`, outside engine/) |
+| `../examples/` | `eda_smoke_test.ipynb`: runs every part once, end to end |
 
 ## Output
 
