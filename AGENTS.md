@@ -13,7 +13,7 @@ src/helpers/          shared library: data fetchers (Valet, StatCan, FRED), poli
 tests/                everything we RUN to evaluate things. Not unit tests.
   backtesting/        model testing framework: candidates vs benchmarks
   eda/                variable screening: does a series earn a slot in the model
-reports/              generated output, gitignored (reports/eda/<slug>/ from the screener)
+reports/              generated output, gitignored except its README (reports/eda/<slug>/ from the screener)
 notebooks/examples/   two smoke-test notebooks, one per package
 data/raw/             downloaded inputs (StatCan cache); created on demand and NOT gitignored, so commit only what you mean to
 references/           papers and the data-source inventory

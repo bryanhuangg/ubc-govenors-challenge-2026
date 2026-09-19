@@ -21,7 +21,7 @@ notebooks/          Exploratory analysis; examples/ holds the two smoke-test not
 data/processed/     Cleaned data
 notebooks/          Exploratory analysis
 references/         Papers and reading material
-reports/            Generated output, gitignored: eda/<slug>/ from the screener
+reports/            Generated output (gitignored except its README): eda/<slug>/ from the screener
 ```
 
 ## Variable EDA
