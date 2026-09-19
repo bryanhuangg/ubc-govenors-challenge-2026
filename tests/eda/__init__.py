@@ -22,8 +22,8 @@ Batch (fetch the targets once, screen many candidates)::
         screen.save(screen.analyze(var, targets=targets), f"tests/eda/reports/{var.slug}")
 """
 
-from .engine import screen  # noqa: F401
-from .engine.screen import (  # noqa: F401
+from . import screen  # noqa: F401
+from .screen import (  # noqa: F401
     TargetSeries,
     Variable,
     analyze,

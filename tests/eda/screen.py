@@ -2,7 +2,7 @@
 what form?
 
 This module is the public face of the ``eda`` package. The work is split
-across the modules below; import from here and you need not care which.
+across the ``engine/`` modules below; import from here and you need not care which.
 
     variable       Variable dataclass; loaders from Valet, StatCan, CSV; shortlist
     series         frequency inference and alignment; the named transforms
@@ -14,7 +14,7 @@ across the modules below; import from here and you need not care which.
     analyze        orchestration; load_targets for batch runs
     figures        the eight diagnostic charts
     report         report.md and summary.json
-    cli            python -m eda
+    cli            python -m eda  (beside this file, outside engine/)
     config         every threshold and constant, in one place
 
 Command line
@@ -40,10 +40,10 @@ Batch
 
 from __future__ import annotations
 
-from .analyze import TargetSeries, analyze, load_targets
+from .engine.analyze import TargetSeries, analyze, load_targets
 from .cli import build_parser, main
-from .config import BREAK_DATES, REPO, SUBSAMPLES
-from .diagnostics import (
+from .engine.config import BREAK_DATES, REPO, SUBSAMPLES
+from .engine.diagnostics import (
     coverage,
     describe,
     describe_subsamples,
@@ -54,8 +54,8 @@ from .diagnostics import (
     stationarity,
     structural_breaks,
 )
-from .figures import make_figures
-from .relationships import (
+from .engine.figures import make_figures
+from .engine.relationships import (
     cross_correlation,
     granger,
     oos_gain,
@@ -64,16 +64,16 @@ from .relationships import (
     relate,
     rolling_correlation,
 )
-from .report import save, write_report
-from .series import (
+from .engine.report import save, write_report
+from .engine.series import (
     TRANSFORM_LABELS,
     align_frequency,
     infer_frequency,
     transform,
     transform_panel,
 )
-from .variable import Variable, from_csv, from_statcan, from_valet, load_shortlist
-from .verdict import PRESENTATION_CONVENTION, build_verdict, choose_transform
+from .engine.variable import Variable, from_csv, from_statcan, from_valet, load_shortlist
+from .engine.verdict import PRESENTATION_CONVENTION, build_verdict, choose_transform
 
 __all__ = [
     "REPO", "BREAK_DATES", "SUBSAMPLES",

@@ -29,7 +29,7 @@ for var in candidates:
 
 ## Module map
 
-All code lives in `engine/`. `screen.py` re-exports everything, so `from eda import screen` is all a
+`screen.py` is the public face and `cli.py` the command line; the work happens in `engine/`. `from eda import screen` is all a
 notebook needs. Behind it:
 
 | Module | What it holds |
@@ -43,7 +43,7 @@ notebook needs. Behind it:
 | `analyze.py` | orchestration; `load_targets` for batch runs |
 | `figures.py` | the eight diagnostic charts |
 | `report.py` | `report.md` and `summary.json` |
-| `cli.py` | `python -m eda` |
+| `../cli.py` | `python -m eda` (sits beside `screen.py`, outside engine/) |
 
 ## Output
 

@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from .analyze import _say, analyze
-from .config import REPO
-from .report import save
-from .variable import from_csv, from_statcan, from_valet, load_shortlist
+from .engine.analyze import _say, analyze
+from .engine.config import REPO
+from .engine.report import save
+from .engine.variable import from_csv, from_statcan, from_valet, load_shortlist
 
 
 def _print_verdict(result: dict) -> None:
