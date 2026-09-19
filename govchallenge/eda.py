@@ -1882,7 +1882,7 @@ def build_parser():
         s.add_argument("--shortlist", default=None,
                        help="wide CSV or JSON spec list of variables already selected")
         s.add_argument("--out", default=None,
-                       help="output directory (default: reports/eda/<slug>)")
+                       help="output directory (default: tests/eda/reports/<slug>)")
         s.add_argument("--no-figures", action="store_true", help="skip chart generation")
         s.add_argument("--quiet", action="store_true", help="suppress progress output")
 
@@ -1936,7 +1936,7 @@ def main(argv: list[str] | None = None) -> int:
                      horizons=horizons, shortlist=shortlist, units=args.units,
                      verbose=verbose)
 
-    outdir = Path(args.out) if args.out else REPO / "reports" / "eda" / var.slug
+    outdir = Path(args.out) if args.out else REPO / "tests" / "eda" / "reports" / var.slug
     paths = save(result, outdir, figures=not args.no_figures)
 
     _print_verdict(result)

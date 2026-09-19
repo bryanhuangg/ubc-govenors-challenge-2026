@@ -1,0 +1,28 @@
+# Variable EDA runs
+
+This folder is where candidate series get screened for the model. The code
+lives in `govchallenge/eda.py`; this folder holds what we run with it and
+what we decide to keep.
+
+```bash
+python -m govchallenge.eda valet FXUSDCAD --start 2000-01-01
+python -m govchallenge.eda statcan v65201210 --targets cpi,rate
+python -m govchallenge.eda --list-targets
+```
+
+Each run writes `reports/<slug>/` here with `report.md` (verdict first),
+`summary.json` (every number, for ranking candidates against each other) and
+`figures/`. That folder is gitignored, so scratch runs cost nothing. To keep a
+report the team should see, add it deliberately:
+
+```bash
+git add -f tests/eda/reports/<slug>/report.md tests/eda/reports/<slug>/summary.json
+```
+
+What belongs in this folder over time:
+
+- `shortlist.csv` or `shortlist.json` — the variables already picked, so new
+  candidates can be checked for redundancy with `--shortlist`.
+- Run scripts that screen a whole block of candidates in one go and rank them
+  by the numbers in `summary.json`.
+- Reports we chose to keep.

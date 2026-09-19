@@ -24,8 +24,8 @@ from .registry import Registry
 BENCHMARK_REGISTRY: Registry = Registry("benchmark")
 
 # data/raw/boc_mpr_forecasts.csv, relative to this file
-# (backtesting/benchmarks.py -> repo root is 1 parent up).
-DEFAULT_MPR_PATH = Path(__file__).resolve().parents[1] / "data" / "raw" / "boc_mpr_forecasts.csv"
+# (tests/backtesting/benchmarks.py -> repo root is 2 parents up).
+DEFAULT_MPR_PATH = Path(__file__).resolve().parents[2] / "data" / "raw" / "boc_mpr_forecasts.csv"
 
 
 class BenchmarkDataUnavailable(RuntimeError):

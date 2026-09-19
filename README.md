@@ -13,9 +13,10 @@ pip install -e ".[dev]"
 ## Layout
 
 ```
-govchallenge/       Modelling code: data loading, targets, variable EDA, forecasting models
-backtesting/        Backtesting framework: evaluates candidate models against benchmarks (see MANUAL.md)
-tests/              Unit tests (pytest)
+govchallenge/       Library code: data loading, targets, variable EDA, forecasting models
+tests/              Everything we run to evaluate things (no unit tests)
+  backtesting/      Model backtesting framework: candidates vs benchmarks (see its MANUAL.md)
+  eda/              Variable screening runs: shortlist, scripts, kept reports
 data/raw/           Raw downloaded data
 data/processed/     Cleaned data
 notebooks/          Exploratory analysis
@@ -38,7 +39,7 @@ python -m govchallenge.eda csv data/raw/x.csv --column starts --date-col REF_DAT
 python -m govchallenge.eda --list-targets
 ```
 
-Each run writes `reports/eda/<slug>/` containing `report.md` (verdict first),
+Each run writes `tests/eda/reports/<slug>/` containing `report.md` (verdict first),
 `summary.json` (every number, for ranking variables against each other) and
 `figures/`. That directory is gitignored — commit a report only when you mean to.
 
@@ -82,5 +83,5 @@ from govchallenge import eda
 var = eda.from_valet("CPI_TRIM", start="2000-01-01")
 result = eda.analyze(var, target_keys=["gdp_m", "unemp"])
 print(result["verdict"]["recommendation"])
-eda.save(result, "reports/eda/cpi-trim")
+eda.save(result, "tests/eda/reports/cpi-trim")
 ```
