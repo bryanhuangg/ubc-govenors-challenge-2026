@@ -24,7 +24,7 @@ Screening many candidates? Fetch the targets once and reuse them:
 targets, skipped = screen.load_targets()          # the five default targets
 for var in candidates:
     result = screen.analyze(var, targets=targets)
-    screen.save(result, f"tests/eda/reports/{var.slug}")
+    screen.save(result, f"reports/eda/{var.slug}")
 ```
 
 ## Module map
@@ -48,13 +48,13 @@ notebook needs. Behind it:
 
 ## Output
 
-Each run writes `reports/<slug>/` here with `report.md` (verdict first),
+Each run writes `reports/eda/<slug>/` at the repo root with `report.md` (verdict first),
 `summary.json` (every number, for ranking candidates against each other) and
 `figures/`. That folder is gitignored, so scratch runs cost nothing. To keep a
 report the team should see, add it deliberately:
 
 ```bash
-git add -f tests/eda/reports/<slug>/report.md tests/eda/reports/<slug>/summary.json
+git add -f reports/eda/<slug>/report.md reports/eda/<slug>/summary.json
 ```
 
 What belongs in this folder over time:

@@ -17,4 +17,4 @@ build/
 .DS_Store
 
 # Generated EDA output
-tests/eda/reports/
+reports/

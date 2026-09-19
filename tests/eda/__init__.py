@@ -1,7 +1,7 @@
 """Variable screening: does a candidate series earn a slot in the model?
 
-This folder is the workspace: this README, the gitignored ``reports/`` the
-screener writes into, and the team's shortlist once it exists. The code lives
+This folder is the workspace: this README and, once it exists, the team's shortlist.
+Reports go to ``reports/eda/`` at the repo root (gitignored). The code lives
 in ``engine/``; ``screen`` re-exports its whole public API.
 
 Command line::
@@ -19,7 +19,7 @@ Batch (fetch the targets once, screen many candidates)::
 
     targets, _ = screen.load_targets()
     for var in candidates:
-        screen.save(screen.analyze(var, targets=targets), f"tests/eda/reports/{var.slug}")
+        screen.save(screen.analyze(var, targets=targets), f"reports/eda/{var.slug}")
 """
 
 from . import screen  # noqa: F401

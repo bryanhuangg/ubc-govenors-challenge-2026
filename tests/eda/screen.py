@@ -35,7 +35,7 @@ Batch
     targets, skipped = screen.load_targets(["cpi", "rate"])
     for var in candidates:
         result = screen.analyze(var, targets=targets)
-        screen.save(result, f"tests/eda/reports/{var.slug}")
+        screen.save(result, f"reports/eda/{var.slug}")
 """
 
 from __future__ import annotations

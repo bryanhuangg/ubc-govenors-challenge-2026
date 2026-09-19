@@ -21,6 +21,7 @@ notebooks/          Exploratory analysis; examples/ holds the two smoke-test not
 data/processed/     Cleaned data
 notebooks/          Exploratory analysis
 references/         Papers and reading material
+reports/            Generated output, gitignored: eda/<slug>/ from the screener
 ```
 
 ## Variable EDA
@@ -39,7 +40,7 @@ python -m eda csv data/raw/x.csv --column starts --date-col REF_DATE
 python -m eda --list-targets
 ```
 
-Each run writes `tests/eda/reports/<slug>/` containing `report.md` (verdict first),
+Each run writes `reports/eda/<slug>/` containing `report.md` (verdict first),
 `summary.json` (every number, for ranking variables against each other) and
 `figures/`. That directory is gitignored — commit a report only when you mean to.
 
@@ -83,5 +84,5 @@ from eda import screen
 var = screen.from_valet("CPI_TRIM", start="2000-01-01")
 result = screen.analyze(var, target_keys=["gdp_m", "unemp"])
 print(result["verdict"]["recommendation"])
-screen.save(result, "tests/eda/reports/cpi-trim")
+screen.save(result, "reports/eda/cpi-trim")
 ```
