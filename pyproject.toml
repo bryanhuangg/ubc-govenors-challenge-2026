@@ -23,4 +23,7 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["dev"]

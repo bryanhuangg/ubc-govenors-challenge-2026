@@ -19,6 +19,10 @@ This installs `statsmodels` and `scipy` (added for this framework — AR/VAR
 fitting and the Diebold-Mariano test's Newey-West variance) alongside the
 existing `pandas`/`numpy`/`matplotlib`/`requests`.
 
+It also registers `model_testing_framework` (this folder) as an importable
+package, so `from model_testing_framework import ...` works from any working
+directory - there is no need to `cd tests/` first.
+
 ## 2. Preparing the input panel
 
 The framework does **not** fetch or clean raw StatCan/Valet data — that's a

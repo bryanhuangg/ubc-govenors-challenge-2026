@@ -5,21 +5,28 @@ Bank of Canada Governor's Challenge — UBC team repository.
 ## Setup
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+python -m venv .venv          # Windows: py -3.12 -m venv .venv
+source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 ```
 
 ## Layout
 
 ```
-src/govchallenge/   Python package (models, data loading, forecasting)
+src/govchallenge/   Modelling code: data loading, targets, variable EDA, forecasting models
+tests/              Backtesting: model_testing_framework/ evaluates candidate models
+                    against benchmarks and the MPR (see its MANUAL.md)
+dev/                Developer checks: pytest unit tests for the package (run `pytest`)
 data/raw/           Raw downloaded data
 data/processed/     Cleaned data
 notebooks/          Exploratory analysis
 references/         Papers and reading material
-tests/              Tests
 ```
+
+`tests/` means model evaluation, not unit tests. Anything that scores a
+forecasting model against benchmarks lives there and is installed as the
+`model_testing_framework` package. Unit tests for library code go in `dev/`
+and are optional; `pytest` is configured to look there.
 
 ## Variable EDA
 

@@ -371,7 +371,7 @@ def test_analyze_and_save_offline(tmp_path, random_walk):
     for fig in paths["figures"]:
         assert (tmp_path / fig).exists()
 
-    report = paths["report"].read_text()
+    report = paths["report"].read_text(encoding="utf-8")
     for heading in ("## Verdict", "## 3. Stationarity", "## 9. Redundancy"):
         assert heading in report
 
@@ -380,7 +380,7 @@ def test_summary_json_is_serialisable(tmp_path, random_walk):
     var = eda.Variable(name="Synthetic", series=random_walk, source="synthetic")
     result = eda.analyze(var, target_keys=[], verbose=False)
     paths = eda.save(result, tmp_path, figures=False)
-    loaded = json.loads(paths["summary"].read_text())
+    loaded = json.loads(paths["summary"].read_text(encoding="utf-8"))
     assert "verdict" in loaded
     # Cached pandas objects are stripped rather than crashing the encoder.
     assert "_panel" not in loaded

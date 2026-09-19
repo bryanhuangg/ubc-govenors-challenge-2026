@@ -11,7 +11,8 @@ Run with (repo venv active, `pip install -e ".[dev]"` already done):
 
     python -m model_testing_framework.examples.example_var_model
 
-from inside tests/.
+from the repo root or any other directory: the editable install registers
+`model_testing_framework` as a package (tests/ is the backtesting source root).
 """
 
 from __future__ import annotations
