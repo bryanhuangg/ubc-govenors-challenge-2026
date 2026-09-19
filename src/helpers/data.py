@@ -2,7 +2,7 @@
 
 Usage
 -----
-    from govchallenge import data
+    from helpers import data
     rate = data.valet("V39079", start="2015-01-01")       # overnight target
     cpi  = data.statcan_table("18-10-0004-01")             # full CPI table
 """

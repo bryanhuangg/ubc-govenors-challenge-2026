@@ -11,15 +11,15 @@ targets, and checks redundancy against variables already on the shortlist.
 
 Command line
 ------------
-    python -m govchallenge.eda valet V39079 --start 2000-01-01
-    python -m govchallenge.eda statcan v65201210 --targets cpi,rate
-    python -m govchallenge.eda csv data/raw/x.csv --column starts --date-col REF_DATE
+    python -m eda valet V39079 --start 2000-01-01
+    python -m eda statcan v65201210 --targets cpi,rate
+    python -m eda csv data/raw/x.csv --column starts --date-col REF_DATE
 
 Python
 ------
-    from govchallenge import eda
-    var = eda.from_valet("FXUSDCAD", start="2000-01-01")
-    result = eda.analyze(var)
+    from eda import screen
+    var = screen.from_valet("FXUSDCAD", start="2000-01-01")
+    result = screen.analyze(var)
     print(result["verdict"]["recommended_transform"])
 """
 
@@ -36,7 +36,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import data
+from helpers import data
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -1274,7 +1274,7 @@ def analyze(var: Variable, target_keys: list[str] | None = None,
             shortlist: pd.DataFrame | None = None, units: str = "auto",
             verbose: bool = True) -> dict:
     """Run every block and return one nested result dictionary."""
-    from . import targets as tg
+    from helpers import targets as tg
 
     horizons = horizons or [1, 3, 6, 12]
     s = var.series.dropna().sort_index()
@@ -1841,14 +1841,14 @@ def build_parser():
     import argparse
 
     p = argparse.ArgumentParser(
-        prog="python -m govchallenge.eda",
+        prog="python -m eda",
         description="Exploratory data analysis for one candidate macro variable.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""examples:
-  python -m govchallenge.eda valet FXUSDCAD --start 2000-01-01
-  python -m govchallenge.eda statcan v65201210 --targets cpi,rate
-  python -m govchallenge.eda csv data/raw/x.csv --column starts --date-col REF_DATE
-  python -m govchallenge.eda valet CPI_TRIM --shortlist shortlist.json
+  python -m eda valet FXUSDCAD --start 2000-01-01
+  python -m eda statcan v65201210 --targets cpi,rate
+  python -m eda csv data/raw/x.csv --column starts --date-col REF_DATE
+  python -m eda valet CPI_TRIM --shortlist shortlist.json
 """,
     )
     sub = p.add_subparsers(dest="kind", required=False)
@@ -1891,7 +1891,7 @@ def build_parser():
 
 
 def main(argv: list[str] | None = None) -> int:
-    from . import targets as tg
+    from helpers import targets as tg
 
     parser = build_parser()
     args = parser.parse_args(argv)

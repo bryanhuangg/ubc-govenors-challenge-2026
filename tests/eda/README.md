@@ -1,13 +1,21 @@
-# Variable EDA runs
+# Variable EDA
 
-This folder is where candidate series get screened for the model. The code
-lives in `src/govchallenge/eda.py`; this folder holds what we run with it and
-what we decide to keep.
+This folder is where candidate series get screened for the model. `screen.py`
+is the code; the rest of the folder holds what we run with it and what we
+decide to keep.
 
 ```bash
-python -m govchallenge.eda valet FXUSDCAD --start 2000-01-01
-python -m govchallenge.eda statcan v65201210 --targets cpi,rate
-python -m govchallenge.eda --list-targets
+python -m eda valet FXUSDCAD --start 2000-01-01
+python -m eda statcan v65201210 --targets cpi,rate
+python -m eda --list-targets
+```
+
+```python
+from eda import screen
+
+var = screen.from_valet("CPI_TRIM", start="2000-01-01")
+result = screen.analyze(var, target_keys=["gdp_m", "unemp"])
+print(result["verdict"]["recommendation"])
 ```
 
 Each run writes `reports/<slug>/` here with `report.md` (verdict first),

@@ -22,5 +22,5 @@ dev = [
 ]
 
 [tool.setuptools]
-packages = ["govchallenge", "backtesting", "backtesting.examples"]
-package-dir = {"" = "src", "backtesting" = "tests/backtesting"}
+packages = ["helpers", "backtesting", "backtesting.examples", "eda"]
+package-dir = {"" = "src", "backtesting" = "tests/backtesting", "eda" = "tests/eda"}
