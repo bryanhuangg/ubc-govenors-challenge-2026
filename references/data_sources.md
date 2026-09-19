@@ -57,7 +57,7 @@ Official starting points:
   should be framed relative to it.
 - Verify IDs against the source before relying on them; a few Valet series
   names change over time.
-- The IDs used as EDA targets in `src/govchallenge/targets.py` were checked
+- The IDs used as EDA targets in `src/helpers/targets.py` were checked
   against the live APIs on 2026-09-18: Valet `STATIC_TOTALCPICHANGE`,
   `CPI_TRIM`, `CPI_MEDIAN`, `V39079`; StatCan vectors `v65201210` (monthly real
   GDP, 36-10-0434-01), `v62305752` (quarterly real GDP, 36-10-0104-01),
@@ -65,7 +65,7 @@ Official starting points:
   18-10-0004-01).
 - Watch out for series that are already rates. Valet's `CPI_TRIM` and
   `STATIC_TOTALCPICHANGE` are y/y percentage changes, not indices, so they must
-  be differenced rather than grown. `govchallenge.eda` infers this from the
+  be differenced rather than grown. `python -m eda` infers this from the
   values and reports it; `--units` overrides it.
 - Valet's `FXUSDCAD` only starts in 2017. For a longer USD/CAD history you need
   the retired `IEXE0101` series.

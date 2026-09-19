@@ -19,8 +19,8 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "jupyter",
-    "pytest",
 ]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["helpers", "backtesting", "backtesting.engine", "backtesting.examples", "eda", "eda.engine"]
+package-dir = {"" = "src", "backtesting" = "tests/backtesting", "eda" = "tests/eda"}

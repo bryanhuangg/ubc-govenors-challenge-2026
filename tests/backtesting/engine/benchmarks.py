@@ -2,7 +2,7 @@
 
 Each benchmark exposes the same `fit(train_df, target, **params) ->
 FittedBenchmark` / `FittedBenchmark.forecast(horizon)` shape as a candidate
-ModelSpec's `fit`/`FittedModel` (see spec.py), so backtesting.py and
+ModelSpec's `fit`/`FittedModel` (see spec.py), so rolling.py and
 monte_carlo.py can treat the two identically. Registered in
 BENCHMARK_REGISTRY under the name the CSV log's `benchmark` column uses -
 adding a new benchmark later means writing a `fit` function and decorating it
@@ -24,8 +24,8 @@ from .registry import Registry
 BENCHMARK_REGISTRY: Registry = Registry("benchmark")
 
 # data/raw/boc_mpr_forecasts.csv, relative to this file
-# (tests/model_testing_framework/benchmarks.py -> repo root is 2 parents up).
-DEFAULT_MPR_PATH = Path(__file__).resolve().parents[2] / "data" / "raw" / "boc_mpr_forecasts.csv"
+# (tests/backtesting/engine/benchmarks.py -> repo root is 3 parents up).
+DEFAULT_MPR_PATH = Path(__file__).resolve().parents[3] / "data" / "raw" / "boc_mpr_forecasts.csv"
 
 
 class BenchmarkDataUnavailable(RuntimeError):
@@ -146,7 +146,7 @@ class _BoCMPRFitted:
     def forecast(self, horizon: int) -> np.ndarray:
         # h <= embargo would mean "before the true forecast origin", which an
         # MPR forecast never covers - that portion is exactly what
-        # backtesting.py's raw_forecast[embargo:] slice discards, so only the
+        # rolling.py's raw_forecast[embargo:] slice discards, so only the
         # h > embargo portion (the real, re-keyed MPR horizons) needs to
         # actually be present.
         missing = [h for h in range(self.embargo + 1, horizon + 1) if h not in self.forecasts]
@@ -163,7 +163,7 @@ def _load_mpr_table(path: str) -> pd.DataFrame:
     """Load & cache data/raw/boc_mpr_forecasts.csv.
 
     Expected schema: columns `origin_date`, `horizon`, `forecast_value`. See
-    MANUAL.md for how the team should populate this file. Missing file is not
+    README.md for how the team should populate this file. Missing file is not
     an error here - fit_boc_mpr turns an empty table into per-origin
     BenchmarkDataUnavailable errors, which the runner logs as skips.
     """
@@ -186,7 +186,7 @@ def fit_boc_mpr(
     # shifting forward, then re-key the looked-up {horizon: value} dict by
     # +embargo so `.forecast(h)` still means "h steps after train_end" - the
     # same convention every other benchmark/model follows, which is what lets
-    # backtesting.py's uniform forecast(embargo + max_h)[embargo:] slicing
+    # rolling.py's uniform forecast(embargo + max_h)[embargo:] slicing
     # work here too with no special-casing.
     origin_date = pd.Timestamp(train.index[-1]) + pd.DateOffset(months=3 * embargo)
     table = _load_mpr_table(str(mpr_path))

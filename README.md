@@ -13,17 +13,20 @@ pip install -e ".[dev]"
 ## Layout
 
 ```
-src/govchallenge/   Python package (models, data loading, forecasting)
-data/raw/           Raw downloaded data
+src/helpers/        Shared helpers: data fetchers, policy targets (panel builder later)
+tests/              Everything we run to evaluate things (no unit tests)
+  backtesting/      Model backtesting framework (code in engine/): candidates vs benchmarks, see README.md
+  eda/              Variable screening package (code in engine/) and its runs: shortlist, kept reports
+notebooks/          Exploratory analysis; examples/ holds the two smoke-test notebooks
 data/processed/     Cleaned data
 notebooks/          Exploratory analysis
 references/         Papers and reading material
-tests/              Tests
+reports/            Generated output (gitignored except its README): eda/<slug>/ from the screener
 ```
 
 ## Variable EDA
 
-`govchallenge.eda` works out whether a candidate series earns a slot in the
+`python -m eda` (code in `tests/eda/engine/`) works out whether a candidate series earns a slot in the
 model, and in what form. Point it at a variable and it reports data quality and
 publication lag, picks a transform, establishes the order of integration,
 checks seasonality and persistence, flags outliers and structural breaks,
@@ -31,10 +34,10 @@ measures lead/lag and out-of-sample predictive power against the policy
 targets, and checks redundancy against variables already shortlisted.
 
 ```bash
-python -m govchallenge.eda valet FXUSDCAD --start 2000-01-01
-python -m govchallenge.eda statcan v65201210 --targets cpi,rate
-python -m govchallenge.eda csv data/raw/x.csv --column starts --date-col REF_DATE
-python -m govchallenge.eda --list-targets
+python -m eda valet FXUSDCAD --start 2000-01-01
+python -m eda statcan v65201210 --targets cpi,rate
+python -m eda csv data/raw/x.csv --column starts --date-col REF_DATE
+python -m eda --list-targets
 ```
 
 Each run writes `reports/eda/<slug>/` containing `report.md` (verdict first),
@@ -76,10 +79,10 @@ export FRED_API_KEY=your_key_here   # https://fredaccount.stlouisfed.org/apikeys
 ### Python API
 
 ```python
-from govchallenge import eda
+from eda import screen
 
-var = eda.from_valet("CPI_TRIM", start="2000-01-01")
-result = eda.analyze(var, target_keys=["gdp_m", "unemp"])
+var = screen.from_valet("CPI_TRIM", start="2000-01-01")
+result = screen.analyze(var, target_keys=["gdp_m", "unemp"])
 print(result["verdict"]["recommendation"])
-eda.save(result, "reports/eda/cpi-trim")
+screen.save(result, "reports/eda/cpi-trim")
 ```

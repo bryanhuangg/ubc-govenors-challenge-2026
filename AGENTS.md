@@ -1,0 +1,126 @@
+# Working in this repo
+
+UBC team code for the Bank of Canada Governor's Challenge 2026. We forecast
+Canadian CPI, CPI-trim, GDP growth, unemployment and the policy rate, and
+present a policy recommendation against the Bank's own Monetary Policy Report.
+This file is for anyone, human or agent, changing the code. `README.md` is
+for using it.
+
+## Layout and what the names mean
+
+```
+src/helpers/          shared library: data fetchers (Valet, StatCan, FRED), policy targets
+tests/                everything we RUN to evaluate things. Not unit tests.
+  backtesting/        model testing framework: candidates vs benchmarks
+  eda/                variable screening: does a series earn a slot in the model
+reports/              generated output, gitignored except its README (reports/eda/<slug>/ from the screener)
+notebooks/examples/   two smoke-test notebooks, one per package
+data/raw/             downloaded inputs (StatCan cache); created on demand and NOT gitignored, so commit only what you mean to
+references/           papers and the data-source inventory
+```
+
+Rules that came out of deliberate decisions, so do not undo them casually:
+
+- **`tests/` means evaluation, not software tests.** There are no pytest unit
+  tests and we are not adding any. Correctness is checked with golden runs
+  (below) and the smoke-test notebooks.
+- **Each evaluation package keeps its code in `engine/`** and only workspace
+  files at the top level. Public faces stay outside `engine/`: `tests/eda/screen.py`
+  and `cli.py`; for backtesting the package `__init__.py` is the facade.
+  Import from the package, never from `engine` directly.
+- **Every folder guide is `README.md`.** No `MANUAL.md`, `GUIDE.md`, or similar.
+- **Generated output never lives inside a package.** It goes under `reports/`.
+- **Notebooks do not prescribe an environment.** Teammates use different
+  editors and kernels. At most, one line saying to `pip install -e ".[dev]"`.
+- **Backtest rows go to `reports/backtesting/results_log.csv`, gitignored.**
+  Nothing under `reports/` is committed, so runs never dirty the tree. The
+  plan is one file per deliberate run there, plus a helper that reads them
+  back into one table; until then the log is a scratch record, not the team's.
+- **`.gitkeep` only where a folder would otherwise be empty.** Remove it the
+  moment the folder gets a real file.
+
+## Packaging
+
+`pyproject.toml` lists packages explicitly with a `package-dir` mapping:
+`helpers` from `src/`, `backtesting` from `tests/backtesting`, `eda` from
+`tests/eda`, plus their `engine` and `examples` subpackages. After
+`pip install -e ".[dev]"` all three import from any directory. **Adding a
+subpackage means adding it to that list.** Reinstall after any folder move.
+
+## Things that silently break when files move
+
+Python imports survive moves because the code uses relative imports. These do not:
+
+1. **Computed repo paths.** `helpers/data.py` (`RAW`), `eda/engine/config.py`
+   (`REPO`), `backtesting/engine/benchmarks.py` (`DEFAULT_MPR_PATH`) and
+   `backtesting/engine/results_log.py` (`DEFAULT_LOG_PATH`) count `parents[N]`
+   from their own file. Moving a file one level changes N. Check all four after
+   any move; the smoke-test notebooks print them.
+2. **Absolute imports and `python -m` paths** in examples, notebooks and READMEs.
+3. **Relative links in READMEs.**
+4. **The setuptools package list** described above.
+
+## How to verify a change
+
+There is no test suite. Use these, in increasing cost:
+
+- `python -m eda --list-targets` and `python -m backtesting.examples.example_var_model`
+  from the repo root and from an unrelated directory. Both must run.
+- Execute both notebooks headlessly:
+  `jupyter nbconvert --to notebook --execute notebooks/examples/<name>.ipynb --output /tmp/x.ipynb`.
+  Every cell must pass. They need internet.
+- **Golden run for the screener.** Before touching anything under `tests/eda/engine/`,
+  screen a handful of fixed inputs (cached CSVs, targets patched to load from
+  cache so nothing hits the network) and save `report.md`, `summary.json` and
+  the figures. Repeat after the change and diff. Anything other than the
+  `generated_at` timestamp changing means behaviour changed. The screener is
+  deterministic, so this is an exact check.
+- **Rolling-backtest rows are deterministic; Monte Carlo rows are not**
+  (the null-simulation RNG is unseeded). When comparing backtester output
+  before and after a change, drop `test_method == "monte_carlo"` rows.
+
+After any run, `git status` must be clean. Delete anything under `reports/`
+that you do not mean to keep.
+
+## Data-source gotchas
+
+See `references/data_sources.md` for the inventory. The ones that bite:
+
+- Valet's `CPI_TRIM`, `CPI_MEDIAN` and `STATIC_TOTALCPICHANGE` are already y/y
+  percentage changes, not indices. Difference them; never take growth rates.
+  The screener infers this from the values and prints "Series read as"; the
+  `--units` flag overrides it.
+- Valet `STATIC_TOTALCPICHANGE` starts in 2009 and `FXUSDCAD` in 2017. Longer
+  history means the StatCan index (`v41690973`) or the retired `IEXE0101`.
+- StatCan stamps "at annual rates" onto dollar levels. Do not trust source
+  text about units; trust the numbers.
+- FRED targets need `FRED_API_KEY`; without it they are skipped with a note,
+  not an error.
+- `data/raw/boc_mpr_forecasts.csv` does not exist yet, so the MPR benchmark
+  logs `DATA_UNAVAILABLE`. That is expected, not a bug.
+
+## Windows notes
+
+Most of the team is on Windows. `python` may resolve to the Microsoft Store
+stub; use `py -3.12`. Console encoding is cp1252: write files with
+`encoding="utf-8"` explicitly, and expect box-drawing or Greek characters in
+console output to need `errors="replace"`. Git converts line endings; the
+`LF will be replaced by CRLF` warnings are noise.
+
+## Git and review
+
+- Work on a branch and open a PR. **The team lead merges; agents never merge.**
+- Do not push to a teammate's branch. Branch from it and open a PR instead.
+- Commit messages say what changed and why in plain prose. No attribution
+  trailers.
+- When a PR moves folders, its description lists the computed paths and
+  imports that were checked, and the checks that were run.
+
+## What is next
+
+In rough order: a `quick_run` helper for notebooks (rolling backtest only,
+scratch log by default), a panel builder in `helpers/` that turns fetched
+series into the quarterly frame the backtester expects, ready-made VAR and
+BVAR adapters, one file per candidate idea under `tests/backtesting/ideas/`,
+a seed for the Monte Carlo draws, and moving backtest results to one file per
+deliberate run under `reports/`.

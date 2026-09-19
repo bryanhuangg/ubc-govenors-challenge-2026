@@ -2,7 +2,7 @@
 
 This is the framework's extensibility mechanism: benchmarks, metrics, and test
 methods are each kept in their own `Registry` instance (see benchmarks.py,
-metrics.py, backtesting.py/monte_carlo.py). Adding a new one later means
+metrics.py, rolling.py/monte_carlo.py). Adding a new one later means
 writing a function/class and decorating it with `@SOME_REGISTRY.register("name")`
 - nothing in runner.py has to change.
 """
