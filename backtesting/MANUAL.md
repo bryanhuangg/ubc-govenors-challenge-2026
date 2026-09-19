@@ -23,7 +23,7 @@ existing `pandas`/`numpy`/`matplotlib`/`requests`.
 
 The framework does **not** fetch or clean raw StatCan/Valet data — that's a
 separate data-pipeline step, using the existing fetchers in
-[`src/govchallenge/data.py`](../../src/govchallenge/data.py). What it expects
+[`govchallenge/data.py`](../govchallenge/data.py). What it expects
 is an **analysis-ready quarterly panel**: either
 
 - a `pandas.DataFrame` with a quarterly `DatetimeIndex` and one column per
@@ -46,7 +46,7 @@ exposes one method: `.forecast(horizon) -> np.ndarray` (the 1..horizon
 forecast path for the target variable).
 
 ```python
-from model_testing_framework import ModelSpec, ModelType
+from backtesting import ModelSpec, ModelType
 
 def fit_my_var(train_df):
     ...  # fit however you like
@@ -78,7 +78,7 @@ complete worked example (including a synthetic panel, so it runs standalone).
 ## 4. Configuring a run — `DataConfig` / `RunConfig`
 
 ```python
-from model_testing_framework import DataConfig, RunConfig, run_model_tests
+from backtesting import DataConfig, RunConfig, run_model_tests
 
 data_config = DataConfig(panel=my_quarterly_df)
 run_config = RunConfig()  # the full default slate - see table below
@@ -217,7 +217,7 @@ package) returns the count of distinct `model_id` values in the log — no
 separate counter to keep in sync.
 
 ```python
-from model_testing_framework import read_log, total_models_tested
+from backtesting import read_log, total_models_tested
 
 df = read_log()
 print(total_models_tested())

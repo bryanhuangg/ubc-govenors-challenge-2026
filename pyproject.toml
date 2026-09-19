@@ -23,4 +23,5 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["govchallenge*", "backtesting*"]

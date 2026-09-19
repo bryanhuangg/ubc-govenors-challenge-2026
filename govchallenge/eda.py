@@ -38,7 +38,7 @@ import pandas as pd
 
 from . import data
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[1]
 
 #: Dates the Bank's own commentary keeps returning to, so judges will too.
 BREAK_DATES = {
@@ -1772,7 +1772,7 @@ def write_report(result: dict, outdir: Path, figures: list[str]) -> Path:
             L.append(f"![{Path(f).stem}]({f})\n")
 
     path = outdir / "report.md"
-    path.write_text("\n".join(L))
+    path.write_text("\n".join(L), encoding="utf-8")
     return path
 
 
@@ -1803,7 +1803,7 @@ def save(result: dict, outdir: str | Path, figures: bool = True) -> dict:
     figs = make_figures(result, outdir) if figures else []
     report = write_report(result, outdir, figs)
     summary = outdir / "summary.json"
-    summary.write_text(json.dumps(_jsonable(result), indent=2))
+    summary.write_text(json.dumps(_jsonable(result), indent=2), encoding="utf-8")
     return {"report": report, "summary": summary, "figures": figs, "outdir": outdir}
 
 

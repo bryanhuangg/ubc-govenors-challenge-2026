@@ -13,12 +13,13 @@ pip install -e ".[dev]"
 ## Layout
 
 ```
-src/govchallenge/   Python package (models, data loading, forecasting)
+govchallenge/       Modelling code: data loading, targets, variable EDA, forecasting models
+backtesting/        Backtesting framework: evaluates candidate models against benchmarks (see MANUAL.md)
+tests/              Unit tests (pytest)
 data/raw/           Raw downloaded data
 data/processed/     Cleaned data
 notebooks/          Exploratory analysis
 references/         Papers and reading material
-tests/              Tests
 ```
 
 ## Variable EDA

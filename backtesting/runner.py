@@ -102,7 +102,7 @@ def run_model_tests(
     append_results(rows, **kwargs)
 
     print(
-        f"[model_testing_framework] logged {len(rows)} row(s) for "
+        f"[backtesting] logged {len(rows)} row(s) for "
         f"model_id={spec.model_id!r}; total distinct models tested so far: "
         f"{total_models_tested(**kwargs)}"
     )

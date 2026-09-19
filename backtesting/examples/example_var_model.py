@@ -9,9 +9,9 @@ actual candidate.
 
 Run with (repo venv active, `pip install -e ".[dev]"` already done):
 
-    python -m model_testing_framework.examples.example_var_model
+    python -m backtesting.examples.example_var_model
 
-from inside tests/.
+from the repo root.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 from statsmodels.tsa.api import VAR
 
-from model_testing_framework import DataConfig, ModelSpec, ModelType, RunConfig, run_model_tests
+from backtesting import DataConfig, ModelSpec, ModelType, RunConfig, run_model_tests
 
 
 def _make_synthetic_panel(n_quarters: int = 60, seed: int = 0) -> pd.DataFrame:
