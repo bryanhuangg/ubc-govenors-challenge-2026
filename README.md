@@ -17,7 +17,7 @@ src/helpers/        Shared helpers: data fetchers, policy targets (panel builder
 tests/              Everything we run to evaluate things (no unit tests)
   backtesting/      Model backtesting framework (code in engine/): candidates vs benchmarks, see README.md
   eda/              Variable screening package (code in engine/) and its runs: shortlist, kept reports
-data/raw/           Raw downloaded data
+notebooks/          Exploratory analysis; examples/ holds the two smoke-test notebooks
 data/processed/     Cleaned data
 notebooks/          Exploratory analysis
 references/         Papers and reading material

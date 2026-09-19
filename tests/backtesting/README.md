@@ -9,7 +9,7 @@ companion to the code; see each module's docstring for implementation detail.
 
 ## 0. Does it work?
 
-Open [`examples/backtesting_smoke_test.ipynb`](examples/backtesting_smoke_test.ipynb)
+Open [`notebooks/examples/backtesting_smoke_test.ipynb`](../../notebooks/examples/backtesting_smoke_test.ipynb)
 and run it top to bottom. It backtests the worked example on synthetic data and on
 a real CPI / policy-rate panel, writing to a scratch log rather than the shared one.
 [`examples/example_var_model.py`](examples/example_var_model.py) is the same run as
