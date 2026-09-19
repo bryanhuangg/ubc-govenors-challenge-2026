@@ -18,7 +18,7 @@ import requests
 
 VALET = "https://www.bankofcanada.ca/valet"
 STATCAN_WDS = "https://www150.statcan.gc.ca/t1/wds/rest"
-RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
+RAW = Path(__file__).resolve().parents[2] / "data" / "raw"
 
 
 def valet(*series: str, start: str | None = None, end: str | None = None) -> pd.DataFrame:

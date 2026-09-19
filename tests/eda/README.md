@@ -1,7 +1,7 @@
 # Variable EDA runs
 
 This folder is where candidate series get screened for the model. The code
-lives in `govchallenge/eda.py`; this folder holds what we run with it and
+lives in `src/govchallenge/eda.py`; this folder holds what we run with it and
 what we decide to keep.
 
 ```bash

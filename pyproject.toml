@@ -21,6 +21,6 @@ dev = [
     "jupyter",
 ]
 
-[tool.setuptools.packages.find]
-where = [".", "tests"]
-include = ["govchallenge*", "backtesting*"]
+[tool.setuptools]
+packages = ["govchallenge", "backtesting", "backtesting.examples"]
+package-dir = {"" = "src", "backtesting" = "tests/backtesting"}

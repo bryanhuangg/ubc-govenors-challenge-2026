@@ -38,7 +38,7 @@ import pandas as pd
 
 from . import data
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 
 #: Dates the Bank's own commentary keeps returning to, so judges will too.
 BREAK_DATES = {

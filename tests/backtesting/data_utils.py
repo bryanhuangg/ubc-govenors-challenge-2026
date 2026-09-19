@@ -2,7 +2,7 @@
 
 This module does NOT fetch or clean raw StatCan/Valet data - that's a
 data-pipeline concern the team owns separately (see
-govchallenge/data.py for the raw fetchers). What this module expects as
+src/govchallenge/data.py for the raw fetchers). What this module expects as
 input is already a quarterly panel: a DataFrame with a quarterly
 DatetimeIndex and one column per named variable, or a CSV with a `date`
 column plus one column per variable. Its job is to select the requested

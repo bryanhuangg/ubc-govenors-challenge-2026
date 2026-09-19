@@ -23,7 +23,7 @@ existing `pandas`/`numpy`/`matplotlib`/`requests`.
 
 The framework does **not** fetch or clean raw StatCan/Valet data — that's a
 separate data-pipeline step, using the existing fetchers in
-[`govchallenge/data.py`](../../govchallenge/data.py). What it expects
+[`src/govchallenge/data.py`](../../src/govchallenge/data.py). What it expects
 is an **analysis-ready quarterly panel**: either
 
 - a `pandas.DataFrame` with a quarterly `DatetimeIndex` and one column per

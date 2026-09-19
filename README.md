@@ -13,7 +13,7 @@ pip install -e ".[dev]"
 ## Layout
 
 ```
-govchallenge/       Library code: data loading, targets, variable EDA, forecasting models
+src/govchallenge/   Library code: data loading, targets, variable EDA, forecasting models
 tests/              Everything we run to evaluate things (no unit tests)
   backtesting/      Model backtesting framework: candidates vs benchmarks (see its MANUAL.md)
   eda/              Variable screening runs: shortlist, scripts, kept reports
