@@ -5,7 +5,7 @@ specified by the framework's design: no pass/fail verdict, just numbers for
 the team to filter/sort. `horizon` and `run_timestamp`/`notes` are additions
 beyond the originally-listed columns - `horizon` because the row grain
 requires it, the other two as cheap bookkeeping for a log meant to accumulate
-over weeks (see MANUAL.md's schema section for the full rationale, including
+over weeks (see README.md's schema section for the full rationale, including
 the `horizon=0` "pooled across horizons" convention and the two-row DM
 convention).
 """

@@ -7,10 +7,10 @@ and metrics are looked up in TEST_METHOD_REGISTRY / METRIC_REGISTRY - a
 metric's *shape* (pooled/per_horizon/paired) is declared at its registration
 site in metrics.py and read from there, so adding one doesn't require editing
 this file at all unless it needs genuinely bespoke row handling the way a
-paired significance test does. See MANUAL.md's "extending the framework"
+paired significance test does. See README.md's "extending the framework"
 section.
 
-CSV row conventions used throughout (see MANUAL.md for the full writeup):
+CSV row conventions used throughout (see README.md for the full writeup):
   - horizon=0 means "pooled across every configured horizon" (shape="pooled"
     metrics - RMSE is the framework's only one).
   - A paired significance test (shape="paired" - DM is the only one) emits
@@ -137,7 +137,7 @@ def _rolling_backtest_rows(
 ) -> list[dict]:
     result: BacktestResult = run_rolling_backtest(spec, panel, config)
     # MASE's (and any future scale-free metric's) denominator uses the full
-    # panel's target series, not a per-fold training slice - see MANUAL.md
+    # panel's target series, not a per-fold training slice - see README.md
     # §8. It only normalizes error magnitude (never informs a forecast), but
     # it does mean the denominator isn't strictly fold-local.
     train_series = panel[spec.target].to_numpy(dtype=float)

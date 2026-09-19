@@ -1,4 +1,4 @@
-# Model Testing Framework — Manual
+# Model Testing Framework
 
 A shared harness for backtesting candidate VAR/BVAR/SVAR/VARX specs against a
 fixed slate of naive benchmarks and the Bank's own MPR forecasts, forecasting

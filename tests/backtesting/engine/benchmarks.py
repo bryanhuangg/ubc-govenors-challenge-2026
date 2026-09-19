@@ -163,7 +163,7 @@ def _load_mpr_table(path: str) -> pd.DataFrame:
     """Load & cache data/raw/boc_mpr_forecasts.csv.
 
     Expected schema: columns `origin_date`, `horizon`, `forecast_value`. See
-    MANUAL.md for how the team should populate this file. Missing file is not
+    README.md for how the team should populate this file. Missing file is not
     an error here - fit_boc_mpr turns an empty table into per-origin
     BenchmarkDataUnavailable errors, which the runner logs as skips.
     """

@@ -15,7 +15,7 @@ pip install -e ".[dev]"
 ```
 src/helpers/        Shared helpers: data fetchers, policy targets (panel builder later)
 tests/              Everything we run to evaluate things (no unit tests)
-  backtesting/      Model backtesting framework (code in engine/): candidates vs benchmarks, see MANUAL.md
+  backtesting/      Model backtesting framework (code in engine/): candidates vs benchmarks, see README.md
   eda/              Variable screening package (code in engine/) and its runs: shortlist, kept reports
 data/raw/           Raw downloaded data
 data/processed/     Cleaned data

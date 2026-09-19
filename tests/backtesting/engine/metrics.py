@@ -9,7 +9,7 @@ directly, not a per-side value - DM). `runner.py`'s dispatch loop reads that
 shape straight from the registry - a new metric only means writing a
 function and calling `register_metric("NAME", fn)` here; nothing in
 runner.py has to change unless the metric genuinely needs bespoke row
-handling the way DM does (see MANUAL.md §9).
+handling the way DM does (see README.md §9).
 """
 
 from __future__ import annotations

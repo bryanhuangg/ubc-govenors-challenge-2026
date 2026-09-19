@@ -48,7 +48,7 @@ class BacktestResult:
 
     def model_pooled_errors(self) -> np.ndarray:
         """All model errors across every horizon, pooled - used for the
-        horizon=0 "RMSE" (all-horizons) row (see MANUAL.md's schema section).
+        horizon=0 "RMSE" (all-horizons) row (see README.md's schema section).
         """
         arrays = [e for e in self.model_errors.values() if e.size]
         return np.concatenate(arrays) if arrays else np.array([])
@@ -98,7 +98,7 @@ def run_rolling_backtest(spec: ModelSpec, panel: pd.DataFrame, config: RunConfig
     # forecast is h steps after train_end, i.e. (h - embargo) steps after the
     # true origin. Slicing off the first `embargo` elements re-aligns index
     # h-1 with true horizon h from the true origin - the same origin
-    # `actual_path` is built from - regardless of embargo. See MANUAL.md §6.
+    # `actual_path` is built from - regardless of embargo. See README.md §6.
     forecast_steps = embargo + max_h
 
     n_folds_fitted = 0

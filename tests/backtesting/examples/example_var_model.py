@@ -4,7 +4,7 @@ through the framework end to end.
 Not part of the framework itself - a template to copy when defining a real
 candidate model. Uses a small synthetic panel so this runs standalone without
 needing real StatCan/Valet data; swap `panel` in `main()` for a real quarterly
-DataFrame (see MANUAL.md's "Preparing the input panel" section) to test an
+DataFrame (see README.md's "Preparing the input panel" section) to test an
 actual candidate.
 
 Run with (repo venv active, `pip install -e ".[dev]"` already done):
@@ -65,7 +65,7 @@ def build_spec() -> ModelSpec:
         variables=("CPI_TOTAL", "POLICY_RATE"),
         lags=2,
         fit=fit_var_2,
-        notes="Toy 2-variable VAR(2) example wiring - see MANUAL.md.",
+        notes="Toy 2-variable VAR(2) example wiring - see README.md.",
     )
 
 
