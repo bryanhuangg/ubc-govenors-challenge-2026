@@ -11,7 +11,7 @@ for using it.
 ```
 src/helpers/          shared library: data fetchers (Valet, StatCan, FRED), policy targets,
                       panel.py (series registry -> quarterly panel the backtester takes)
-src/models/           estimators: bsvars.py + bsvars_fit.R (bridge to the R package bsvars)
+src/models/           estimators, each a Python bridge + R script: bsvars (SBVAR), bvar (BVAR), svar (vars)
 tests/                everything we RUN to evaluate things. Not unit tests.
   backtesting/        model testing framework: candidates vs benchmarks
   eda/                variable screening: does a series earn a slot in the model
@@ -114,12 +114,13 @@ See `references/data_sources.md` for the inventory. The ones that bite:
 
 ## R
 
-The SBVAR is estimated by the R package `bsvars`, called from Python through
-`src/models/bsvars.py` (a subprocess running `bsvars_fit.R` next to it). You need
-R and `install.packages("bsvars")`; Rscript is found from `RSCRIPT`, the PATH,
-or `C:/Program Files/R/R-*/bin`. Keep the R side to that one script: it
-estimates, forecasts and writes CSVs, and everything else stays in Python so
-the backtester and notebooks do not change. On this Windows setup running
+The estimators run in R: `bsvars` (SBVAR), `BVAR` (reduced-form BVAR) and
+`vars` (OLS VAR/SVAR), each as a Python module plus an `*_fit.R` script in
+`src/models/`, with the subprocess plumbing shared in `models/_r.py`. You
+need R and `install.packages(c("bsvars", "BVAR", "vars"))`; Rscript is found
+from `RSCRIPT`, the PATH, or `C:/Program Files/R/R-*/bin`. Keep each R
+script to one job: estimate, forecast, write `forecast.csv` (and `irf.csv`);
+everything else stays in Python so the backtester and notebooks do not change. On this Windows setup running
 Rscript from Git Bash segfaults on load; from PowerShell or a Python
 subprocess it is fine.
 
