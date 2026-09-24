@@ -16,7 +16,7 @@ tests/                everything we RUN to evaluate things. Not unit tests.
   backtesting/        model testing framework: candidates vs benchmarks
   eda/                variable screening: does a series earn a slot in the model
 reports/              generated output, gitignored except its README (reports/eda/<slug>/ from the screener)
-notebooks/            worked runs (sbvar_prototype.ipynb, committed WITH outputs so results are readable on GitHub)
+notebooks/            worked runs (sbvar_2026-09-24.ipynb, committed WITH outputs so results are readable on GitHub)
   examples/           two smoke-test notebooks, one per package, committed without outputs
 data/raw/             downloaded inputs (StatCan cache); created on demand and NOT gitignored, so commit only what you mean to
 references/           papers and the data-source inventory
@@ -143,7 +143,7 @@ console output to need `errors="replace"`. Git converts line endings; the
 ## What is next
 
 Done so far: the panel builder (`helpers/panel.py`), the bsvars bridge
-(`models/bsvars.py`) and `notebooks/sbvar_prototype.ipynb`, which
+(`models/bsvars.py`) and `notebooks/sbvar_2026-09-24.ipynb`, which
 writes its own log to `reports/sbvar/results_log.csv` rather than the shared one.
 
 In rough order: `data/raw/boc_mpr_forecasts.csv` (Valet carries the MPR

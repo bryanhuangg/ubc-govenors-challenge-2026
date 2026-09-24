@@ -21,7 +21,7 @@ src/models/         Estimators: the bsvars bridge (bsvars.py + bsvars_fit.R)
 tests/              Everything we run to evaluate things (no unit tests)
   backtesting/      Model backtesting framework (code in engine/): candidates vs benchmarks, see README.md
   eda/              Variable screening package (code in engine/) and its runs: shortlist, kept reports
-notebooks/          Worked runs: sbvar_prototype.ipynb (the six-variable SBVAR); examples/ holds the two smoke-test notebooks
+notebooks/          Worked runs: sbvar_2026-09-24.ipynb (the six-variable SBVAR); examples/ holds the two smoke-test notebooks
 data/processed/     Cleaned data
 references/         Papers and reading material
 reports/            Generated output (gitignored except its README): eda/<slug>/ from the screener

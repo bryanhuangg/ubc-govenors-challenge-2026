@@ -80,7 +80,7 @@ Official starting points:
   `CEER_BROADNM`, `CEER_BROADM`, `FXMUSDCAD`, `INDINF_OUTGAPMPR_Q`,
   `BD.CDN.{2,10}YR.DQ.YLD`, `v122530`, `v37426`) were checked
   against the live APIs that day; spans are printed by
-  `notebooks/sbvar_prototype.ipynb`.
+  `notebooks/sbvar_2026-09-24.ipynb`.
 - Valet's `INDINF_*` family ("indicators of capacity and inflation pressures")
   also has quarterly CPI-trim/median (`INDINF_CPI_TRIM_Q`) back to 1993 and the
   BCPI as y/y changes (`INDINF_CPITOT_M`).

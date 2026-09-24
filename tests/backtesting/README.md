@@ -118,7 +118,7 @@ explosive draws on a short window wreck the mean); `shrink` and
 `hyper_s_AA` tighten the prior if needed. Each fold refits the sampler,
 about two to three seconds on a 40-quarter window with 1000 draws, so a
 lag ablation takes minutes, not seconds.
-[`notebooks/sbvar_prototype.ipynb`](../../notebooks/sbvar_prototype.ipynb)
+[`notebooks/sbvar_2026-09-24.ipynb`](../../notebooks/sbvar_2026-09-24.ipynb)
 is the worked run: panel from `helpers.panel.build_panel`, IRFs, forecast,
 lag ablation.
 
