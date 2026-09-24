@@ -9,12 +9,15 @@ for using it.
 ## Layout and what the names mean
 
 ```
-src/helpers/          shared library: data fetchers (Valet, StatCan, FRED), policy targets
+src/helpers/          shared library: data fetchers (Valet, StatCan, FRED), policy targets,
+                      panel.py (series registry -> quarterly panel the backtester takes)
+src/models/           estimators: bsvars.py + bsvars_fit.R (bridge to the R package bsvars)
 tests/                everything we RUN to evaluate things. Not unit tests.
   backtesting/        model testing framework: candidates vs benchmarks
   eda/                variable screening: does a series earn a slot in the model
 reports/              generated output, gitignored except its README (reports/eda/<slug>/ from the screener)
-notebooks/examples/   two smoke-test notebooks, one per package
+notebooks/            worked runs (sbvar_2026-09-24.ipynb, committed WITH outputs so results are readable on GitHub)
+  examples/           two smoke-test notebooks, one per package, committed without outputs
 data/raw/             downloaded inputs (StatCan cache); created on demand and NOT gitignored, so commit only what you mean to
 references/           papers and the data-source inventory
 ```
@@ -24,6 +27,9 @@ Rules that came out of deliberate decisions, so do not undo them casually:
 - **`tests/` means evaluation, not software tests.** There are no pytest unit
   tests and we are not adding any. Correctness is checked with golden runs
   (below) and the smoke-test notebooks.
+- **Models live in `src/models/`, evaluation in `tests/`.** An estimator
+  exposes `make_fit(...)` for a `ModelSpec` and never imports `backtesting`;
+  the backtester never imports a specific model.
 - **Each evaluation package keeps its code in `engine/`** and only workspace
   files at the top level. Public faces stay outside `engine/`: `tests/eda/screen.py`
   and `cli.py`; for backtesting the package `__init__.py` is the facade.
@@ -42,8 +48,9 @@ Rules that came out of deliberate decisions, so do not undo them casually:
 ## Packaging
 
 `pyproject.toml` lists packages explicitly with a `package-dir` mapping:
-`helpers` from `src/`, `backtesting` from `tests/backtesting`, `eda` from
-`tests/eda`, plus their `engine` and `examples` subpackages. After
+`helpers` and `models` from `src/`, `backtesting` from `tests/backtesting`,
+`eda` from `tests/eda`, plus their `engine` and `examples` subpackages.
+`models` ships its `.R` file as package data. After
 `pip install -e ".[dev]"` all three import from any directory. **Adding a
 subpackage means adding it to that list.** Reinstall after any folder move.
 
@@ -90,14 +97,31 @@ See `references/data_sources.md` for the inventory. The ones that bite:
   percentage changes, not indices. Difference them; never take growth rates.
   The screener infers this from the values and prints "Series read as"; the
   `--units` flag overrides it.
-- Valet `STATIC_TOTALCPICHANGE` starts in 2009 and `FXUSDCAD` in 2017. Longer
-  history means the StatCan index (`v41690973`) or the retired `IEXE0101`.
+- Valet `STATIC_TOTALCPICHANGE` and `CPI_TRIM` start in 1995, `FXUSDCAD` in
+  2017 and `V39079` (overnight target) in 2009. `helpers/panel.py` splices
+  longer histories for the policy rate (StatCan Bank rate minus 25 bp) and
+  USD/CAD (StatCan `v37426` then Valet `FXMUSDCAD`); see its docstring before
+  changing either.
+- `INDINF_OUTGAPMPR_Q` is the Bank's *current* output-gap estimate for every
+  past quarter, not what it believed at the time. Backtests on it are
+  optimistic, like everything else here that uses revised data.
 - StatCan stamps "at annual rates" onto dollar levels. Do not trust source
   text about units; trust the numbers.
 - FRED targets need `FRED_API_KEY`; without it they are skipped with a note,
   not an error.
 - `data/raw/boc_mpr_forecasts.csv` does not exist yet, so the MPR benchmark
   logs `DATA_UNAVAILABLE`. That is expected, not a bug.
+
+## R
+
+The SBVAR is estimated by the R package `bsvars`, called from Python through
+`src/models/bsvars.py` (a subprocess running `bsvars_fit.R` next to it). You need
+R and `install.packages("bsvars")`; Rscript is found from `RSCRIPT`, the PATH,
+or `C:/Program Files/R/R-*/bin`. Keep the R side to that one script: it
+estimates, forecasts and writes CSVs, and everything else stays in Python so
+the backtester and notebooks do not change. On this Windows setup running
+Rscript from Git Bash segfaults on load; from PowerShell or a Python
+subprocess it is fine.
 
 ## Windows notes
 
@@ -118,9 +142,13 @@ console output to need `errors="replace"`. Git converts line endings; the
 
 ## What is next
 
-In rough order: a `quick_run` helper for notebooks (rolling backtest only,
-scratch log by default), a panel builder in `helpers/` that turns fetched
-series into the quarterly frame the backtester expects, ready-made VAR and
-BVAR adapters, one file per candidate idea under `tests/backtesting/ideas/`,
-a seed for the Monte Carlo draws, and moving backtest results to one file per
-deliberate run under `reports/`.
+Done so far: the panel builder (`helpers/panel.py`), the bsvars bridge
+(`models/bsvars.py`) and `notebooks/sbvar_2026-09-24.ipynb`, which
+writes its own log to `reports/sbvar/results_log.csv` rather than the shared one.
+
+In rough order: `data/raw/boc_mpr_forecasts.csv` (Valet carries the MPR
+projection tables as `MPR_<yyyy>M<mm>_SQP_CAN_CPI_YOY` and friends, so it can
+be built from the API), a `quick_run` helper for notebooks (rolling backtest
+only, scratch log by default), one file per candidate idea under
+`tests/backtesting/ideas/`, a seed for the Monte Carlo draws, and moving
+backtest results to one file per deliberate run under `reports/`.

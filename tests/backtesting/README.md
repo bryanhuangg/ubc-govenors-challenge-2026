@@ -1,6 +1,6 @@
 # Model Testing Framework
 
-A shared harness for backtesting candidate VAR/BVAR/SVAR/VARX specs against a
+A shared harness for backtesting candidate VAR/BVAR/SVAR/SBVAR/VARX specs against a
 fixed slate of naive benchmarks and the Bank's own MPR forecasts, forecasting
 **Total CPI 8 quarters ahead**. Every run appends to one CSV log
 (`reports/backtesting/results_log.csv`, gitignored) — there's no pass/fail verdict, just
@@ -76,12 +76,51 @@ using a field that doesn't belong to the declared `model_type`:
 | Field | Only valid for | Notes |
 |---|---|---|
 | `exogenous` | `ModelType.VARX` | required (non-empty) for VARX, forbidden otherwise |
-| `ordering` | `ModelType.SVAR` | must be a permutation of `variables` |
-| `sign_restrictions` | `ModelType.SVAR` | `{variable: (lower, upper)}` |
-| `prior` | `ModelType.BVAR` | e.g. Minnesota prior hyperparameters, as a plain dict |
+| `ordering` | `ModelType.SVAR`, `SBVAR` | must be a permutation of `variables` |
+| `sign_restrictions` | `ModelType.SVAR`, `SBVAR` | `{variable: (lower, upper)}` (declared only; no estimator implements them yet) |
+| `prior` | `ModelType.BVAR`, `SBVAR` | Minnesota prior hyperparameters, as a plain dict (see §3a) |
 
 See [`examples/example_var_model.py`](examples/example_var_model.py) for a
 complete worked example (including a synthetic panel, so it runs standalone).
+
+### 3a. The SBVAR estimator: bsvars
+
+Estimators live in [`src/models/`](../../src/models/), not here. The team's
+structural BVAR is estimated by the R package
+[`bsvars`](https://github.com/bsvars/bsvars) (Gibbs sampler, lower-triangular
+structural matrix so shocks are identified in column order, hierarchical
+Minnesota-type prior with estimated shrinkage).
+[`models/bsvars.py`](../../src/models/bsvars.py) runs
+[`models/bsvars_fit.R`](../../src/models/bsvars_fit.R) in a subprocess and
+reads its CSVs back. `bsvars.fit` gives forecasts and impulse responses for a
+notebook; `bsvars.make_fit` gives the `fit` callable a spec needs:
+
+```python
+from backtesting import ModelSpec, ModelType
+from models import bsvars
+
+ORDER = ("BCPI", "OUTPUT_GAP", "UNEMP", "CPI_TRIM", "POLICY_RATE", "USDCAD")  # slow to fast
+spec = ModelSpec(
+    model_id="bsvars6_cpi_trim_lags4",
+    model_type=ModelType.SBVAR,
+    variables=("CPI_TRIM", "BCPI", "OUTPUT_GAP", "UNEMP", "POLICY_RATE", "USDCAD"),  # target first
+    lags=4,
+    ordering=ORDER,
+    fit=bsvars.make_fit(4, ordering=ORDER, stationary=("OUTPUT_GAP", "UNEMP", "CPI_TRIM")),
+)
+```
+
+`stationary` names the variables whose own-lag prior mean is zero rather
+than a random walk (inflation rates, gaps, unemployment). By default the
+bridge standardises each series inside the window (bsvars' prior precision
+ignores regressor scale) and returns the posterior median path (a few
+explosive draws on a short window wreck the mean); `shrink` and
+`hyper_s_AA` tighten the prior if needed. Each fold refits the sampler,
+about two to three seconds on a 40-quarter window with 1000 draws, so a
+lag ablation takes minutes, not seconds.
+[`notebooks/sbvar_2026-09-24.ipynb`](../../notebooks/sbvar_2026-09-24.ipynb)
+is the worked run: panel from `helpers.panel.build_panel`, IRFs, forecast,
+lag ablation.
 
 ## 4. Configuring a run — `DataConfig` / `RunConfig`
 
