@@ -83,10 +83,15 @@ using a field that doesn't belong to the declared `model_type`:
 See [`examples/example_var_model.py`](examples/example_var_model.py) for a
 complete worked example (including a synthetic panel, so it runs standalone).
 
-### 3a. The SBVAR estimator: bsvars
+### 3a. The estimators: bsvars, BVAR, vars
 
-Estimators live in [`src/models/`](../../src/models/), not here. The team's
-structural BVAR is estimated by the R package
+Estimators live in [`src/models/`](../../src/models/), not here. Three are
+wired up, all run in R through a subprocess: `models.bsvars` (structural
+Bayesian VAR), `models.bvar` (reduced-form Bayesian VAR, R package `BVAR`)
+and `models.svar` (least-squares VAR / Cholesky SVAR, R package `vars`).
+Each exposes `fit(...)` for notebooks and `make_fit(...)` for a spec.
+[`notebooks/model_ablation_2026-09-24.ipynb`](../../notebooks/model_ablation_2026-09-24.ipynb)
+races the three by lag length. The team's structural BVAR is estimated by the R package
 [`bsvars`](https://github.com/bsvars/bsvars) (Gibbs sampler, lower-triangular
 structural matrix so shocks are identified in column order, hierarchical
 Minnesota-type prior with estimated shrinkage).
@@ -236,7 +241,7 @@ discard rows the others had already produced.
 | `metric_name` | `RMSE`, `RMSFE`, `MASE`, `DM_statistic`, `DM_pvalue`, or one of the status sentinels below |
 | `metric_value`, `benchmark_value` | the candidate's and the benchmark's value for that metric |
 | `ratio_value` | `\|metric_value / benchmark_value\|` — < 1 means the candidate beat the benchmark. **NaN for DM and every status sentinel row** - it isn't a skill ratio there. |
-| `run_timestamp`, `notes` | when the row was logged, and free-text context (e.g. why a row is a skip) |
+| `run_timestamp`, `notes` | when the row was logged, and free-text context. Rolling-backtest metric rows say `folds fitted: model a/n, <benchmark> b/n`; DM rows say how many folds were paired. **Compare a model's RMSFE with a benchmark's only when both fitted the same folds**: a model that fails on hard windows is scored on the easy ones. |
 
 **Diebold-Mariano rows are a special case.** DM doesn't produce a "candidate
 value vs. benchmark's own value" pair the way RMSFE/MASE do — it produces one

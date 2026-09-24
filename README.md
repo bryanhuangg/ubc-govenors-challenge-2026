@@ -10,14 +10,14 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-The SBVAR is estimated with the R package [`bsvars`](https://github.com/bsvars/bsvars),
-so you also need R (4.5 or later) and, in R, `install.packages("bsvars")`.
+The models are estimated in R, so you also need R (4.5 or later) and, in R,
+`install.packages(c("bsvars", "BVAR", "vars"))`.
 
 ## Layout
 
 ```
 src/helpers/        Shared helpers: data fetchers, policy targets, quarterly panel builder (panel.py)
-src/models/         Estimators: the bsvars bridge (bsvars.py + bsvars_fit.R)
+src/models/         Estimators run in R: bsvars (SBVAR), BVAR (reduced-form BVAR), vars (OLS VAR/SVAR)
 tests/              Everything we run to evaluate things (no unit tests)
   backtesting/      Model backtesting framework (code in engine/): candidates vs benchmarks, see README.md
   eda/              Variable screening package (code in engine/) and its runs: shortlist, kept reports
