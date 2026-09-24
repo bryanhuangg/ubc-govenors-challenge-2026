@@ -5,8 +5,7 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
 
 - `backtesting/results_log.csv` — every backtest run appends rows here unless
   given another `log_path`.
-- `sbvar/` — from `notebooks/sbvar_prototype.ipynb`: `results_log.csv` (that
-  run's backtest rows only), `grid_summary.csv`, `figures/`.
+- `sbvar/results_log.csv` — the lag-ablation rows from `notebooks/sbvar_prototype.ipynb`.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

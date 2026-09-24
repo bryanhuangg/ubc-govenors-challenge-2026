@@ -18,7 +18,6 @@ example and, soon, one file per candidate idea. The code lives in ``engine/``:
     engine/runner.py       orchestrates all of the above
     engine/registry.py     generic Registry[T] used by benchmarks/metrics/test methods
     engine/bvar.py         Minnesota-prior BVAR with Cholesky identification (the SBVAR estimator)
-    ideas/                 one file per candidate model idea, built on the engine
 
 Everything a caller needs is re-exported here::
 

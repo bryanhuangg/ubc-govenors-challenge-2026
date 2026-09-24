@@ -14,7 +14,6 @@ src/helpers/          shared library: data fetchers (Valet, StatCan, FRED), poli
 tests/                everything we RUN to evaluate things. Not unit tests.
   backtesting/        model testing framework: candidates vs benchmarks
     engine/bvar.py    Minnesota-prior BVAR + Cholesky identification (the SBVAR estimator)
-    ideas/            one file per candidate model idea (sbvar_six_variable.py)
   eda/                variable screening: does a series earn a slot in the model
 reports/              generated output, gitignored except its README (reports/eda/<slug>/ from the screener)
 notebooks/            worked runs (sbvar_prototype.ipynb, committed WITH outputs so results are readable on GitHub)
@@ -47,7 +46,7 @@ Rules that came out of deliberate decisions, so do not undo them casually:
 
 `pyproject.toml` lists packages explicitly with a `package-dir` mapping:
 `helpers` from `src/`, `backtesting` from `tests/backtesting`, `eda` from
-`tests/eda`, plus their `engine`, `examples` and `ideas` subpackages. After
+`tests/eda`, plus their `engine` and `examples` subpackages. After
 `pip install -e ".[dev]"` all three import from any directory. **Adding a
 subpackage means adding it to that list.** Reinstall after any folder move.
 
@@ -128,16 +127,13 @@ console output to need `errors="replace"`. Git converts line endings; the
 
 ## What is next
 
-Done so far: the panel builder (`helpers/panel.py`), a BVAR/SBVAR estimator
-(`backtesting/engine/bvar.py`), the first idea file
-(`backtesting/ideas/sbvar_six_variable.py`) and its notebook, which writes
-its own log to `reports/sbvar/results_log.csv` rather than the shared one.
+Done so far: the panel builder (`helpers/panel.py`), the SBVAR estimator
+(`backtesting/engine/bvar.py`) and `notebooks/sbvar_prototype.ipynb`, which
+writes its own log to `reports/sbvar/results_log.csv` rather than the shared one.
 
 In rough order: `data/raw/boc_mpr_forecasts.csv` (Valet carries the MPR
 projection tables as `MPR_<yyyy>M<mm>_SQP_CAN_CPI_YOY` and friends, so it can
 be built from the API), a `quick_run` helper for notebooks (rolling backtest
-only, scratch log by default), a plain VAR adapter alongside the BVAR, sign
-restrictions in the SBVAR (declared on `ModelSpec`, not implemented), a seed
-for the Monte Carlo draws, real-time vintages for the output gap, and a
-helper that reads the one-file-per-run logs under `reports/` back into one
-table.
+only, scratch log by default), one file per candidate idea under
+`tests/backtesting/ideas/`, a seed for the Monte Carlo draws, and moving
+backtest results to one file per deliberate run under `reports/`.

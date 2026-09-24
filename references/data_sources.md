@@ -78,7 +78,7 @@ Official starting points:
   `FXMUSDCAD`.
 - The IDs added on 2026-09-24 for the SBVAR panel (`M.BCPI`, `M.ENER`,
   `CEER_BROADNM`, `CEER_BROADM`, `FXMUSDCAD`, `INDINF_OUTGAPMPR_Q`,
-  `BD.CDN.{2,5,10}YR.DQ.YLD`, `v122530`, `v37426`, `v41691233`) were checked
+  `BD.CDN.{2,10}YR.DQ.YLD`, `v122530`, `v37426`) were checked
   against the live APIs that day; spans are printed by
   `notebooks/sbvar_prototype.ipynb`.
 - Valet's `INDINF_*` family ("indicators of capacity and inflation pressures")
