@@ -184,6 +184,13 @@ def _rolling_backtest_rows(
     for name in config.benchmarks:
         model_pooled = result.model_pooled_errors()
         bench_pooled = result.benchmark_pooled_errors(name)
+        # Every metric row says how many folds each side actually fitted. A
+        # model that fails on hard windows is scored only on the folds it
+        # survived, which flatters it; the counts make that visible in the log.
+        fold_note = (
+            f"folds fitted: model {result.n_folds_fitted}/{result.n_folds_attempted}, "
+            f"{name} {len(result.benchmark_origins.get(name, []))}/{result.n_folds_attempted}"
+        )
 
         if bench_pooled.size == 0:
             skipped = result.benchmark_skipped.get(name, 0)
@@ -214,6 +221,7 @@ def _rolling_backtest_rows(
                         metric_name,
                         metric_fn(model_pooled, train_series=train_series, season=config.seasonal_period),
                         metric_fn(bench_pooled, train_series=train_series, season=config.seasonal_period),
+                        notes=fold_note,
                     )
                 )
             except ValueError:
@@ -231,7 +239,7 @@ def _rolling_backtest_rows(
                     bench_val = metric_fn(bench_h, train_series=train_series, season=config.seasonal_period)
                 except ValueError:
                     continue  # e.g. MASE undefined for this window - skip quietly
-                rows.append(_row(name, h, metric_name, model_val, bench_val))
+                rows.append(_row(name, h, metric_name, model_val, bench_val, notes=fold_note))
 
         for metric_name in paired_metrics:
             metric_fn = METRIC_REGISTRY.get(metric_name).fn
@@ -243,8 +251,9 @@ def _rolling_backtest_rows(
                 # an object exposing .statistic/.p_value. Emits two rows,
                 # ratio_value forced to NaN since neither is a skill ratio.
                 test_result = metric_fn(model_paired, bench_paired, h=h)
-                rows.append(_row(name, h, f"{metric_name}_statistic", test_result.statistic, 0.0, ratio_value=float("nan")))
-                rows.append(_row(name, h, f"{metric_name}_pvalue", test_result.p_value, 0.05, ratio_value=float("nan")))
+                paired_note = f"paired on {model_paired.size} folds both sides fitted"
+                rows.append(_row(name, h, f"{metric_name}_statistic", test_result.statistic, 0.0, notes=paired_note, ratio_value=float("nan")))
+                rows.append(_row(name, h, f"{metric_name}_pvalue", test_result.p_value, 0.05, notes=paired_note, ratio_value=float("nan")))
 
     return rows
 

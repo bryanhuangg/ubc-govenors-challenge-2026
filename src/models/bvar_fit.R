@@ -23,8 +23,21 @@ y <- as.matrix(read.csv(panel_csv, check.names = FALSE))
 vars <- colnames(y); N <- ncol(y)
 if (length(stationary) != N) stop("stationary flags do not match the number of columns")
 
+# Prior scale psi: BVAR sets it automatically from an ARIMA fit per series,
+# which fails on short windows with many lags ("non-stationary AR part").
+# Use the same quantity computed by least squares: the residual std of a
+# univariate AR(p) with constant, floored so a flat series cannot give zero.
+ar_resid_sd <- function(x, p) {
+  n <- length(x); Y <- x[(p + 1):n]
+  X <- cbind(1, sapply(1:p, function(j) x[(p + 1 - j):(n - j)]))
+  r <- Y - X %*% qr.solve(X, Y)
+  max(sqrt(sum(r^2) / max(length(r) - ncol(X), 1)), 1e-6 * max(abs(x), 1))
+}
+psi_mode <- apply(y, 2, ar_resid_sd, p = p)
+
 set.seed(seed)
-mn <- bv_minnesota(b = ifelse(stationary == 1L, 0, 1))
+mn <- bv_minnesota(b = ifelse(stationary == 1L, 0, 1),
+                   psi = bv_psi(mode = psi_mode, min = psi_mode / 100, max = psi_mode * 100))
 run <- bvar(y, lags = p, n_draw = burn + S, n_burn = burn, priors = bv_priors(mn = mn), verbose = FALSE)
 fc <- predict(run, horizon = horizon)$fcast  # draws x horizon x N
 
