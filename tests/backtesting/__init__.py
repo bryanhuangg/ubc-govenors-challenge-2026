@@ -17,13 +17,15 @@ example and, soon, one file per candidate idea. The code lives in ``engine/``:
     engine/results_log.py  the CSV schema + append/read helpers
     engine/runner.py       orchestrates all of the above
     engine/registry.py     generic Registry[T] used by benchmarks/metrics/test methods
+    engine/bvar.py         Minnesota-prior BVAR with Cholesky identification (the SBVAR estimator)
+    ideas/                 one file per candidate model idea, built on the engine
 
 Everything a caller needs is re-exported here::
 
     from backtesting import ModelSpec, ModelType, DataConfig, RunConfig, run_model_tests
 """
 
-from .engine import benchmarks, metrics, results_log  # noqa: F401  (submodules, for `from backtesting import benchmarks`)
+from .engine import benchmarks, bvar, metrics, results_log  # noqa: F401  (submodules, for `from backtesting import benchmarks`)
 from .engine.config import DataConfig, RunConfig
 from .engine.results_log import read_log, total_models_tested
 from .engine.runner import run_model_tests
@@ -40,6 +42,7 @@ __all__ = [
     "read_log",
     "total_models_tested",
     "benchmarks",
+    "bvar",
     "metrics",
     "results_log",
 ]

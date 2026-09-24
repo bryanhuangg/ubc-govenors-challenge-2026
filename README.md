@@ -13,13 +13,12 @@ pip install -e ".[dev]"
 ## Layout
 
 ```
-src/helpers/        Shared helpers: data fetchers, policy targets (panel builder later)
+src/helpers/        Shared helpers: data fetchers, policy targets, quarterly panel builder (panel.py)
 tests/              Everything we run to evaluate things (no unit tests)
   backtesting/      Model backtesting framework (code in engine/): candidates vs benchmarks, see README.md
   eda/              Variable screening package (code in engine/) and its runs: shortlist, kept reports
-notebooks/          Exploratory analysis; examples/ holds the two smoke-test notebooks
+notebooks/          Worked runs: sbvar_prototype.ipynb (the six-variable SBVAR); examples/ holds the two smoke-test notebooks
 data/processed/     Cleaned data
-notebooks/          Exploratory analysis
 references/         Papers and reading material
 reports/            Generated output (gitignored except its README): eda/<slug>/ from the screener
 ```

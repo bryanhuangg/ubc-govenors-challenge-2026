@@ -1,6 +1,6 @@
 # Model Testing Framework
 
-A shared harness for backtesting candidate VAR/BVAR/SVAR/VARX specs against a
+A shared harness for backtesting candidate VAR/BVAR/SVAR/SBVAR/VARX specs against a
 fixed slate of naive benchmarks and the Bank's own MPR forecasts, forecasting
 **Total CPI 8 quarters ahead**. Every run appends to one CSV log
 (`reports/backtesting/results_log.csv`, gitignored) — there's no pass/fail verdict, just
@@ -76,12 +76,57 @@ using a field that doesn't belong to the declared `model_type`:
 | Field | Only valid for | Notes |
 |---|---|---|
 | `exogenous` | `ModelType.VARX` | required (non-empty) for VARX, forbidden otherwise |
-| `ordering` | `ModelType.SVAR` | must be a permutation of `variables` |
-| `sign_restrictions` | `ModelType.SVAR` | `{variable: (lower, upper)}` |
-| `prior` | `ModelType.BVAR` | e.g. Minnesota prior hyperparameters, as a plain dict |
+| `ordering` | `ModelType.SVAR`, `SBVAR` | must be a permutation of `variables` |
+| `sign_restrictions` | `ModelType.SVAR`, `SBVAR` | `{variable: (lower, upper)}` (declared only; no estimator implements them yet) |
+| `prior` | `ModelType.BVAR`, `SBVAR` | Minnesota prior hyperparameters, as a plain dict (see §3a) |
 
 See [`examples/example_var_model.py`](examples/example_var_model.py) for a
 complete worked example (including a synthetic panel, so it runs standalone).
+
+### 3a. The built-in BVAR / SBVAR estimator
+
+[`engine/bvar.py`](engine/bvar.py) is a Minnesota-prior Bayesian VAR
+(conjugate normal-inverse-Wishart via dummy observations, so a fit is one
+least-squares solve) with recursive Cholesky identification. `make_fit`
+returns the `fit` callable a spec needs:
+
+```python
+from backtesting import ModelSpec, ModelType, bvar
+
+ORDER = ("BCPI", "OUTPUT_GAP", "UNEMP", "CPI_TRIM", "POLICY_RATE", "USDCAD")  # slow to fast
+spec = ModelSpec(
+    model_id="sbvar_demo",
+    model_type=ModelType.SBVAR,
+    variables=("CPI_TRIM", "BCPI", "OUTPUT_GAP", "UNEMP", "POLICY_RATE", "USDCAD"),  # target first
+    lags=4,
+    prior={"lam": 0.2, "decay": 1.0, "delta": 1.0},
+    ordering=ORDER,
+    fit=bvar.make_fit(4, {"lam": 0.2}, ordering=ORDER, block_exogenous=("BCPI",)),
+)
+```
+
+Prior keys: `lam` (overall tightness, or `"ml"` to pick it by marginal
+likelihood inside each training window), `decay`, `delta` (own-lag prior
+mean, one number or `{variable: value}`; 1 = random walk, use well below 1
+for stationary series like inflation rates and gaps, otherwise the model
+extrapolates drifts at long horizons), `sum_coef`, `dummy_initial`. `block_exogenous` names
+variables whose equations only see their own block's lags (world commodity
+prices in a small-open-economy model). Outside the backtester the fitted
+`BVAR` object also gives `irf`, `irf_draws`, `fevd`, `simulate` (fan charts)
+and `scenario` (a path for one variable delivered by its own structural
+shock), which is what the presentation charts come from.
+
+### 3b. Idea files
+
+[`ideas/`](ideas/) holds one module per candidate model idea, built on the
+engine. [`ideas/sbvar_six_variable.py`](ideas/sbvar_six_variable.py) defines
+the six-slot SBVAR (commodity, inflation, labour, rate, activity, fx), the
+alternative series for each slot, `build_spec`, `run_grid` (every
+combination on one common sample) and `option_effects` (head-to-head win
+rate of each option holding the rest fixed).
+[`notebooks/sbvar_prototype.ipynb`](../../notebooks/sbvar_prototype.ipynb)
+is the worked run and keeps its outputs so the results are readable without
+re-running. The input panel comes from `helpers.panel.build_panel`.
 
 ## 4. Configuring a run — `DataConfig` / `RunConfig`
 
@@ -319,4 +364,6 @@ forecast, directional accuracy.
 | [`results_log.py`](engine/results_log.py) | CSV schema + append/read/count helpers |
 | [`runner.py`](engine/runner.py) | orchestrator (`run_model_tests`) |
 | [`registry.py`](engine/registry.py) | generic registry used by the three extension points above |
+| [`bvar.py`](engine/bvar.py) | Minnesota-prior BVAR with Cholesky identification: the SBVAR estimator (§3a) |
+| [`ideas/sbvar_six_variable.py`](ideas/sbvar_six_variable.py) | the six-slot SBVAR idea: option grid, spec builders, robustness summaries (§3b) |
 | [`examples/example_var_model.py`](examples/example_var_model.py) | worked example, runnable standalone |

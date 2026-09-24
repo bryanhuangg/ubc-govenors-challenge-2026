@@ -9,12 +9,16 @@ for using it.
 ## Layout and what the names mean
 
 ```
-src/helpers/          shared library: data fetchers (Valet, StatCan, FRED), policy targets
+src/helpers/          shared library: data fetchers (Valet, StatCan, FRED), policy targets,
+                      panel.py (series registry -> quarterly panel the backtester takes)
 tests/                everything we RUN to evaluate things. Not unit tests.
   backtesting/        model testing framework: candidates vs benchmarks
+    engine/bvar.py    Minnesota-prior BVAR + Cholesky identification (the SBVAR estimator)
+    ideas/            one file per candidate model idea (sbvar_six_variable.py)
   eda/                variable screening: does a series earn a slot in the model
 reports/              generated output, gitignored except its README (reports/eda/<slug>/ from the screener)
-notebooks/examples/   two smoke-test notebooks, one per package
+notebooks/            worked runs (sbvar_prototype.ipynb, committed WITH outputs so results are readable on GitHub)
+  examples/           two smoke-test notebooks, one per package, committed without outputs
 data/raw/             downloaded inputs (StatCan cache); created on demand and NOT gitignored, so commit only what you mean to
 references/           papers and the data-source inventory
 ```
@@ -43,7 +47,7 @@ Rules that came out of deliberate decisions, so do not undo them casually:
 
 `pyproject.toml` lists packages explicitly with a `package-dir` mapping:
 `helpers` from `src/`, `backtesting` from `tests/backtesting`, `eda` from
-`tests/eda`, plus their `engine` and `examples` subpackages. After
+`tests/eda`, plus their `engine`, `examples` and `ideas` subpackages. After
 `pip install -e ".[dev]"` all three import from any directory. **Adding a
 subpackage means adding it to that list.** Reinstall after any folder move.
 
@@ -90,8 +94,14 @@ See `references/data_sources.md` for the inventory. The ones that bite:
   percentage changes, not indices. Difference them; never take growth rates.
   The screener infers this from the values and prints "Series read as"; the
   `--units` flag overrides it.
-- Valet `STATIC_TOTALCPICHANGE` starts in 2009 and `FXUSDCAD` in 2017. Longer
-  history means the StatCan index (`v41690973`) or the retired `IEXE0101`.
+- Valet `STATIC_TOTALCPICHANGE` and `CPI_TRIM` start in 1995, `FXUSDCAD` in
+  2017 and `V39079` (overnight target) in 2009. `helpers/panel.py` splices
+  longer histories for the policy rate (StatCan Bank rate minus 25 bp) and
+  USD/CAD (StatCan `v37426` then Valet `FXMUSDCAD`); see its docstring before
+  changing either.
+- `INDINF_OUTGAPMPR_Q` is the Bank's *current* output-gap estimate for every
+  past quarter, not what it believed at the time. Backtests on it are
+  optimistic, like everything else here that uses revised data.
 - StatCan stamps "at annual rates" onto dollar levels. Do not trust source
   text about units; trust the numbers.
 - FRED targets need `FRED_API_KEY`; without it they are skipped with a note,
@@ -118,9 +128,16 @@ console output to need `errors="replace"`. Git converts line endings; the
 
 ## What is next
 
-In rough order: a `quick_run` helper for notebooks (rolling backtest only,
-scratch log by default), a panel builder in `helpers/` that turns fetched
-series into the quarterly frame the backtester expects, ready-made VAR and
-BVAR adapters, one file per candidate idea under `tests/backtesting/ideas/`,
-a seed for the Monte Carlo draws, and moving backtest results to one file per
-deliberate run under `reports/`.
+Done so far: the panel builder (`helpers/panel.py`), a BVAR/SBVAR estimator
+(`backtesting/engine/bvar.py`), the first idea file
+(`backtesting/ideas/sbvar_six_variable.py`) and its notebook, which writes
+its own log to `reports/sbvar/results_log.csv` rather than the shared one.
+
+In rough order: `data/raw/boc_mpr_forecasts.csv` (Valet carries the MPR
+projection tables as `MPR_<yyyy>M<mm>_SQP_CAN_CPI_YOY` and friends, so it can
+be built from the API), a `quick_run` helper for notebooks (rolling backtest
+only, scratch log by default), a plain VAR adapter alongside the BVAR, sign
+restrictions in the SBVAR (declared on `ModelSpec`, not implemented), a seed
+for the Monte Carlo draws, real-time vintages for the output gap, and a
+helper that reads the one-file-per-run logs under `reports/` back into one
+table.
