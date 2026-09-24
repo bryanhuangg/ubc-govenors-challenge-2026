@@ -11,9 +11,9 @@ for using it.
 ```
 src/helpers/          shared library: data fetchers (Valet, StatCan, FRED), policy targets,
                       panel.py (series registry -> quarterly panel the backtester takes)
+src/models/           estimators: bsvars.py + bsvars_fit.R (bridge to the R package bsvars)
 tests/                everything we RUN to evaluate things. Not unit tests.
   backtesting/        model testing framework: candidates vs benchmarks
-    engine/bsvars.py  bridge to the R package bsvars (the SBVAR estimator) + bsvars_fit.R
   eda/                variable screening: does a series earn a slot in the model
 reports/              generated output, gitignored except its README (reports/eda/<slug>/ from the screener)
 notebooks/            worked runs (sbvar_prototype.ipynb, committed WITH outputs so results are readable on GitHub)
@@ -27,6 +27,9 @@ Rules that came out of deliberate decisions, so do not undo them casually:
 - **`tests/` means evaluation, not software tests.** There are no pytest unit
   tests and we are not adding any. Correctness is checked with golden runs
   (below) and the smoke-test notebooks.
+- **Models live in `src/models/`, evaluation in `tests/`.** An estimator
+  exposes `make_fit(...)` for a `ModelSpec` and never imports `backtesting`;
+  the backtester never imports a specific model.
 - **Each evaluation package keeps its code in `engine/`** and only workspace
   files at the top level. Public faces stay outside `engine/`: `tests/eda/screen.py`
   and `cli.py`; for backtesting the package `__init__.py` is the facade.
@@ -45,8 +48,9 @@ Rules that came out of deliberate decisions, so do not undo them casually:
 ## Packaging
 
 `pyproject.toml` lists packages explicitly with a `package-dir` mapping:
-`helpers` from `src/`, `backtesting` from `tests/backtesting`, `eda` from
-`tests/eda`, plus their `engine` and `examples` subpackages. After
+`helpers` and `models` from `src/`, `backtesting` from `tests/backtesting`,
+`eda` from `tests/eda`, plus their `engine` and `examples` subpackages.
+`models` ships its `.R` file as package data. After
 `pip install -e ".[dev]"` all three import from any directory. **Adding a
 subpackage means adding it to that list.** Reinstall after any folder move.
 
@@ -111,7 +115,7 @@ See `references/data_sources.md` for the inventory. The ones that bite:
 ## R
 
 The SBVAR is estimated by the R package `bsvars`, called from Python through
-`backtesting/engine/bsvars.py` (a subprocess running `bsvars_fit.R`). You need
+`src/models/bsvars.py` (a subprocess running `bsvars_fit.R` next to it). You need
 R and `install.packages("bsvars")`; Rscript is found from `RSCRIPT`, the PATH,
 or `C:/Program Files/R/R-*/bin`. Keep the R side to that one script: it
 estimates, forecasts and writes CSVs, and everything else stays in Python so
@@ -139,7 +143,7 @@ console output to need `errors="replace"`. Git converts line endings; the
 ## What is next
 
 Done so far: the panel builder (`helpers/panel.py`), the bsvars bridge
-(`backtesting/engine/bsvars.py`) and `notebooks/sbvar_prototype.ipynb`, which
+(`models/bsvars.py`) and `notebooks/sbvar_prototype.ipynb`, which
 writes its own log to `reports/sbvar/results_log.csv` rather than the shared one.
 
 In rough order: `data/raw/boc_mpr_forecasts.csv` (Valet carries the MPR

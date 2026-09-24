@@ -17,6 +17,7 @@ so you also need R (4.5 or later) and, in R, `install.packages("bsvars")`.
 
 ```
 src/helpers/        Shared helpers: data fetchers, policy targets, quarterly panel builder (panel.py)
+src/models/         Estimators: the bsvars bridge (bsvars.py + bsvars_fit.R)
 tests/              Everything we run to evaluate things (no unit tests)
   backtesting/      Model backtesting framework (code in engine/): candidates vs benchmarks, see README.md
   eda/              Variable screening package (code in engine/) and its runs: shortlist, kept reports

@@ -85,16 +85,19 @@ complete worked example (including a synthetic panel, so it runs standalone).
 
 ### 3a. The SBVAR estimator: bsvars
 
-The team's structural BVAR is estimated by the R package
+Estimators live in [`src/models/`](../../src/models/), not here. The team's
+structural BVAR is estimated by the R package
 [`bsvars`](https://github.com/bsvars/bsvars) (Gibbs sampler, lower-triangular
 structural matrix so shocks are identified in column order, hierarchical
-Minnesota-type prior with estimated shrinkage). [`engine/bsvars.py`](engine/bsvars.py)
-runs [`engine/bsvars_fit.R`](engine/bsvars_fit.R) in a subprocess and reads
-its CSVs back. `bsvars.fit` gives forecasts and impulse responses for a
+Minnesota-type prior with estimated shrinkage).
+[`models/bsvars.py`](../../src/models/bsvars.py) runs
+[`models/bsvars_fit.R`](../../src/models/bsvars_fit.R) in a subprocess and
+reads its CSVs back. `bsvars.fit` gives forecasts and impulse responses for a
 notebook; `bsvars.make_fit` gives the `fit` callable a spec needs:
 
 ```python
-from backtesting import ModelSpec, ModelType, bsvars
+from backtesting import ModelSpec, ModelType
+from models import bsvars
 
 ORDER = ("BCPI", "OUTPUT_GAP", "UNEMP", "CPI_TRIM", "POLICY_RATE", "USDCAD")  # slow to fast
 spec = ModelSpec(
@@ -355,5 +358,4 @@ forecast, directional accuracy.
 | [`results_log.py`](engine/results_log.py) | CSV schema + append/read/count helpers |
 | [`runner.py`](engine/runner.py) | orchestrator (`run_model_tests`) |
 | [`registry.py`](engine/registry.py) | generic registry used by the three extension points above |
-| [`bsvars.py`](engine/bsvars.py), [`bsvars_fit.R`](engine/bsvars_fit.R) | bridge to the R package bsvars: the SBVAR estimator (§3a) |
 | [`examples/example_var_model.py`](examples/example_var_model.py) | worked example, runnable standalone |
