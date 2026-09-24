@@ -1,0 +1,72 @@
+# Estimate a structural BVAR with the bsvars package and write forecasts (and
+# optionally impulse responses) to CSV. Called by bsvars.py; not meant to be
+# run by hand, but you can:
+#
+#   Rscript bsvars_fit.R <panel.csv> <out_dir> <p> <S> <burn> <horizon> <irf_horizon> <seed> <stationary> <standardize> <shrink> <hyper_s_AA>
+#
+# panel.csv      one column per variable in structural order (first = ordered
+#                first, lower-triangular identification), no date column
+# stationary     comma-separated 0/1 per column; 1 = prior mean of zero on the
+#                own lag, 0 = random-walk prior mean (bsvars' `stationary`)
+# standardize    1 = centre and scale each column inside this window before
+#                estimating, then map forecasts and IRFs back to data units.
+#                bsvars' prior precision is the same for every coefficient
+#                whatever the regressor's scale, so on raw data (BCPI ~650,
+#                rates ~2) the prior is flat for the large series and tight
+#                on the constant; standardising makes it mean what it says.
+# shrink         multiplies the prior precision on the autoregressive
+#                coefficients (A_V_inv); 1 = bsvars default, 10 = ten times tighter
+# hyper_s_AA     scale of the third-level hyperprior on the overall shrinkage of the
+#                autoregressive coefficients; bsvars default 10, smaller = tighter
+# irf_horizon    0 skips the impulse responses
+#
+# Writes forecast.csv (variable, horizon, mean, median, q05, q16, q84, q95)
+# and, if asked, irf.csv (variable, shock, horizon, median, q16, q84), all in
+# data units.
+
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) != 12) stop("expected 12 arguments, got ", length(args))
+panel_csv <- args[1]; out_dir <- args[2]
+p <- as.integer(args[3]); S <- as.integer(args[4]); burn <- as.integer(args[5])
+horizon <- as.integer(args[6]); irf_horizon <- as.integer(args[7]); seed <- as.integer(args[8])
+stationary <- as.logical(as.integer(strsplit(args[9], ",")[[1]]))
+standardize <- as.integer(args[10]) == 1L
+shrink <- as.numeric(args[11]); hyper_s_AA <- as.numeric(args[12])
+
+suppressMessages(library(bsvars))
+y <- as.matrix(read.csv(panel_csv, check.names = FALSE))
+vars <- colnames(y); N <- ncol(y)
+if (length(stationary) != N) stop("stationary flags do not match the number of columns")
+
+mu <- if (standardize) colMeans(y) else rep(0, N)
+sdv <- if (standardize) apply(y, 2, sd) else rep(1, N)
+z <- sweep(sweep(y, 2, mu, "-"), 2, sdv, "/")
+
+set.seed(seed)
+spec <- specify_bsvar$new(data = z, p = p, stationary = stationary)
+if (shrink != 1) spec$prior$A_V_inv <- spec$prior$A_V_inv * shrink
+if (hyper_s_AA != 10) spec$prior$hyper_s_AA <- hyper_s_AA
+post <- estimate(spec, S = burn, show_progress = FALSE)
+post <- estimate(post, S = S, show_progress = FALSE)
+
+q <- function(x) c(mean = mean(x), median = median(x), q05 = quantile(x, .05, names = FALSE),
+                   q16 = quantile(x, .16, names = FALSE), q84 = quantile(x, .84, names = FALSE),
+                   q95 = quantile(x, .95, names = FALSE))
+
+fc <- forecast(post, horizon = horizon)$forecasts  # N x horizon x S, standardised units
+rows <- list()
+for (i in seq_len(N)) for (h in seq_len(horizon))
+  rows[[length(rows) + 1]] <- data.frame(variable = vars[i], horizon = h, t(q(fc[i, h, ] * sdv[i] + mu[i])))
+write.csv(do.call(rbind, rows), file.path(out_dir, "forecast.csv"), row.names = FALSE)
+
+if (irf_horizon > 0) {
+  irf <- compute_impulse_responses(post, horizon = irf_horizon)  # N x N x (h+1) x S, [variable, shock, h, draw]
+  rows <- list()
+  for (i in seq_len(N)) for (j in seq_len(N)) for (h in 0:irf_horizon) {
+    d <- irf[i, j, h + 1, ] * sdv[i]  # response of variable i in its own units
+    rows[[length(rows) + 1]] <- data.frame(variable = vars[i], shock = vars[j], horizon = h,
+                                           median = median(d), q16 = quantile(d, .16, names = FALSE),
+                                           q84 = quantile(d, .84, names = FALSE))
+  }
+  write.csv(do.call(rbind, rows), file.path(out_dir, "irf.csv"), row.names = FALSE)
+}

@@ -83,38 +83,41 @@ using a field that doesn't belong to the declared `model_type`:
 See [`examples/example_var_model.py`](examples/example_var_model.py) for a
 complete worked example (including a synthetic panel, so it runs standalone).
 
-### 3a. The built-in SBVAR estimator
+### 3a. The SBVAR estimator: bsvars
 
-[`engine/bvar.py`](engine/bvar.py) is a Minnesota-prior Bayesian VAR
-(conjugate, via dummy observations, so a fit is one least-squares solve)
-with recursive Cholesky identification. `make_fit` returns the `fit`
-callable a spec needs; the fitted `BVAR` also gives `forecast_all`, `irf`
-and `irf_frame` for the charts.
+The team's structural BVAR is estimated by the R package
+[`bsvars`](https://github.com/bsvars/bsvars) (Gibbs sampler, lower-triangular
+structural matrix so shocks are identified in column order, hierarchical
+Minnesota-type prior with estimated shrinkage). [`engine/bsvars.py`](engine/bsvars.py)
+runs [`engine/bsvars_fit.R`](engine/bsvars_fit.R) in a subprocess and reads
+its CSVs back. `bsvars.fit` gives forecasts and impulse responses for a
+notebook; `bsvars.make_fit` gives the `fit` callable a spec needs:
 
 ```python
-from backtesting import ModelSpec, ModelType, bvar
+from backtesting import ModelSpec, ModelType, bsvars
 
 ORDER = ("BCPI", "OUTPUT_GAP", "UNEMP", "CPI_TRIM", "POLICY_RATE", "USDCAD")  # slow to fast
-PRIOR = {"lam": 0.1, "delta": {"BCPI": 1.0, "USDCAD": 1.0, "POLICY_RATE": 0.9,
-                                "CPI_TRIM": 0.3, "OUTPUT_GAP": 0.5, "UNEMP": 0.8}}
 spec = ModelSpec(
-    model_id="sbvar6_cpi_trim_lags4",
+    model_id="bsvars6_cpi_trim_lags4",
     model_type=ModelType.SBVAR,
     variables=("CPI_TRIM", "BCPI", "OUTPUT_GAP", "UNEMP", "POLICY_RATE", "USDCAD"),  # target first
     lags=4,
-    prior=PRIOR,
     ordering=ORDER,
-    fit=bvar.make_fit(4, PRIOR, ordering=ORDER),
+    fit=bsvars.make_fit(4, ordering=ORDER, stationary=("OUTPUT_GAP", "UNEMP", "CPI_TRIM")),
 )
 ```
 
-Prior keys: `lam` (overall tightness), `decay` (lag decay), `delta` (own
-first-lag prior mean, one number or `{variable: value}`; 1 = random walk,
-well below 1 for stationary series such as inflation rates and gaps,
-otherwise the model extrapolates drifts at long horizons).
+`stationary` names the variables whose own-lag prior mean is zero rather
+than a random walk (inflation rates, gaps, unemployment). By default the
+bridge standardises each series inside the window (bsvars' prior precision
+ignores regressor scale) and returns the posterior median path (a few
+explosive draws on a short window wreck the mean); `shrink` and
+`hyper_s_AA` tighten the prior if needed. Each fold refits the sampler,
+about two to three seconds on a 40-quarter window with 1000 draws, so a
+lag ablation takes minutes, not seconds.
 [`notebooks/sbvar_prototype.ipynb`](../../notebooks/sbvar_prototype.ipynb)
 is the worked run: panel from `helpers.panel.build_panel`, IRFs, forecast,
-and a lag ablation through the backtester.
+lag ablation.
 
 ## 4. Configuring a run — `DataConfig` / `RunConfig`
 
@@ -352,5 +355,5 @@ forecast, directional accuracy.
 | [`results_log.py`](engine/results_log.py) | CSV schema + append/read/count helpers |
 | [`runner.py`](engine/runner.py) | orchestrator (`run_model_tests`) |
 | [`registry.py`](engine/registry.py) | generic registry used by the three extension points above |
-| [`bvar.py`](engine/bvar.py) | Minnesota-prior BVAR with Cholesky identification: the SBVAR estimator (§3a) |
+| [`bsvars.py`](engine/bsvars.py), [`bsvars_fit.R`](engine/bsvars_fit.R) | bridge to the R package bsvars: the SBVAR estimator (§3a) |
 | [`examples/example_var_model.py`](examples/example_var_model.py) | worked example, runnable standalone |

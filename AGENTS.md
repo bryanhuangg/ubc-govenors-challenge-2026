@@ -13,7 +13,7 @@ src/helpers/          shared library: data fetchers (Valet, StatCan, FRED), poli
                       panel.py (series registry -> quarterly panel the backtester takes)
 tests/                everything we RUN to evaluate things. Not unit tests.
   backtesting/        model testing framework: candidates vs benchmarks
-    engine/bvar.py    Minnesota-prior BVAR + Cholesky identification (the SBVAR estimator)
+    engine/bsvars.py  bridge to the R package bsvars (the SBVAR estimator) + bsvars_fit.R
   eda/                variable screening: does a series earn a slot in the model
 reports/              generated output, gitignored except its README (reports/eda/<slug>/ from the screener)
 notebooks/            worked runs (sbvar_prototype.ipynb, committed WITH outputs so results are readable on GitHub)
@@ -108,6 +108,17 @@ See `references/data_sources.md` for the inventory. The ones that bite:
 - `data/raw/boc_mpr_forecasts.csv` does not exist yet, so the MPR benchmark
   logs `DATA_UNAVAILABLE`. That is expected, not a bug.
 
+## R
+
+The SBVAR is estimated by the R package `bsvars`, called from Python through
+`backtesting/engine/bsvars.py` (a subprocess running `bsvars_fit.R`). You need
+R and `install.packages("bsvars")`; Rscript is found from `RSCRIPT`, the PATH,
+or `C:/Program Files/R/R-*/bin`. Keep the R side to that one script: it
+estimates, forecasts and writes CSVs, and everything else stays in Python so
+the backtester and notebooks do not change. On this Windows setup running
+Rscript from Git Bash segfaults on load; from PowerShell or a Python
+subprocess it is fine.
+
 ## Windows notes
 
 Most of the team is on Windows. `python` may resolve to the Microsoft Store
@@ -127,8 +138,8 @@ console output to need `errors="replace"`. Git converts line endings; the
 
 ## What is next
 
-Done so far: the panel builder (`helpers/panel.py`), the SBVAR estimator
-(`backtesting/engine/bvar.py`) and `notebooks/sbvar_prototype.ipynb`, which
+Done so far: the panel builder (`helpers/panel.py`), the bsvars bridge
+(`backtesting/engine/bsvars.py`) and `notebooks/sbvar_prototype.ipynb`, which
 writes its own log to `reports/sbvar/results_log.csv` rather than the shared one.
 
 In rough order: `data/raw/boc_mpr_forecasts.csv` (Valet carries the MPR

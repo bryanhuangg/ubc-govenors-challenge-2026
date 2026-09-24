@@ -10,6 +10,9 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
+The SBVAR is estimated with the R package [`bsvars`](https://github.com/bsvars/bsvars),
+so you also need R (4.5 or later) and, in R, `install.packages("bsvars")`.
+
 ## Layout
 
 ```
