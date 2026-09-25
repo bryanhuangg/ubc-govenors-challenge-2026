@@ -11,6 +11,7 @@ across the ``engine/`` modules below; import from here and you need not care whi
     relationships  lead/lag, Granger, rolling correlation, predictive regression,
                    out-of-sample gain; redundancy against the shortlist
     verdict        transform choice and the keep/drop recommendation
+    economics      the economic reading: team notes plus sentences on the results
     analyze        orchestration; load_targets for batch runs
     figures        the eight diagnostic charts
     report         report.md and summary.json
@@ -54,6 +55,7 @@ from .engine.diagnostics import (
     stationarity,
     structural_breaks,
 )
+from .engine.economics import NOTES_PATH, economic_reading, load_notes
 from .engine.figures import make_figures
 from .engine.relationships import (
     cross_correlation,
@@ -84,6 +86,7 @@ __all__ = [
     "cross_correlation", "granger", "rolling_correlation", "predictive_regression",
     "oos_gain", "relate", "redundancy",
     "PRESENTATION_CONVENTION", "choose_transform", "build_verdict",
+    "NOTES_PATH", "load_notes", "economic_reading",
     "TargetSeries", "load_targets", "analyze",
     "make_figures", "write_report", "save",
     "build_parser", "main",

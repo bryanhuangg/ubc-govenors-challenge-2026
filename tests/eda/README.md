@@ -39,12 +39,24 @@ notebook needs. Behind it:
 | `series.py` | frequency inference and alignment; the named transforms |
 | `diagnostics.py` | coverage, moments, stationarity, seasonality, persistence, outliers, structural breaks |
 | `relationships.py` | lead/lag, Granger, rolling correlation, predictive regression, out-of-sample gain; redundancy and VIF |
-| `verdict.py` | transform choice heuristics and the keep/drop recommendation |
+| `verdict.py` | transform choice heuristics, the keep/drop recommendation and the sentence saying why |
+| `economics.py` | the economic reading: loads `variable_notes.toml` and reads the results against it |
 | `analyze.py` | orchestration; `load_targets` for batch runs |
 | `figures.py` | the eight diagnostic charts |
 | `report.py` | `report.md` and `summary.json` |
 | `../cli.py` | `python -m eda` (sits beside `screen.py`, outside engine/) |
 | `notebooks/examples/eda_smoke_test.ipynb` | at the repo root: runs every part once, end to end |
+
+## Economic notes
+
+`variable_notes.toml` in this folder is the team's economics: for each series
+ID, what it measures, the channel it works through, its typical lead, and the
+sign theory expects against each target (with the known puzzle when the data
+often disagree). The report's "Economic reading" section prints the note and
+checks every observed sign against it, flagging contradictions as Q&A risks.
+The screener never writes economics of its own: a series with no entry is
+reported as having none. Screening something new? Add its entry here, in the
+same PR as the report you keep.
 
 ## Output
 

@@ -53,6 +53,20 @@ def infer_frequency(index: pd.DatetimeIndex) -> dict:
     }
 
 
+#: What one period is called at each frequency label, for sentences like "leads by 9 months".
+_PERIOD_UNIT = {
+    "daily / business daily": "business day", "weekly": "week", "semi-monthly": "half-month",
+    "monthly": "month", "quarterly": "quarter", "semi-annual": "half-year", "annual": "year",
+}
+
+
+def periods(n: float, freq_label: str) -> str:
+    """``periods(9, "monthly")`` is ``"9 months"``; unknown frequencies say "periods"."""
+    unit = _PERIOD_UNIT.get(freq_label, "period")
+    n_str = f"{n:g}"
+    return f"{n_str} {unit}" if abs(n) == 1 else f"{n_str} {unit}s"
+
+
 def _safe_infer(index: pd.DatetimeIndex) -> str | None:
     try:
         return pd.infer_freq(index)

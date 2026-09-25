@@ -1,0 +1,224 @@
+# Economic notes the screener prints under the verdict.
+#
+# The screener computes numbers; it knows no economics. Everything it says about
+# what a variable means comes from this file, so an entry here is the team's
+# view, reviewed like any other change. A series with no entry gets a line
+# saying so; the report never invents an explanation.
+#
+# One table per series, keyed by the source's own ID: the Valet series
+# (CPI_TRIM), the StatCan vector with its "v" (v2062815), or the CSV column.
+# Matching ignores case. `aliases` lists other IDs for the same concept.
+#
+#   name          short label for the note
+#   measures      what the series is, in one or two sentences
+#   channel       why it might matter for inflation, activity or policy
+#   typical_lead  how long it usually takes to show up in the targets
+#
+# Then one sub-table per target key (python -m eda --list-targets):
+#
+#   sign    "+", "-" or "?": what a RISE in the variable, in the form it enters
+#           the model, should do to the target later, holding the target's own
+#           current value fixed. "?" when theory genuinely points both ways.
+#   why     the reasoning behind the sign, as a clause ("the Bank raises ...")
+#   puzzle  optional: the known reason the data can show the opposite sign.
+#           Printed only when the observed sign contradicts `sign`.
+
+# --- Inflation ---------------------------------------------------------------
+
+[CPI_TRIM]
+name = "CPI-trim"
+measures = "Core inflation: y/y CPI after dropping, each month, the components whose price changes fall in the top and bottom 20% of the weighted distribution. One of the Bank's two preferred core measures."
+channel = "Strips out one-off relative price moves (gasoline, food, tax changes) to show the underlying trend the Bank targets. Headline tends to converge to core as volatile components mean-revert, and the Bank sets policy against where core is heading."
+typical_lead = "Core leads headline over roughly 6 to 18 months as energy and food shocks fade; policy responds to core within a few decisions."
+
+[CPI_TRIM.targets.cpi]
+sign = "+"
+why = "headline converges toward core as volatile components mean-revert"
+
+[CPI_TRIM.targets.cpi_trim]
+sign = "+"
+why = "core inflation is persistent, as price-setting and wage contracts carry this year's increases into next year's"
+
+[CPI_TRIM.targets.gdp_m]
+sign = "?"
+why = "rising inflation can signal strong demand (positive) but also erodes real incomes and brings tightening that slows growth a year or more later (negative)"
+
+[CPI_TRIM.targets.unemp]
+sign = "?"
+why = "the Phillips curve runs from slack to inflation (negative), while the tightening that rising core inflation provokes raises unemployment later (positive)"
+
+[CPI_TRIM.targets.rate]
+sign = "+"
+why = "the Bank's reaction function raises the policy rate when core inflation rises above target"
+
+[CPI_MEDIAN]
+name = "CPI-median"
+measures = "Core inflation: the y/y price change at the 50th percentile of the weighted distribution of CPI components. The Bank's other preferred core measure."
+channel = "Like CPI-trim, it filters out relative price shocks to show underlying inflation, which is what policy responds to and what headline converges to."
+typical_lead = "Leads headline over roughly 6 to 18 months as volatile components fade."
+
+[CPI_MEDIAN.targets.cpi]
+sign = "+"
+why = "headline converges toward core as volatile components mean-revert"
+
+[CPI_MEDIAN.targets.cpi_trim]
+sign = "+"
+why = "the two core measures track the same underlying trend"
+
+[CPI_MEDIAN.targets.gdp_m]
+sign = "?"
+why = "rising inflation can signal strong demand (positive) but also brings tightening that slows growth later (negative)"
+
+[CPI_MEDIAN.targets.unemp]
+sign = "?"
+why = "the Phillips curve runs from slack to inflation (negative), while the tightening that follows raises unemployment later (positive)"
+
+[CPI_MEDIAN.targets.rate]
+sign = "+"
+why = "the Bank's reaction function raises the policy rate when core inflation rises above target"
+
+[STATIC_TOTALCPICHANGE]
+name = "Total CPI inflation"
+aliases = ["v41690973"]
+measures = "Headline CPI inflation, y/y: the measure the 2% target is defined on."
+channel = "Includes food, energy and indirect taxes, so it carries supply shocks that core measures strip out. It matters because it anchors, or unanchors, inflation expectations and wage demands."
+typical_lead = "Headline shocks feed into core over several months through expectations and pass-through into other prices."
+
+[STATIC_TOTALCPICHANGE.targets.cpi]
+sign = "+"
+why = "inflation is persistent"
+
+[STATIC_TOTALCPICHANGE.targets.cpi_trim]
+sign = "+"
+why = "energy and food shocks pass into other prices and wages over several months (second-round effects), though only weakly while expectations are anchored"
+
+[STATIC_TOTALCPICHANGE.targets.gdp_m]
+sign = "?"
+why = "an inflation surge from a supply shock lowers real income and growth (negative); one from strong demand coincides with high growth (positive)"
+
+[STATIC_TOTALCPICHANGE.targets.unemp]
+sign = "?"
+why = "a supply-shock surge weakens activity and raises unemployment (positive); a demand-driven one comes with a tight labour market (negative)"
+
+[STATIC_TOTALCPICHANGE.targets.rate]
+sign = "+"
+why = "the Bank's reaction function tightens when inflation rises above target"
+
+# --- Labour and activity ------------------------------------------------------
+
+[v2062815]
+name = "Unemployment rate"
+measures = "Unemployment rate, 15 years and over, seasonally adjusted, from the Labour Force Survey. Monthly, released about five weeks after the reference month."
+channel = "The main gauge of labour-market slack. Higher unemployment means less wage pressure and weaker spending: the Phillips-curve channel through which slack lowers inflation."
+typical_lead = "Slack feeds into core inflation over roughly 2 to 6 quarters; policy responds within a couple of decisions."
+
+[v2062815.targets.cpi]
+sign = "-"
+why = "more slack weakens wage growth and pricing power, lowering inflation (the Phillips curve)"
+puzzle = "headline is dominated by energy prices, which follow the global cycle rather than Canadian slack, so the link to headline is weaker than to core"
+
+[v2062815.targets.cpi_trim]
+sign = "-"
+why = "core inflation responds to domestic slack more cleanly than headline (the Phillips curve)"
+puzzle = "the Phillips curve has been flat for long stretches, and supply shocks such as 2021-22 raised inflation while unemployment was still elevated"
+
+[v2062815.targets.gdp_m]
+sign = "-"
+why = "Okun's law: rising unemployment comes with weaker output growth"
+puzzle = "unemployment lags the cycle, so after a recession it keeps rising while growth has already rebounded, which can flip the sign at longer horizons"
+
+[v2062815.targets.unemp]
+sign = "+"
+why = "unemployment is persistent, since job losses take time to reverse (hysteresis)"
+
+[v2062815.targets.rate]
+sign = "-"
+why = "the Bank cuts when slack opens up"
+
+[v65201210]
+name = "Monthly real GDP"
+measures = "Real GDP at basic prices, all industries, monthly (StatCan 36-10-0434-01). Enters as growth."
+channel = "Growth above potential opens a positive output gap, which adds demand-pull pressure to inflation and lowers unemployment."
+typical_lead = "The output gap feeds into core inflation over 2 to 6 quarters; unemployment responds within a few months."
+
+[v65201210.targets.cpi]
+sign = "+"
+why = "faster growth widens the output gap and adds demand pressure on prices"
+puzzle = "supply shocks, such as an oil price spike, push output and inflation in opposite directions"
+
+[v65201210.targets.cpi_trim]
+sign = "+"
+why = "the output gap is a leading indicator of core inflation"
+
+[v65201210.targets.gdp_m]
+sign = "+"
+why = "growth is persistent"
+
+[v65201210.targets.unemp]
+sign = "-"
+why = "Okun's law: faster growth pulls unemployment down"
+
+[v65201210.targets.rate]
+sign = "+"
+why = "the Bank's reaction function tightens when the economy runs hot"
+
+# --- Policy and financial -----------------------------------------------------
+
+[V39079]
+name = "Target for the overnight rate"
+measures = "The Bank of Canada's target for the overnight rate: the policy instrument itself."
+channel = "Transmits through borrowing costs, asset prices, the exchange rate and expectations. Higher rates cool interest-sensitive spending (housing, durables, business investment), which opens slack and lowers inflation."
+typical_lead = "The Bank's rule of thumb is 1 to 2 quarters for the peak effect on spending and 18 to 24 months for the full effect on inflation."
+
+[V39079.targets.cpi]
+sign = "-"
+why = "tightening lowers inflation through demand, but with an 18 to 24 month lag, beyond most of the horizons tested here"
+puzzle = "the Bank raises rates when inflation is already rising (the reaction function), and mortgage interest cost is in Canadian CPI, so a hike raises measured CPI directly"
+
+[V39079.targets.cpi_trim]
+sign = "-"
+why = "tightening lowers core inflation through demand, with a long lag"
+puzzle = "reverse causality: the Bank hikes when core inflation is rising, so at short horizons rate increases are followed by still-high inflation"
+
+[V39079.targets.gdp_m]
+sign = "-"
+why = "higher borrowing costs reduce interest-sensitive spending, with the peak effect after 1 to 2 quarters"
+puzzle = "the Bank tightens in strong economies, so rate increases coincide with high growth before the effect bites"
+
+[V39079.targets.unemp]
+sign = "+"
+why = "tightening cools labour demand and raises unemployment with a lag"
+puzzle = "the Bank hikes when the labour market is tight and unemployment is falling, so the reaction function dominates at short horizons"
+
+[V39079.targets.rate]
+sign = "+"
+why = "policy is smoothed, and the Bank moves in sequences of same-direction steps"
+
+[FXUSDCAD]
+name = "USD/CAD exchange rate"
+aliases = ["IEXE0101"]
+measures = "Canadian dollars per US dollar, daily. A rise is a weaker Canadian dollar."
+channel = "Depreciation raises import prices (exchange-rate pass-through) and makes exports more competitive. The CAD also moves with oil prices, so the exchange rate carries commodity and terms-of-trade shocks into the Canadian economy."
+typical_lead = "Pass-through to consumer prices is small and spread over 1 to 2 years; trade volumes respond over several quarters."
+
+[FXUSDCAD.targets.cpi]
+sign = "+"
+why = "a weaker dollar makes imported goods more expensive (pass-through)"
+puzzle = "the CAD tends to weaken when oil prices fall, and cheaper gasoline lowers headline CPI directly, which can swamp pass-through"
+
+[FXUSDCAD.targets.cpi_trim]
+sign = "+"
+why = "pass-through reaches core goods prices, more slowly and less than headline"
+puzzle = "a weaker CAD often signals a negative terms-of-trade shock that weakens demand and, with it, core inflation"
+
+[FXUSDCAD.targets.gdp_m]
+sign = "?"
+why = "depreciation boosts net exports (positive), but it usually reflects falling commodity prices that hurt Canadian income and investment (negative)"
+
+[FXUSDCAD.targets.unemp]
+sign = "?"
+why = "competitiveness gains lower unemployment, while the terms-of-trade loss behind the depreciation raises it"
+
+[FXUSDCAD.targets.rate]
+sign = "?"
+why = "a weaker dollar adds to inflation and invites tightening (positive), but the CAD also weakens because the Bank is cutting relative to the Fed (negative)"

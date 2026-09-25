@@ -12,6 +12,7 @@ import pandas as pd
 
 from .config import (
     LEAD_CORR,
+    MARGINAL_RMSE_RATIO,
     NEAR_DUPLICATE_CORR,
     OUTLIER_SHARE_FLAG,
     PUBLICATION_LAG_DAYS,
@@ -19,7 +20,7 @@ from .config import (
     STRONG_SEASONAL,
     THIN_HISTORY_YEARS,
 )
-from .series import TRANSFORM_LABELS
+from .series import TRANSFORM_LABELS, periods
 
 #: What the Bank reports each kind of series as, which is how judges expect it.
 PRESENTATION_CONVENTION = {
@@ -178,32 +179,120 @@ def build_verdict(result: dict) -> dict:
         flags.append(f"structural break at {', '.join(broken)} — expect a Q&A question on this")
 
     keeps = []
+    gate_rows = []
     for key, rel in result.get("relationships", {}).items():
         xc = rel.get("cross_correlation", {})
         if "error" in xc:
+            gate_rows.append({
+                "target": rel.get("target", key),
+                "evaluated": False,
+                "note": xc.get("error", "not evaluated"),
+                "passed": False,
+            })
             continue
         lead, corr = xc.get("peak_lead", 0), abs(xc.get("peak_corr", 0))
         oos_wins = [h for h, v in rel.get("oos", {}).items() if v.get("beats_benchmark")]
-        if corr >= LEAD_CORR and lead > 0:
+        granger = rel.get("granger", {})
+
+        lead_test = bool(corr >= LEAD_CORR and lead > 0)
+        oos_test = bool(oos_wins)
+        granger_test = bool(granger.get("causes_at_5pct"))
+
+        if lead_test:
             strengths.append(f"leads {rel['target']} by {lead} periods (|ρ|={corr:.2f})")
-        if oos_wins:
-            strengths.append(f"beats the AR benchmark for {rel['target']} at h={oos_wins}")
-        if (corr >= LEAD_CORR and lead > 0) or oos_wins or rel.get("granger", {}).get("causes_at_5pct"):
+        if oos_test:
+            strengths.append(f"beats the AR benchmark for {rel['target']} at h={sorted(oos_wins)}")
+
+        passed = lead_test or oos_test or granger_test
+        if passed:
             keeps.append(rel["target"])
 
+        ratios = [v["rmse_ratio"] for v in rel.get("oos", {}).values() if "rmse_ratio" in v]
+        best_ratio = min(ratios) if ratios else None
+        # Clear evidence is a lead, or an out-of-sample gain of 2% or more. A pass
+        # carried only by Granger or a sliver of RMSE is marginal.
+        clear = lead_test or (oos_test and best_ratio is not None and best_ratio < MARGINAL_RMSE_RATIO)
+        gate_rows.append({
+            "target": rel["target"],
+            "evaluated": True,
+            "frequency": rel.get("aligned_frequency", ""),
+            "peak_lead": lead,
+            "peak_corr": xc.get("peak_corr"),
+            "lead_test": lead_test,
+            "oos_win_horizons": sorted(oos_wins),
+            "best_rmse_ratio": best_ratio,
+            "oos_test": oos_test,
+            "granger_pvalue": granger.get("best_pvalue"),
+            "granger_lag": granger.get("best_lag"),
+            "granger_test": granger_test,
+            "passed": passed,
+            "marginal": bool(passed and not clear),
+        })
+
     red = result.get("redundancy", {})
-    if red.get("applicable") and red.get("max_abs_corr", 0) > NEAR_DUPLICATE_CORR:
+    max_overlap = red.get("max_abs_corr", 0) if red.get("applicable") else 0
+    if max_overlap > NEAR_DUPLICATE_CORR:
         flags.append(f"near-duplicate of {red['most_similar']} already on the shortlist")
 
-    if keeps and not (red.get("max_abs_corr", 0) > NEAR_DUPLICATE_CORR):
+    if keeps and not (max_overlap > NEAR_DUPLICATE_CORR):
         rec = f"KEEP — informative for: {', '.join(sorted(set(keeps)))}"
     elif keeps:
         rec = f"KEEP ONE — informative for {', '.join(sorted(set(keeps)))}, but overlaps the shortlist"
     else:
         rec = "WEAK — no lead, no Granger causality, and no out-of-sample gain against any target"
 
+    reason = _verdict_reason(gate_rows, bool(keeps) and max_overlap > NEAR_DUPLICATE_CORR, red)
+
+    gate = {
+        "rule": (
+            "A variable passes for a target when ANY of the three tests below holds. "
+            "Passing at least one target gives KEEP, passing none gives WEAK, and a "
+            f"correlation above {NEAR_DUPLICATE_CORR} with something already on the "
+            "shortlist downgrades KEEP to KEEP ONE."
+        ),
+        "tests": [
+            {
+                "name": "Leads the target",
+                "criterion": f"peak |correlation| >= {LEAD_CORR} at a positive lead",
+                "threshold": LEAD_CORR,
+                "set_in": "config.LEAD_CORR",
+            },
+            {
+                "name": "Beats the AR benchmark",
+                "criterion": "out-of-sample RMSE ratio < 1.0 at one or more horizons",
+                "threshold": 1.0,
+                "set_in": "relationships.oos_gain (fixed at 1.0)",
+            },
+            {
+                "name": "Granger causality",
+                "criterion": "lowest p-value across the tested lags < 0.05",
+                "threshold": 0.05,
+                "set_in": "relationships.granger (fixed at 0.05)",
+            },
+        ],
+        "per_target": gate_rows,
+        "n_targets_evaluated": sum(1 for r in gate_rows if r.get("evaluated")),
+        "n_targets_passed": len(set(keeps)),
+        "redundancy_downgrade": bool(keeps) and max_overlap > NEAR_DUPLICATE_CORR,
+        "caveats": [
+            "The three tests are combined with OR, so any one of them alone carries a pass. "
+            "The gate is tuned to avoid discarding a useful variable, so it is permissive.",
+            "Granger causality takes the lowest p-value across every tested lag and compares "
+            "it to 0.05, which inflates the false-positive rate well above 5%. Treat it as "
+            "the weakest of the three tests.",
+            "Beating the AR benchmark counts any RMSE ratio below 1.0, with no test of "
+            "significance, so an improvement of a fraction of a percent counts as a win.",
+            f"A pass is marked marginal when it rests only on Granger or on an RMSE gain under "
+            f"{(1 - MARGINAL_RMSE_RATIO) * 100:.0f}%, with no lead. The label is for reading the "
+            "result; it does not change the recommendation.",
+            "Red flags are advisory. They never change the recommendation.",
+        ],
+    }
+
     return {
         "recommendation": rec,
+        "reason": reason,
+        "gate": gate,
         "recommended_transform": result["transform_choice"]["transform"],
         "recommended_transform_label": result["transform_choice"]["label"],
         "transform_reason": result["transform_choice"]["reason"],
@@ -213,3 +302,68 @@ def build_verdict(result: dict) -> dict:
         "strengths": strengths,
         "red_flags": flags,
     }
+
+
+def _evidence(row: dict) -> list[str]:
+    """The tests a target passed, each with the number that passed it."""
+    out = []
+    if row["lead_test"]:
+        out.append(f"leads it by {periods(row['peak_lead'], row['frequency'])} with "
+                   f"|ρ| = {abs(row['peak_corr']):.2f}, above the {LEAD_CORR} floor")
+    if row["oos_test"]:
+        r = row["best_rmse_ratio"]
+        out.append(f"beats the AR benchmark out of sample at h={row['oos_win_horizons']} "
+                   f"(best RMSE ratio {r:.3f}, a {(1 - r) * 100:.1f}% gain)")
+    if row["granger_test"]:
+        out.append(f"Granger-causes it (p = {row['granger_pvalue']:.4f} at lag {row['granger_lag']})")
+    return out
+
+
+def _marginal_basis(row: dict) -> str:
+    bits = []
+    if row["granger_test"]:
+        bits.append("Granger")
+    if row["oos_test"]:
+        bits.append(f"an RMSE gain under {(1 - MARGINAL_RMSE_RATIO) * 100:.0f}%")
+    return " and ".join(bits) or "no clear test"
+
+
+def _verdict_reason(rows: list[dict], downgraded: bool, red: dict) -> str:
+    """One paragraph: which test decided the call, against which target, and how close it was."""
+    evaluated = [r for r in rows if r.get("evaluated")]
+    if not evaluated:
+        return "No target could be evaluated, so there is no evidence either way."
+    passed = [r for r in evaluated if r["passed"]]
+    clear = [r for r in passed if not r["marginal"]]
+    marginal = [r for r in passed if r["marginal"]]
+    failed = [r for r in evaluated if not r["passed"]]
+
+    if not passed:
+        closest = max(evaluated, key=lambda r: abs(r.get("peak_corr") or 0))
+        ratio = closest.get("best_rmse_ratio")
+        gp = closest.get("granger_pvalue")
+        return (
+            f"Fails all three tests for every one of the {len(evaluated)} target(s) evaluated. "
+            f"Closest call: {closest['target']} (peak |ρ| = {abs(closest.get('peak_corr') or 0):.2f} "
+            f"at lead {closest.get('peak_lead')}, best RMSE ratio "
+            f"{'—' if ratio is None else f'{ratio:.3f}'}, Granger p = {'—' if gp is None else f'{gp:.4f}'})."
+        )
+
+    parts = [f"Passes for {len(passed)} of {len(evaluated)} target(s)."]
+    if clear:
+        best = min(clear, key=lambda r: (not r["lead_test"], r.get("best_rmse_ratio") or 1.0))
+        parts.append(f"Strongest evidence is for {best['target']}: it {'; it '.join(_evidence(best))}.")
+        others = [r["target"] for r in clear if r is not best]
+        if others:
+            parts.append(f"Also a clear pass for {'; '.join(others)}.")
+    for r in marginal:
+        parts.append(f"Marginal for {r['target']}: the pass rests only on {_marginal_basis(r)}, "
+                     "so it would not survive a stricter gate.")
+    if failed:
+        parts.append(f"Fails all three tests for {'; '.join(r['target'] for r in failed)}.")
+    if not clear:
+        parts.append("Every pass is marginal, so treat this KEEP as provisional.")
+    if downgraded:
+        parts.append(f"Downgraded to KEEP ONE: its correlation with {red['most_similar']} on the "
+                     f"shortlist ({red['max_abs_corr']:.2f}) is above {NEAR_DUPLICATE_CORR}.")
+    return " ".join(parts)
