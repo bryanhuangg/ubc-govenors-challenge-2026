@@ -47,6 +47,16 @@ notebook needs. Behind it:
 | `../cli.py` | `python -m eda` (sits beside `screen.py`, outside engine/) |
 | `notebooks/examples/eda_smoke_test.ipynb` | at the repo root: runs every part once, end to end |
 
+## Reading the verdict
+
+KEEP means **not obviously useless**, not "belongs in the model". A variable
+earns KEEP by passing any one of three permissive tests (leads the target,
+beats an AR benchmark out of sample, Granger-causes it) for any one target.
+Whether it belongs in the model is decided by backtesting it against the
+shortlist. The report prints this under every verdict, along with a count of
+clear against marginal passes; weigh the clear ones. WEAK is the informative
+result: failing tests this lenient is strong evidence against a variable.
+
 ## Economic notes
 
 `variable_notes.toml` in this folder is the team's economics: for each series

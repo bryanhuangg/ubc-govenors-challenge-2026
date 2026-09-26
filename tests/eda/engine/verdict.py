@@ -242,6 +242,8 @@ def build_verdict(result: dict) -> dict:
         rec = "WEAK — no lead, no Granger causality, and no out-of-sample gain against any target"
 
     reason = _verdict_reason(gate_rows, bool(keeps) and max_overlap > NEAR_DUPLICATE_CORR, red)
+    meaning = VERDICT_MEANING[rec.split(" —")[0]]
+    strength = _strength(gate_rows)
 
     gate = {
         "rule": (
@@ -291,6 +293,8 @@ def build_verdict(result: dict) -> dict:
 
     return {
         "recommendation": rec,
+        "meaning": meaning,
+        "strength": strength,
         "reason": reason,
         "gate": gate,
         "recommended_transform": result["transform_choice"]["transform"],
@@ -302,6 +306,47 @@ def build_verdict(result: dict) -> dict:
         "strengths": strengths,
         "red_flags": flags,
     }
+
+
+#: What each recommendation does and does not claim. The gate is permissive on
+#: purpose, so a KEEP is the screen declining to rule a variable out, not a
+#: finding that it belongs in the model. Printed under every verdict so nobody
+#: reads more into the word than the tests support.
+VERDICT_MEANING = {
+    "KEEP": (
+        "the variable is not obviously useless. It passed at least one of three "
+        "permissive tests for at least one target. It does NOT mean the variable "
+        "belongs in the model; that is decided by backtesting it against the shortlist."
+    ),
+    "KEEP ONE": (
+        "the variable is not obviously useless, but it largely duplicates something "
+        "already on the shortlist, so keep at most one of the two. Like KEEP, it does "
+        "NOT mean the variable belongs in the model; backtesting decides that."
+    ),
+    "WEAK": (
+        "the variable failed all three tests for every target. Because the tests are "
+        "permissive, this is strong evidence it adds no forecasting value; include it "
+        "only on a clear economic argument."
+    ),
+}
+
+
+def _strength(rows: list[dict]) -> str:
+    """Count clear passes, marginal passes and fails, naming the targets in each."""
+    evaluated = [r for r in rows if r.get("evaluated")]
+    groups = [
+        ("clear pass", "clear passes", [r for r in evaluated if r["passed"] and not r["marginal"]]),
+        ("marginal pass", "marginal passes", [r for r in evaluated if r["marginal"]]),
+        ("fail", "fails", [r for r in evaluated if not r["passed"]]),
+    ]
+    parts = [f"{len(g)} {one if len(g) == 1 else many} ({'; '.join(r['target'] for r in g)})"
+             for one, many, g in groups if g]
+    if not parts:
+        return "no target could be evaluated."
+    out = ", ".join(parts) + "."
+    if evaluated and not groups[0][2] and groups[1][2]:
+        out += " Every pass is marginal, so this is the weakest kind of KEEP."
+    return out
 
 
 def _evidence(row: dict) -> list[str]:

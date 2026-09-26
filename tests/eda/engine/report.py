@@ -141,6 +141,13 @@ def write_report(result: dict, outdir: Path, figures: list[str]) -> Path:
     # --- Verdict -----------------------------------------------------------
     L.append("## Verdict\n")
     L.append(f"**{ver['recommendation']}**\n")
+    if ver.get("meaning"):
+        verdict_word = ver["recommendation"].split(" —")[0]
+        L.append(f"> **What {verdict_word} means:** {ver['meaning']}")
+        if ver.get("strength"):
+            L.append(">")
+            L.append(f"> **Strength of the case:** {ver['strength']}")
+        L.append("")
     if ver.get("reason"):
         L.append(f"*Why:* {ver['reason']}\n")
     tc = result["transform_choice"]
