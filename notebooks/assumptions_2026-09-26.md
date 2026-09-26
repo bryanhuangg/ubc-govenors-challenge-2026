@@ -1,7 +1,7 @@
-# Notebooks
+# Assumptions behind the September 2026 SBVAR notebooks
 
-One dated notebook per question, committed with outputs so the results are
-readable on GitHub without re-running. `examples/` holds the two smoke tests.
+Covers the three notebooks below and nothing later. A new batch of notebooks
+gets its own dated file like this one.
 
 | Notebook | Question | Model(s) | Sample | Folds |
 |---|---|---|---|---|
@@ -9,7 +9,7 @@ readable on GitHub without re-running. `examples/` holds the two smoke tests.
 | `model_ablation_2026-09-24.ipynb` | SBVAR vs reduced-form BVAR vs least-squares SVAR at 1, 2, 4, 8 lags | bsvars, BVAR, vars | 1996Q2-2026Q1 | 73 |
 | `variable_ablation_2026-09-26.ipynb` | Headline CPI instead of CPI-trim, and the other one-at-a-time variable swaps | bsvars | 2001Q1-2026Q1 | 54 |
 
-## Assumptions behind the three notebooks
+## The assumptions
 
 Everything below is a choice, not a fact. The ones marked **(matters)** were
 shown to move the results materially in one of the notebooks; the rest were
