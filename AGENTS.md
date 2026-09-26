@@ -68,10 +68,12 @@ subpackage means adding it to that list.** Reinstall after any folder move.
 Python imports survive moves because the code uses relative imports. These do not:
 
 1. **Computed repo paths.** `helpers/data.py` (`RAW`), `eda/engine/config.py`
-   (`REPO`), `backtesting/engine/benchmarks.py` (`DEFAULT_MPR_PATH`) and
+   (`REPO`), `eda/engine/economics.py` (`NOTES_PATH`),
+   `backtesting/engine/benchmarks.py` (`DEFAULT_MPR_PATH`) and
    `backtesting/engine/results_log.py` (`DEFAULT_LOG_PATH`) count `parents[N]`
-   from their own file. Moving a file one level changes N. Check all four after
-   any move; the smoke-test notebooks print them.
+   from their own file. Moving a file one level changes N. Check all five after
+   any move; the smoke-test notebooks print them. `NOTES_PATH` fails quietly
+   if wrong: every report just says no note is on file.
 2. **Absolute imports and `python -m` paths** in examples, notebooks and READMEs.
 3. **Relative links in READMEs.**
 4. **The setuptools package list** described above.

@@ -28,6 +28,9 @@ class Variable:
     description: str = ""
     seasonal_adjustment: str = ""
     last_release: str | None = None
+    #: The source's own ID (Valet series, StatCan vector, CSV column). Used to
+    #: find the variable's entry in ``variable_notes.toml``.
+    series_id: str = ""
 
     @property
     def slug(self) -> str:
@@ -54,6 +57,7 @@ def from_valet(series_id: str, start: str | None = None, end: str | None = None,
         series=s,
         source=f"Bank of Canada Valet · {series_id}",
         description=meta.get("description", ""),
+        series_id=series_id,
     )
 
 
@@ -77,6 +81,7 @@ def from_statcan(vector: str, start: str | None = None,
         description=title,
         seasonal_adjustment=sa,
         last_release=data.statcan_last_release(vid),
+        series_id=vid,
     )
 
 
@@ -107,6 +112,7 @@ def from_csv(path: str | Path, column: str, date_col: str | None = None,
         name=name or column,
         series=s,
         source=f"local file · {Path(path).name}:{column}",
+        series_id=column,
     )
 
 

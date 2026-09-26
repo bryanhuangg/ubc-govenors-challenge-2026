@@ -44,6 +44,17 @@ OUTLIER_SHARE_FLAG = 0.02
 # --- Relationship to targets -------------------------------------------------
 #: Peak |correlation| a leading variable needs to count as informative.
 LEAD_CORR = 0.30
+#: A pass whose only out-of-sample evidence is an RMSE ratio at or above this
+#: (a gain under 2%), with no lead, is reported as marginal. Reporting only:
+#: it never changes the recommendation.
+MARGINAL_RMSE_RATIO = 0.98
+
+# --- Economic reading ----------------------------------------------------------
+#: HAC p-value below which the predictive-regression sign counts as evidence.
+SIGN_PVALUE = 0.05
+#: Shock half-lives, in years, that split "fast" and "slow" moving series.
+FAST_HALF_LIFE_YEARS = 0.25
+SLOW_HALF_LIFE_YEARS = 1.0
 
 # --- Redundancy against the shortlist ----------------------------------------
 NEAR_DUPLICATE_CORR = 0.90

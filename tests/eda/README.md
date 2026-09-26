@@ -39,12 +39,34 @@ notebook needs. Behind it:
 | `series.py` | frequency inference and alignment; the named transforms |
 | `diagnostics.py` | coverage, moments, stationarity, seasonality, persistence, outliers, structural breaks |
 | `relationships.py` | lead/lag, Granger, rolling correlation, predictive regression, out-of-sample gain; redundancy and VIF |
-| `verdict.py` | transform choice heuristics and the keep/drop recommendation |
+| `verdict.py` | transform choice heuristics, the keep/drop recommendation and the sentence saying why |
+| `economics.py` | the economic reading: loads `variable_notes.toml` and reads the results against it |
 | `analyze.py` | orchestration; `load_targets` for batch runs |
 | `figures.py` | the eight diagnostic charts |
 | `report.py` | `report.md` and `summary.json` |
 | `../cli.py` | `python -m eda` (sits beside `screen.py`, outside engine/) |
 | `notebooks/examples/eda_smoke_test.ipynb` | at the repo root: runs every part once, end to end |
+
+## Reading the verdict
+
+KEEP means **not obviously useless**, not "belongs in the model". A variable
+earns KEEP by passing any one of three permissive tests (leads the target,
+beats an AR benchmark out of sample, Granger-causes it) for any one target.
+Whether it belongs in the model is decided by backtesting it against the
+shortlist. The report prints this under every verdict, along with a count of
+clear against marginal passes; weigh the clear ones. WEAK is the informative
+result: failing tests this lenient is strong evidence against a variable.
+
+## Economic notes
+
+`variable_notes.toml` in this folder is the team's economics: for each series
+ID, what it measures, the channel it works through, its typical lead, and the
+sign theory expects against each target (with the known puzzle when the data
+often disagree). The report's "Economic reading" section prints the note and
+checks every observed sign against it, flagging contradictions as Q&A risks.
+The screener never writes economics of its own: a series with no entry is
+reported as having none. Screening something new? Add its entry here, in the
+same PR as the report you keep.
 
 ## Output
 

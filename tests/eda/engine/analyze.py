@@ -25,6 +25,7 @@ from .diagnostics import (
     seasonality,
     structural_breaks,
 )
+from .economics import economic_reading
 from .relationships import redundancy, relate
 from .series import TRANSFORM_LABELS, infer_frequency, transform, transform_panel
 from .variable import Variable
@@ -66,11 +67,13 @@ def load_targets(target_keys: list[str] | None = None) -> tuple[list[TargetSerie
 def analyze(var: Variable, target_keys: list[str] | None = None,
             max_lag: int = 12, horizons: list[int] | None = None,
             shortlist: pd.DataFrame | None = None, units: str = "auto",
-            verbose: bool = True, targets: list[TargetSeries] | None = None) -> dict:
+            verbose: bool = True, targets: list[TargetSeries] | None = None,
+            notes: dict | None = None) -> dict:
     """Run every block and return one nested result dictionary.
 
     Pass ``targets`` from :func:`load_targets` to reuse fetched target series
     across many candidates; otherwise ``target_keys`` are fetched here.
+    ``notes`` defaults to ``tests/eda/variable_notes.toml`` (see ``load_notes``).
     """
     horizons = horizons or [1, 3, 6, 12]
     s = var.series.dropna().sort_index()
@@ -85,6 +88,7 @@ def analyze(var: Variable, target_keys: list[str] | None = None,
     result: dict = {
         "variable": {
             "name": var.name,
+            "series_id": var.series_id,
             "slug": var.slug,
             "source": var.source,
             "units": var.units,
@@ -149,6 +153,7 @@ def analyze(var: Variable, target_keys: list[str] | None = None,
     result["redundancy"] = redundancy(analysis_series, shortlist, var.name)
 
     result["verdict"] = build_verdict(result)
+    result["economics"] = economic_reading(result, var.series_id, notes)
     result["_panel"] = panel
     result["_series"] = s
     result["_analysis_series"] = analysis_series

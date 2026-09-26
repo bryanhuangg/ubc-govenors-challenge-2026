@@ -22,11 +22,108 @@ def _fmt(v, nd: int = 3) -> str:
     return str(v)
 
 
+def _cell(value) -> str:
+    """Escape pipes so a value like "peak |correlation|" cannot split the row."""
+    return str(value).replace("|", "\\|")
+
+
 def _table(rows: list[list[str]], header: list[str]) -> str:
-    out = ["| " + " | ".join(header) + " |",
+    out = ["| " + " | ".join(_cell(h) for h in header) + " |",
            "|" + "|".join(["---"] * len(header)) + "|"]
-    out += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
+    out += ["| " + " | ".join(_cell(c) for c in r) + " |" for r in rows]
     return "\n".join(out)
+
+
+def _gate_section(gate: dict) -> list[str]:
+    """Spell out the rule the recommendation came from, and the evidence per target.
+
+    The recommendation is one word; on its own it hides which of three tests
+    fired, which target it fired against, and how close the call was. Anyone
+    presenting this needs to answer that, so the whole gate is written out.
+    """
+    if not gate:
+        return []
+
+    L = ["### How this verdict was reached\n", f"{gate['rule']}\n"]
+
+    L.append(_table(
+        [[t["name"], t["criterion"], t["set_in"]] for t in gate.get("tests", [])],
+        ["Test", "Passes when", "Threshold set in"],
+    ))
+    L.append("")
+
+    rows = []
+    for r in gate.get("per_target", []):
+        if not r.get("evaluated"):
+            rows.append([r["target"], "—", "—", "—", f"not evaluated ({r.get('note', '')})"])
+            continue
+        lead = (f"{_mark(r['lead_test'])} ρ={_fmt(r['peak_corr'], 2)} "
+                f"at lead {r['peak_lead']}")
+        oos = _mark(r["oos_test"])
+        if r["best_rmse_ratio"] is not None:
+            oos += f" best ratio {_fmt(r['best_rmse_ratio'], 3)}"
+            if r["oos_win_horizons"]:
+                oos += f" (h={r['oos_win_horizons']})"
+        gr = _mark(r["granger_test"])
+        if r["granger_pvalue"] is not None:
+            gr += f" p={_fmt(r['granger_pvalue'], 4)} at lag {r['granger_lag']}"
+        result = "fail"
+        if r["passed"]:
+            result = "PASS (marginal)" if r.get("marginal") else "**PASS**"
+        rows.append([r["target"], lead, oos, gr, result])
+
+    L.append(_table(rows, ["Target", "Leads", "Beats AR benchmark",
+                           "Granger", "Result"]))
+    L.append("")
+
+    passed = gate.get("n_targets_passed", 0)
+    evaluated = gate.get("n_targets_evaluated", 0)
+    line = f"Passed {passed} of {evaluated} target(s) evaluated."
+    if gate.get("redundancy_downgrade"):
+        line += " Downgraded to KEEP ONE by the shortlist overlap above."
+    L.append(f"{line}\n")
+
+    if gate.get("caveats"):
+        L.append("**What this gate does not tell you**\n")
+        L += [f"- {c}" for c in gate["caveats"]]
+        L.append("")
+    return L
+
+
+def _mark(ok: bool) -> str:
+    return "yes —" if ok else "no —"
+
+
+def _economics_section(econ: dict) -> list[str]:
+    """What the variable is (from the team's notes) and what its numbers mean."""
+    if not econ:
+        return []
+    L = ["## Economic reading\n", "### What this variable is and why it might matter\n"]
+    note = econ.get("note")
+    if note:
+        for label, field in [("Measures", "measures"), ("Channel", "channel"),
+                             ("Typical lead", "typical_lead")]:
+            if note.get(field):
+                L.append(f"**{label}.** {note[field]}\n")
+    else:
+        sid = econ.get("series_id") or "this series"
+        L.append(f"*No economic note on file for `{sid}`. Add an entry to "
+                 f"`{econ['notes_file']}`; the screener does not invent one.*\n")
+
+    if econ.get("per_target"):
+        L.append("### What the results mean, target by target\n")
+        L.append(f"*{econ['sign_convention']}*\n")
+        for t in econ["per_target"]:
+            L.append(f"**{t['target']}** (expected {t.get('expected_sign') or '—'}, "
+                     f"observed {t.get('observed_sign') or '—'}: {t['check']})\n")
+            L += [f"- {x}" for x in t["sentences"]]
+            L.append("")
+
+    if econ.get("diagnostics"):
+        L.append("### What the diagnostics mean\n")
+        L += [f"- {x}" for x in econ["diagnostics"]]
+        L.append("")
+    return L
 
 
 def write_report(result: dict, outdir: Path, figures: list[str]) -> Path:
@@ -44,6 +141,15 @@ def write_report(result: dict, outdir: Path, figures: list[str]) -> Path:
     # --- Verdict -----------------------------------------------------------
     L.append("## Verdict\n")
     L.append(f"**{ver['recommendation']}**\n")
+    if ver.get("meaning"):
+        verdict_word = ver["recommendation"].split(" —")[0]
+        L.append(f"> **What {verdict_word} means:** {ver['meaning']}")
+        if ver.get("strength"):
+            L.append(">")
+            L.append(f"> **Strength of the case:** {ver['strength']}")
+        L.append("")
+    if ver.get("reason"):
+        L.append(f"*Why:* {ver['reason']}\n")
     tc = result["transform_choice"]
     read_as = tc["read_as"] + (
         "" if tc["units_setting"] == "auto" else f" (forced by --units {tc['units_setting']})"
@@ -70,6 +176,9 @@ def write_report(result: dict, outdir: Path, figures: list[str]) -> Path:
         L.append("**Targets skipped**\n")
         L += [f"- {x}" for x in result["targets_skipped"]]
         L.append("")
+
+    L += _gate_section(ver.get("gate", {}))
+    L += _economics_section(result.get("economics", {}))
 
     # --- Coverage ----------------------------------------------------------
     L.append("## 1. Coverage, data quality and timeliness\n")

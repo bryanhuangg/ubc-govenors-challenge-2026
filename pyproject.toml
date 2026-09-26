@@ -27,3 +27,4 @@ package-dir = {"" = "src", "backtesting" = "tests/backtesting", "eda" = "tests/e
 
 [tool.setuptools.package-data]
 models = ["*.R"]
+eda = ["*.toml"]
