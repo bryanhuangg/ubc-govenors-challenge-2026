@@ -7,7 +7,7 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   given another `log_path`.
 - `sbvar/results_log.csv` — the lag-ablation rows from `notebooks/sbvar_2026-09-24.ipynb`.
 - `ablation/results_log.csv` — the model-by-lag rows from `notebooks/model_ablation_2026-09-24.ipynb`.
-- `alternatives/results_log.csv` — the variable-swap rows from `notebooks/sbvar_alternatives_2026-09-26.ipynb`.
+- `alternatives/results_log.csv` — the variable-swap rows from `notebooks/variable_ablation_2026-09-26.ipynb`.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

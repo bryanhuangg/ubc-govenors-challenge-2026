@@ -17,7 +17,7 @@ tests/                everything we RUN to evaluate things. Not unit tests.
   eda/                variable screening: does a series earn a slot in the model
 reports/              generated output, gitignored except its README (reports/eda/<slug>/ from the screener)
 notebooks/            worked runs, one dated file per run, committed WITH outputs so results are readable on GitHub
-                      (sbvar_*, model_ablation_*, sbvar_alternatives_*)
+                      (sbvar_*, model_ablation_*, variable_ablation_*)
   examples/           two smoke-test notebooks, one per package, committed without outputs
 data/raw/             downloaded inputs (StatCan cache); created on demand and NOT gitignored, so commit only what you mean to
 references/           papers and the data-source inventory
