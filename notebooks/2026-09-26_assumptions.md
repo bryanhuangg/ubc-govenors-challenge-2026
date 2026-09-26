@@ -5,9 +5,9 @@ gets its own dated file like this one.
 
 | Notebook | Question | Model(s) | Sample | Folds |
 |---|---|---|---|---|
-| `sbvar_2026-09-24.ipynb` | Baseline six-variable SBVAR: forecast, impulse responses, lag ablation | bsvars | 1996Q2-2026Q1 | 73 |
-| `model_ablation_2026-09-24.ipynb` | SBVAR vs reduced-form BVAR vs least-squares SVAR at 1, 2, 4, 8 lags | bsvars, BVAR, vars | 1996Q2-2026Q1 | 73 |
-| `variable_ablation_2026-09-26.ipynb` | Headline CPI instead of CPI-trim, and the other one-at-a-time variable swaps | bsvars | 2001Q1-2026Q1 | 54 |
+| `2026-09-24_sbvar.ipynb` | Baseline six-variable SBVAR: forecast, impulse responses, lag ablation | bsvars | 1996Q2-2026Q1 | 73 |
+| `2026-09-24_model_ablation.ipynb` | SBVAR vs reduced-form BVAR vs least-squares SVAR at 1, 2, 4, 8 lags | bsvars, BVAR, vars | 1996Q2-2026Q1 | 73 |
+| `2026-09-26_variable_ablation.ipynb` | Headline CPI instead of CPI-trim, and the other one-at-a-time variable swaps | bsvars | 2001Q1-2026Q1 | 54 |
 
 ## The assumptions
 
