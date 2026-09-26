@@ -20,6 +20,7 @@ notebooks/            worked runs, one dated file per run, committed WITH output
                       (<date>_sbvar, <date>_model_ablation, ...; date first so they sort); <date>_assumptions.md lists the assumptions behind a batch
   examples/           two smoke-test notebooks, one per package, committed without outputs
 data/raw/             downloaded inputs (StatCan cache); created on demand and NOT gitignored, so commit only what you mean to
+data/processed/       reserved for cleaned data; holds only a .gitkeep today and nothing reads from it
 references/           papers and the data-source inventory
 ```
 
@@ -36,6 +37,13 @@ Rules that came out of deliberate decisions, so do not undo them casually:
   and `cli.py`; for backtesting the package `__init__.py` is the facade.
   Import from the package, never from `engine` directly.
 - **Every folder guide is `README.md`.** No `MANUAL.md`, `GUIDE.md`, or similar.
+- **The top-level `README.md` stays short.** Setup, the layout, and links to
+  the folder READMEs. How to use a package is documented once, in that
+  package's README, never repeated at the top level.
+- **Each notebook writes its own log** under `reports/<topic>/results_log.csv`
+  (`sbvar/`, `ablation/`, `alternatives/` so far) and `reports/README.md`
+  lists them. A batch of notebooks gets one `<date>_assumptions.md` beside
+  them recording every modelling choice and which ones were shown to matter.
 - **Generated output never lives inside a package.** It goes under `reports/`.
 - **Notebooks do not prescribe an environment.** Teammates use different
   editors and kernels. At most, one line saying to `pip install -e ".[dev]"`.
@@ -144,9 +152,13 @@ console output to need `errors="replace"`. Git converts line endings; the
 
 ## What is next
 
-Done so far: the panel builder (`helpers/panel.py`), the bsvars bridge
-(`models/bsvars.py`) and `notebooks/2026-09-24_sbvar.ipynb`, which
-writes its own log to `reports/sbvar/results_log.csv` rather than the shared one.
+Done so far: the panel builder (`helpers/panel.py`); the three R bridges
+(`models/bsvars.py`, `models/bvar.py`, `models/svar.py`) sharing
+`models/_r.py`; and three notebooks with their assumptions file: the
+six-variable SBVAR with its lag ablation, the SBVAR/BVAR/SVAR model ablation
+at 1, 2, 4 and 8 lags, and the one-at-a-time variable swaps (PR #9). The
+reading so far is that BVAR(4) forecasts best and bsvars is kept for the
+structural story.
 
 In rough order: `data/raw/boc_mpr_forecasts.csv` (Valet carries the MPR
 projection tables as `MPR_<yyyy>M<mm>_SQP_CAN_CPI_YOY` and friends, so it can
