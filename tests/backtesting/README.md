@@ -90,7 +90,7 @@ wired up, all run in R through a subprocess: `models.bsvars` (structural
 Bayesian VAR), `models.bvar` (reduced-form Bayesian VAR, R package `BVAR`)
 and `models.svar` (least-squares VAR / Cholesky SVAR, R package `vars`).
 Each exposes `fit(...)` for notebooks and `make_fit(...)` for a spec.
-[`notebooks/model_ablation_2026-09-24.ipynb`](../../notebooks/model_ablation_2026-09-24.ipynb)
+[`notebooks/2026-09-24_model_ablation.ipynb`](../../notebooks/2026-09-24_model_ablation.ipynb)
 races the three by lag length. The team's structural BVAR is estimated by the R package
 [`bsvars`](https://github.com/bsvars/bsvars) (Gibbs sampler, lower-triangular
 structural matrix so shocks are identified in column order, hierarchical
@@ -123,7 +123,7 @@ explosive draws on a short window wreck the mean); `shrink` and
 `hyper_s_AA` tighten the prior if needed. Each fold refits the sampler,
 about two to three seconds on a 40-quarter window with 1000 draws, so a
 lag ablation takes minutes, not seconds.
-[`notebooks/sbvar_2026-09-24.ipynb`](../../notebooks/sbvar_2026-09-24.ipynb)
+[`notebooks/2026-09-24_sbvar.ipynb`](../../notebooks/2026-09-24_sbvar.ipynb)
 is the worked run: panel from `helpers.panel.build_panel`, IRFs, forecast,
 lag ablation.
 
