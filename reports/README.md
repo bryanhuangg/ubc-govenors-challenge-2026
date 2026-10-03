@@ -11,10 +11,10 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.
-- `eda/ranking.csv` and `eda/ranking.md` — one row per candidate in
-  `tests/eda/candidates.csv`, from `python -m eda.screen_candidates`. The
-  reports and ranking from the 2026-10-03 batch are committed (force-added)
-  so the team can read them on GitHub; figures are not.
+- `eda/search/<date>/` — one batch of `python -m eda.screen_candidates`:
+  a folder per candidate in `tests/eda/candidates.csv` plus `ranking.csv`
+  and `ranking.md`. The 2026-10-03 batch is committed (force-added, without
+  figures) so the team can read it on GitHub.
 
 To keep a report the team should see, add it deliberately:
 

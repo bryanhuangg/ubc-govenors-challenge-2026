@@ -43,12 +43,14 @@ python -m eda.screen_candidates --only GSCPI,NHPI    # a few
 python -m eda.screen_candidates --no-figures         # about 10 minutes instead of 20
 ```
 
-Each candidate gets `reports/eda/<panel_name>/` and the batch writes
-`reports/eda/ranking.csv` and `ranking.md`: verdict, clear and marginal
+A batch writes to a dated folder, `reports/eda/search/<YYYY-MM-DD>/`. Each
+candidate gets `<panel_name>/` there and the batch writes `ranking.csv` and
+`ranking.md` beside them: verdict, clear and marginal
 passes, the chosen transform, and per target the gate result, best
 out-of-sample RMSE ratio, peak lead and the sign check against the notes.
 Sorted by clear passes, then targets passed, then RMSE ratio. Adding a
 candidate means adding a row here and an entry in `variable_notes.toml`.
+The 2026-10-03 batch is committed under `reports/eda/search/2026-10-03/`.
 
 ## Module map
 

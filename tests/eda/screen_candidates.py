@@ -5,9 +5,10 @@
     python -m eda.screen_candidates --no-figures         # faster
     python -m eda.screen_candidates --jobs 8             # parallel; order of output is kept
 
-The targets are fetched once and reused. Each candidate gets
-``reports/eda/<panel_name>/`` (``report.md``, ``summary.json``, figures),
-and the batch writes ``reports/eda/ranking.csv`` and ``ranking.md``: one row
+The targets are fetched once and reused. A batch writes to a dated folder,
+``reports/eda/search/<YYYY-MM-DD>/`` (``--out`` overrides). Each candidate
+gets ``<panel_name>/`` there (``report.md``, ``summary.json``, figures), and
+the batch writes ``ranking.csv`` and ``ranking.md`` beside them: one row
 per candidate with its verdict, the number of clear and marginal passes, the
 chosen transform, and per target the gate result, best out-of-sample RMSE
 ratio, peak lead and the sign check against ``variable_notes.toml``.
@@ -41,7 +42,7 @@ from .engine.config import REPO
 from .engine.variable import Variable
 
 CANDIDATES = Path(__file__).resolve().parent / "candidates.csv"
-OUT = REPO / "reports" / "eda"
+OUT = REPO / "reports" / "eda" / "search" / pd.Timestamp.today().strftime("%Y-%m-%d")
 DEFAULT_START = "1990-01-01"
 
 
@@ -213,7 +214,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-figures", action="store_true")
     p.add_argument("--jobs", type=int, default=1,
                    help="worker processes; candidates are independent, so use up to the CPU count")
-    p.add_argument("--out", default=None, help=f"output root (default {OUT.relative_to(REPO)})")
+    p.add_argument("--out", default=None, help="output folder (default reports/eda/search/<today>)")
     args = p.parse_args(argv)
 
     out_root = Path(args.out) if args.out else OUT

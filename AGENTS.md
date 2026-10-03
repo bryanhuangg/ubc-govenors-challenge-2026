@@ -15,7 +15,8 @@ src/models/           estimators, each a Python bridge + R script: bsvars (SBVAR
 tests/                everything we RUN to evaluate things. Not unit tests.
   backtesting/        model testing framework: candidates vs benchmarks
   eda/                variable screening: does a series earn a slot in the model
-reports/              generated output, gitignored except its README (reports/eda/<slug>/ from the screener)
+reports/              generated output, gitignored except its README (reports/eda/<slug>/ from the screener,
+                      reports/eda/search/<date>/ from a batch)
 notebooks/            worked runs, one dated file per run, committed WITH outputs so results are readable on GitHub
                       (<date>_sbvar, <date>_model_ablation, ...; date first so they sort); <date>_assumptions.md lists the assumptions behind a batch
   examples/           two smoke-test notebooks, one per package, committed without outputs
@@ -167,7 +168,7 @@ at 1, 2, 4 and 8 lags, and the one-at-a-time variable swaps (PR #9). The
 reading so far is that BVAR(4) forecasts best and bsvars is kept for the
 structural story. The team's variable tracker is now `tests/eda/candidates.csv`,
 screened in one go by `python -m eda.screen_candidates`; the 2026-10-03 ranking
-and reports are committed under `reports/eda/`.
+and reports are committed under `reports/eda/search/2026-10-03/`.
 
 In rough order: `data/raw/boc_mpr_forecasts.csv` (Valet carries the MPR
 projection tables as `MPR_<yyyy>M<mm>_SQP_CAN_CPI_YOY` and friends, so it can
