@@ -19,6 +19,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "jupyter",
+    "xlrd",  # reads the NY Fed GSCPI and EIA Brent Excel files in helpers.data
 ]
 
 [tool.setuptools]

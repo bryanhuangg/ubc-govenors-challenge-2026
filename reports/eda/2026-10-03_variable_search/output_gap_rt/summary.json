@@ -1,0 +1,1673 @@
+{
+  "variable": {
+    "name": "OUTPUT_GAP_RT",
+    "series_id": "INDINF_OUTGAPR_Q",
+    "slug": "output_gap_rt",
+    "source": "Bank of Canada Valet \u00b7 INDINF_OUTGAPR_Q",
+    "units": "",
+    "description": "Historical MPR output gap (%)",
+    "seasonal_adjustment": ""
+  },
+  "generated_at": "2026-10-03T10:17:16",
+  "frequency": {
+    "code": "Q",
+    "label": "quarterly",
+    "periods_per_year": 4,
+    "median_days": 92.0,
+    "pandas_guess": "QS-OCT"
+  },
+  "coverage": {
+    "n_obs": 59,
+    "start": "2011-07-01",
+    "end": "2026-01-01",
+    "years_of_history": 14.5,
+    "expected_periods": 59,
+    "missing_periods": 0,
+    "n_gaps": 0,
+    "gaps": [],
+    "duplicate_dates": 0,
+    "monotonic": true,
+    "longest_flat_run": 1,
+    "zero_variance": false,
+    "last_observation": "2026-01-01",
+    "staleness_days": 275.0,
+    "staleness_periods": 3.0,
+    "last_release": null,
+    "publication_lag_days": null,
+    "obs_per_year_implied": 4
+  },
+  "available_transforms": {
+    "level": "level",
+    "diff": "first difference",
+    "pct": "% change, period over period",
+    "yoy": "% change, year over year",
+    "diff2": "second difference"
+  },
+  "integration": {
+    "tests": {
+      "level": {
+        "n": 59,
+        "adf_c": {
+          "stat": -2.767302697487833,
+          "pvalue": 0.06309826431610936,
+          "used_lags": 0,
+          "rejects_unit_root_5pct": false
+        },
+        "adf_ct": {
+          "stat": -2.7455037375169478,
+          "pvalue": 0.21767875340689963,
+          "used_lags": 0,
+          "rejects_unit_root_5pct": false
+        },
+        "kpss_c": {
+          "stat": 0.05973950711752311,
+          "pvalue": 0.1,
+          "used_lags": 4,
+          "rejects_stationarity_5pct": false
+        },
+        "kpss_ct": {
+          "stat": 0.053153150652906274,
+          "pvalue": 0.1,
+          "used_lags": 4,
+          "rejects_stationarity_5pct": false
+        },
+        "verdict": "conflicting (ADF says unit root, KPSS says stationary) \u2014 treat as borderline"
+      },
+      "diff": {
+        "n": 58,
+        "adf_c": {
+          "stat": -7.32967851869136,
+          "pvalue": 1.1364996117659366e-10,
+          "used_lags": 0,
+          "rejects_unit_root_5pct": true
+        },
+        "adf_ct": {
+          "stat": -7.262643676218855,
+          "pvalue": 3.57004418352819e-09,
+          "used_lags": 0,
+          "rejects_unit_root_5pct": true
+        },
+        "kpss_c": {
+          "stat": 0.03702914347697924,
+          "pvalue": 0.1,
+          "used_lags": 0,
+          "rejects_stationarity_5pct": false
+        },
+        "kpss_ct": {
+          "stat": 0.03716789985563481,
+          "pvalue": 0.1,
+          "used_lags": 0,
+          "rejects_stationarity_5pct": false
+        },
+        "verdict": "stationary (both tests agree)"
+      },
+      "diff2": {
+        "n": 57,
+        "adf_c": {
+          "stat": -6.508082060165711,
+          "pvalue": 1.1180890244001845e-08,
+          "used_lags": 3,
+          "rejects_unit_root_5pct": true
+        },
+        "adf_ct": {
+          "stat": -6.447675240782866,
+          "pvalue": 2.40317111487999e-07,
+          "used_lags": 3,
+          "rejects_unit_root_5pct": true
+        },
+        "kpss_c": {
+          "stat": 0.1407556162339515,
+          "pvalue": 0.1,
+          "used_lags": 13,
+          "rejects_stationarity_5pct": false
+        },
+        "kpss_ct": {
+          "stat": 0.1395227158800804,
+          "pvalue": 0.06199497059244371,
+          "used_lags": 13,
+          "rejects_stationarity_5pct": false
+        },
+        "verdict": "stationary (both tests agree)"
+      }
+    },
+    "order": "I(1)",
+    "note": "Order of integration decides VAR-in-levels vs differenced vs a cointegration setup."
+  },
+  "seasonality": {
+    "applicable": true,
+    "period": 4,
+    "seasonal_strength": 0.059,
+    "trend_strength": 0.634,
+    "seasonal_dummy_F": 1.6550035649706951,
+    "seasonal_dummy_p": 0.18758392498521353,
+    "seasonal_at_5pct": false,
+    "verdict": "little seasonality \u2014 series looks seasonally adjusted or naturally smooth"
+  },
+  "transform_choice": {
+    "transform": "diff",
+    "label": "first difference",
+    "reason": "already expressed as a rate and I(1) in levels; the first difference is the change in percentage points, which is how the Bank discusses it",
+    "stationary_transforms": [
+      "diff",
+      "diff2"
+    ],
+    "read_as": "percent",
+    "units_setting": "percent"
+  },
+  "analysis_series_name": "diff",
+  "descriptives": {
+    "level": {
+      "full": {
+        "n": 59,
+        "mean": -0.9542372881355932,
+        "std": 1.1780056252278175,
+        "min": -6.4,
+        "p25": -1.25,
+        "median": -0.9,
+        "p75": -0.3,
+        "max": 1.1,
+        "skew": -1.9938451502580665,
+        "excess_kurtosis": 6.899475736245039,
+        "jarque_bera_p": 1.2590445069427784e-34,
+        "normal_at_5pct": false
+      },
+      "pre-2020": {
+        "n": 34,
+        "mean": -0.8058823529411764,
+        "std": 0.47796359470252814,
+        "min": -1.8,
+        "p25": -1.175,
+        "median": -0.8,
+        "p75": -0.325,
+        "max": -0.1,
+        "skew": -0.11520189770474835,
+        "excess_kurtosis": -1.0376624257131766,
+        "jarque_bera_p": 0.4491961187291631,
+        "normal_at_5pct": true
+      },
+      "2020-2021": {
+        "n": 8,
+        "mean": -2.95,
+        "std": 1.7912485669419052,
+        "min": -6.4,
+        "p25": -3.75,
+        "median": -2.6500000000000004,
+        "p75": -2.1,
+        "max": -0.3,
+        "skew": -0.5774708440026066,
+        "excess_kurtosis": 0.07978406649914449,
+        "jarque_bera_p": 0.7998140893285217,
+        "normal_at_5pct": true
+      },
+      "post-2022": {
+        "n": 17,
+        "mean": -0.31176470588235294,
+        "std": 0.8237735982516499,
+        "min": -1.3,
+        "p25": -1.0,
+        "median": -0.5,
+        "p75": 0.3,
+        "max": 1.1,
+        "skew": 0.4463701545779239,
+        "excess_kurtosis": -1.3005475374942586,
+        "jarque_bera_p": 0.4142392488120713,
+        "normal_at_5pct": true
+      }
+    },
+    "diff": {
+      "full": {
+        "n": 58,
+        "mean": -0.008620689655172402,
+        "std": 0.8257446363596369,
+        "min": -4.2,
+        "p25": -0.29999999999999993,
+        "median": 0.0,
+        "p75": 0.275,
+        "max": 2.5000000000000004,
+        "skew": -1.8582215851576573,
+        "excess_kurtosis": 11.235633957329103,
+        "jarque_bera_p": 3.1979097689978285e-74,
+        "normal_at_5pct": false
+      },
+      "pre-2020": {
+        "n": 33,
+        "mean": 0.015151515151515155,
+        "std": 0.35366051175634183,
+        "min": -0.7,
+        "p25": -0.19999999999999998,
+        "median": 0.0,
+        "p75": 0.19999999999999998,
+        "max": 0.7000000000000001,
+        "skew": 0.18291063567273486,
+        "excess_kurtosis": -0.5083585522200633,
+        "jarque_bera_p": 0.7636281187544476,
+        "normal_at_5pct": true
+      },
+      "2020-2021": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 2.1320680771763096,
+        "min": -4.2,
+        "p25": -0.55,
+        "median": 0.5499999999999999,
+        "p75": 1.2000000000000002,
+        "max": 2.5000000000000004,
+        "skew": -0.943575209571538,
+        "excess_kurtosis": -0.07303456234215,
+        "jarque_bera_p": 0.5518686989088882,
+        "normal_at_5pct": true
+      },
+      "post-2022": {
+        "n": 17,
+        "mean": -0.05882352941176472,
+        "std": 0.43165209302372753,
+        "min": -0.8,
+        "p25": -0.30000000000000004,
+        "median": 0.09999999999999987,
+        "p75": 0.20000000000000007,
+        "max": 0.6000000000000001,
+        "skew": -0.12211524054312198,
+        "excess_kurtosis": -1.03126508684729,
+        "jarque_bera_p": 0.6718067931007077,
+        "normal_at_5pct": true
+      }
+    }
+  },
+  "persistence": {
+    "nlags": 12,
+    "acf": [
+      1.0,
+      0.010737992314457047,
+      0.004325852210018086,
+      -0.12855187894405704,
+      -0.00043351834093113795,
+      0.04671634332021509,
+      -0.20809767593479112,
+      -0.12627934948997344,
+      -0.17441785936475332,
+      -0.06691425958692773,
+      0.06349758742607131,
+      -0.05685247328026382,
+      -0.0912433731275839
+    ],
+    "acf_lo": [
+      1.0,
+      -0.24661788702902582,
+      -0.2530596997084443,
+      -0.3859422461621633,
+      -0.26204171376361535,
+      -0.21489189968327085,
+      -0.47025786488382404,
+      -0.39916077992514926,
+      -0.4511426511228773,
+      -0.3508268848538888,
+      -0.22145765324140793,
+      -0.34274332125242746,
+      -0.3778820444577731
+    ],
+    "acf_hi": [
+      1.0,
+      0.2680938716579399,
+      0.26171140412848043,
+      0.12883848827404928,
+      0.26117467708175307,
+      0.308324586323701,
+      0.05406251301424181,
+      0.14660208094520238,
+      0.10230693239337071,
+      0.2169983656800333,
+      0.34845282809355055,
+      0.2290383746918998,
+      0.19539529820260532
+    ],
+    "pacf": [
+      1.0,
+      0.01092637814453522,
+      0.004361481891187318,
+      -0.13567897405019305,
+      0.002593778085253782,
+      0.05349034499129299,
+      -0.25722702997254665,
+      -0.14794042578433217,
+      -0.20099445073678543,
+      -0.18463126854493944,
+      0.006928041938196185,
+      -0.14603556422638916,
+      -0.27651663101672713
+    ],
+    "pacf_lo": [
+      1.0,
+      -0.24642950119894763,
+      -0.25299439745229557,
+      -0.39303485339367594,
+      -0.25476210125822907,
+      -0.20386553435218988,
+      -0.5145829093160295,
+      -0.405296305127815,
+      -0.45835033008026826,
+      -0.4419871478884223,
+      -0.2504278374052867,
+      -0.403391443569872,
+      -0.53387251036021
+    ],
+    "pacf_hi": [
+      1.0,
+      0.2682822574880181,
+      0.26171736123467015,
+      0.12167690529328981,
+      0.25994965742873666,
+      0.3108462243347758,
+      0.00012884937093621263,
+      0.1094154535591507,
+      0.056361428606697433,
+      0.07272461079854342,
+      0.26428392128167905,
+      0.1113203151170937,
+      -0.01916075167324427
+    ],
+    "ar1": 0.010737992314457047,
+    "shock_half_life_periods": 0.2,
+    "ar_order_error": "ar_select_order() got an unexpected keyword argument 'old_names'",
+    "ljung_box_lag": 10,
+    "ljung_box_p": 0.6375322038505684,
+    "serially_correlated_at_5pct": false
+  },
+  "outliers": {
+    "method": "median/MAD",
+    "threshold": 4.0,
+    "n_flagged": 3,
+    "share_flagged": 0.0517,
+    "top": [
+      {
+        "date": "2020-04-01",
+        "value": -4.2,
+        "robust_z": -9.44
+      },
+      {
+        "date": "2020-07-01",
+        "value": 2.5000000000000004,
+        "robust_z": 5.62
+      },
+      {
+        "date": "2020-01-01",
+        "value": -1.9000000000000001,
+        "robust_z": -4.27
+      }
+    ]
+  },
+  "structural_breaks": {
+    "cusum": {
+      "stat": 0.8397344855700718,
+      "pvalue": 0.4810453497155205,
+      "break_at_5pct": false
+    },
+    "chow": {
+      "2008-09 financial crisis": {
+        "error": "not enough observations on one side of the break"
+      },
+      "COVID-19 shock": {
+        "F": 0.146,
+        "pvalue": 0.8644,
+        "break_at_5pct": false,
+        "n_pre": 33,
+        "n_post": 24
+      },
+      "2022 tightening cycle": {
+        "F": 0.245,
+        "pvalue": 0.7839,
+        "break_at_5pct": false,
+        "n_pre": 41,
+        "n_post": 16
+      }
+    },
+    "rolling": {
+      "window_periods": 12,
+      "mean_range": [
+        -0.525,
+        0.55
+      ],
+      "std_range": [
+        0.261,
+        1.723
+      ],
+      "std_ratio_max_min": 6.6
+    },
+    "verdict": "no break detected at the tested dates"
+  },
+  "targets_skipped": [],
+  "relationships": {
+    "cpi": {
+      "target": "Total CPI inflation, y/y %",
+      "aligned_frequency": "quarterly",
+      "cross_correlation": {
+        "n_overlap": 58,
+        "overlap_start": "2011-10-01",
+        "overlap_end": "2026-01-01",
+        "contemporaneous_corr": 0.169,
+        "peak_lead": 3,
+        "peak_corr": 0.3707,
+        "leads_target": true,
+        "profile": [
+          {
+            "lead": -9,
+            "corr": 0.007,
+            "n": 49
+          },
+          {
+            "lead": -8,
+            "corr": -0.0569,
+            "n": 50
+          },
+          {
+            "lead": -7,
+            "corr": -0.1565,
+            "n": 51
+          },
+          {
+            "lead": -6,
+            "corr": -0.228,
+            "n": 52
+          },
+          {
+            "lead": -5,
+            "corr": -0.162,
+            "n": 53
+          },
+          {
+            "lead": -4,
+            "corr": -0.1734,
+            "n": 54
+          },
+          {
+            "lead": -3,
+            "corr": -0.1309,
+            "n": 55
+          },
+          {
+            "lead": -2,
+            "corr": -0.0697,
+            "n": 56
+          },
+          {
+            "lead": -1,
+            "corr": -0.0278,
+            "n": 57
+          },
+          {
+            "lead": 0,
+            "corr": 0.169,
+            "n": 58
+          },
+          {
+            "lead": 1,
+            "corr": 0.2951,
+            "n": 57
+          },
+          {
+            "lead": 2,
+            "corr": 0.3537,
+            "n": 56
+          },
+          {
+            "lead": 3,
+            "corr": 0.3707,
+            "n": 55
+          },
+          {
+            "lead": 4,
+            "corr": 0.2524,
+            "n": 54
+          },
+          {
+            "lead": 5,
+            "corr": 0.1814,
+            "n": 53
+          },
+          {
+            "lead": 6,
+            "corr": 0.1119,
+            "n": 52
+          },
+          {
+            "lead": 7,
+            "corr": 0.0457,
+            "n": 51
+          },
+          {
+            "lead": 8,
+            "corr": -0.122,
+            "n": 50
+          },
+          {
+            "lead": 9,
+            "corr": -0.2133,
+            "n": 49
+          }
+        ]
+      },
+      "granger": {
+        "pvalue_by_lag": {
+          "1": 0.0081,
+          "2": 0.1899,
+          "3": 0.242,
+          "4": 0.2018,
+          "5": 0.4351,
+          "6": 0.5683,
+          "7": 0.6908,
+          "8": 0.0708,
+          "9": 0.2507
+        },
+        "best_lag": 1,
+        "best_pvalue": 0.0081,
+        "causes_at_5pct": true,
+        "note": "Granger causality is predictive precedence, not economic causation."
+      },
+      "rolling_correlation": {
+        "window_periods": 20,
+        "window_years": 5,
+        "min": -0.159,
+        "max": 0.536,
+        "latest": 0.311,
+        "mean": 0.183,
+        "sign_flips": 4,
+        "stable": false
+      },
+      "predictive_regression": {
+        "1": {
+          "n": 58,
+          "ar_benchmark_r2": 0.83,
+          "with_variable_r2": 0.8495,
+          "incremental_r2": 0.0195,
+          "coef": 0.27228,
+          "hac_tstat": 1.972,
+          "hac_pvalue": 0.0486,
+          "significant_at_5pct": true
+        },
+        "3": {
+          "n": 57,
+          "ar_benchmark_r2": 0.3428,
+          "with_variable_r2": 0.4184,
+          "incremental_r2": 0.0755,
+          "coef": 0.53565,
+          "hac_tstat": 1.849,
+          "hac_pvalue": 0.0645,
+          "significant_at_5pct": false
+        },
+        "6": {
+          "n": 54,
+          "ar_benchmark_r2": 0.0109,
+          "with_variable_r2": 0.0208,
+          "incremental_r2": 0.0098,
+          "coef": 0.19113,
+          "hac_tstat": 0.599,
+          "hac_pvalue": 0.5489,
+          "significant_at_5pct": false
+        },
+        "12": {
+          "n": 48,
+          "ar_benchmark_r2": 0.0006,
+          "with_variable_r2": 0.0171,
+          "incremental_r2": 0.0165,
+          "coef": -0.24384,
+          "hac_tstat": -2.19,
+          "hac_pvalue": 0.0285,
+          "significant_at_5pct": true
+        }
+      },
+      "oos": {
+        "1": {
+          "error": "needs 60 observations, have 58"
+        },
+        "3": {
+          "error": "needs 60 observations, have 57"
+        },
+        "6": {
+          "error": "needs 60 observations, have 54"
+        },
+        "12": {
+          "error": "needs 60 observations, have 48"
+        }
+      },
+      "summary": "peak |\u03c1| = 0.37 (leads by 3 periods); Granger-causes at lag 1 (p=0.0081); does not beat the AR benchmark out-of-sample; relationship unstable over time",
+      "source": "Valet STATIC_TOTALCPICHANGE"
+    },
+    "cpi_trim": {
+      "target": "CPI-trim, y/y %",
+      "aligned_frequency": "quarterly",
+      "cross_correlation": {
+        "n_overlap": 58,
+        "overlap_start": "2011-10-01",
+        "overlap_end": "2026-01-01",
+        "contemporaneous_corr": 0.0842,
+        "peak_lead": 3,
+        "peak_corr": 0.2815,
+        "leads_target": true,
+        "profile": [
+          {
+            "lead": -9,
+            "corr": -0.0018,
+            "n": 49
+          },
+          {
+            "lead": -8,
+            "corr": -0.0314,
+            "n": 50
+          },
+          {
+            "lead": -7,
+            "corr": -0.0839,
+            "n": 51
+          },
+          {
+            "lead": -6,
+            "corr": -0.1158,
+            "n": 52
+          },
+          {
+            "lead": -5,
+            "corr": -0.132,
+            "n": 53
+          },
+          {
+            "lead": -4,
+            "corr": -0.1366,
+            "n": 54
+          },
+          {
+            "lead": -3,
+            "corr": -0.0957,
+            "n": 55
+          },
+          {
+            "lead": -2,
+            "corr": -0.0692,
+            "n": 56
+          },
+          {
+            "lead": -1,
+            "corr": 0.0011,
+            "n": 57
+          },
+          {
+            "lead": 0,
+            "corr": 0.0842,
+            "n": 58
+          },
+          {
+            "lead": 1,
+            "corr": 0.1725,
+            "n": 57
+          },
+          {
+            "lead": 2,
+            "corr": 0.2417,
+            "n": 56
+          },
+          {
+            "lead": 3,
+            "corr": 0.2815,
+            "n": 55
+          },
+          {
+            "lead": 4,
+            "corr": 0.2576,
+            "n": 54
+          },
+          {
+            "lead": 5,
+            "corr": 0.1789,
+            "n": 53
+          },
+          {
+            "lead": 6,
+            "corr": 0.125,
+            "n": 52
+          },
+          {
+            "lead": 7,
+            "corr": 0.0589,
+            "n": 51
+          },
+          {
+            "lead": 8,
+            "corr": -0.0694,
+            "n": 50
+          },
+          {
+            "lead": 9,
+            "corr": -0.1466,
+            "n": 49
+          }
+        ]
+      },
+      "granger": {
+        "pvalue_by_lag": {
+          "1": 0.0148,
+          "2": 0.2496,
+          "3": 0.3163,
+          "4": 0.4309,
+          "5": 0.2854,
+          "6": 0.2492,
+          "7": 0.2908,
+          "8": 0.006,
+          "9": 0.0136
+        },
+        "best_lag": 8,
+        "best_pvalue": 0.006,
+        "causes_at_5pct": true,
+        "note": "Granger causality is predictive precedence, not economic causation."
+      },
+      "rolling_correlation": {
+        "window_periods": 20,
+        "window_years": 5,
+        "min": -0.343,
+        "max": 0.287,
+        "latest": 0.155,
+        "mean": 0.002,
+        "sign_flips": 4,
+        "stable": false
+      },
+      "predictive_regression": {
+        "1": {
+          "n": 58,
+          "ar_benchmark_r2": 0.9176,
+          "with_variable_r2": 0.9264,
+          "incremental_r2": 0.0088,
+          "coef": 0.12611,
+          "hac_tstat": 1.818,
+          "hac_pvalue": 0.0691,
+          "significant_at_5pct": false
+        },
+        "3": {
+          "n": 57,
+          "ar_benchmark_r2": 0.5503,
+          "with_variable_r2": 0.5979,
+          "incremental_r2": 0.0476,
+          "coef": 0.29275,
+          "hac_tstat": 1.481,
+          "hac_pvalue": 0.1387,
+          "significant_at_5pct": false
+        },
+        "6": {
+          "n": 54,
+          "ar_benchmark_r2": 0.176,
+          "with_variable_r2": 0.1825,
+          "incremental_r2": 0.0065,
+          "coef": 0.10624,
+          "hac_tstat": 0.526,
+          "hac_pvalue": 0.5989,
+          "significant_at_5pct": false
+        },
+        "12": {
+          "n": 48,
+          "ar_benchmark_r2": 0.0351,
+          "with_variable_r2": 0.0498,
+          "incremental_r2": 0.0147,
+          "coef": -0.15269,
+          "hac_tstat": -1.583,
+          "hac_pvalue": 0.1133,
+          "significant_at_5pct": false
+        }
+      },
+      "oos": {
+        "1": {
+          "error": "needs 60 observations, have 58"
+        },
+        "3": {
+          "error": "needs 60 observations, have 57"
+        },
+        "6": {
+          "error": "needs 60 observations, have 54"
+        },
+        "12": {
+          "error": "needs 60 observations, have 48"
+        }
+      },
+      "summary": "peak |\u03c1| = 0.28 (leads by 3 periods); Granger-causes at lag 8 (p=0.006); does not beat the AR benchmark out-of-sample; relationship unstable over time",
+      "source": "Valet CPI_TRIM"
+    },
+    "gdp_m": {
+      "target": "Monthly real GDP by industry, y/y %",
+      "aligned_frequency": "quarterly",
+      "cross_correlation": {
+        "n_overlap": 58,
+        "overlap_start": "2011-10-01",
+        "overlap_end": "2026-01-01",
+        "contemporaneous_corr": 0.4572,
+        "peak_lead": 1,
+        "peak_corr": 0.5085,
+        "leads_target": true,
+        "profile": [
+          {
+            "lead": -9,
+            "corr": -0.0668,
+            "n": 49
+          },
+          {
+            "lead": -8,
+            "corr": -0.1622,
+            "n": 50
+          },
+          {
+            "lead": -7,
+            "corr": -0.1885,
+            "n": 51
+          },
+          {
+            "lead": -6,
+            "corr": -0.3633,
+            "n": 52
+          },
+          {
+            "lead": -5,
+            "corr": -0.2396,
+            "n": 53
+          },
+          {
+            "lead": -4,
+            "corr": -0.1133,
+            "n": 54
+          },
+          {
+            "lead": -3,
+            "corr": -0.1334,
+            "n": 55
+          },
+          {
+            "lead": -2,
+            "corr": 0.0181,
+            "n": 56
+          },
+          {
+            "lead": -1,
+            "corr": -0.1009,
+            "n": 57
+          },
+          {
+            "lead": 0,
+            "corr": 0.4572,
+            "n": 58
+          },
+          {
+            "lead": 1,
+            "corr": 0.5085,
+            "n": 57
+          },
+          {
+            "lead": 2,
+            "corr": 0.3691,
+            "n": 56
+          },
+          {
+            "lead": 3,
+            "corr": 0.4052,
+            "n": 55
+          },
+          {
+            "lead": 4,
+            "corr": -0.2564,
+            "n": 54
+          },
+          {
+            "lead": 5,
+            "corr": -0.1489,
+            "n": 53
+          },
+          {
+            "lead": 6,
+            "corr": -0.0665,
+            "n": 52
+          },
+          {
+            "lead": 7,
+            "corr": -0.0277,
+            "n": 51
+          },
+          {
+            "lead": 8,
+            "corr": -0.092,
+            "n": 50
+          },
+          {
+            "lead": 9,
+            "corr": -0.1389,
+            "n": 49
+          }
+        ]
+      },
+      "granger": {
+        "pvalue_by_lag": {
+          "1": 0.0077,
+          "2": 0.004,
+          "3": 0.0,
+          "4": 0.0002,
+          "5": 0.0015,
+          "6": 0.0055,
+          "7": 0.0045,
+          "8": 0.0174,
+          "9": 0.0295
+        },
+        "best_lag": 3,
+        "best_pvalue": 0.0,
+        "causes_at_5pct": true,
+        "note": "Granger causality is predictive precedence, not economic causation."
+      },
+      "rolling_correlation": {
+        "window_periods": 20,
+        "window_years": 5,
+        "min": -0.182,
+        "max": 0.883,
+        "latest": 0.381,
+        "mean": 0.396,
+        "sign_flips": 2,
+        "stable": false
+      },
+      "predictive_regression": {
+        "1": {
+          "n": 58,
+          "ar_benchmark_r2": 0.2844,
+          "with_variable_r2": 0.3731,
+          "incremental_r2": 0.0887,
+          "coef": 1.18454,
+          "hac_tstat": 1.229,
+          "hac_pvalue": 0.2192,
+          "significant_at_5pct": false
+        },
+        "3": {
+          "n": 57,
+          "ar_benchmark_r2": 0.0001,
+          "with_variable_r2": 0.2025,
+          "incremental_r2": 0.2025,
+          "coef": 1.78911,
+          "hac_tstat": 3.76,
+          "hac_pvalue": 0.0002,
+          "significant_at_5pct": true
+        },
+        "6": {
+          "n": 54,
+          "ar_benchmark_r2": 0.0545,
+          "with_variable_r2": 0.0564,
+          "incremental_r2": 0.0019,
+          "coef": 0.17403,
+          "hac_tstat": 0.961,
+          "hac_pvalue": 0.3365,
+          "significant_at_5pct": false
+        },
+        "12": {
+          "n": 48,
+          "ar_benchmark_r2": 0.0027,
+          "with_variable_r2": 0.0062,
+          "incremental_r2": 0.0035,
+          "coef": -0.23783,
+          "hac_tstat": -1.098,
+          "hac_pvalue": 0.2723,
+          "significant_at_5pct": false
+        }
+      },
+      "oos": {
+        "1": {
+          "error": "needs 60 observations, have 58"
+        },
+        "3": {
+          "error": "needs 60 observations, have 57"
+        },
+        "6": {
+          "error": "needs 60 observations, have 54"
+        },
+        "12": {
+          "error": "needs 60 observations, have 48"
+        }
+      },
+      "summary": "peak |\u03c1| = 0.51 (leads by 1 periods); Granger-causes at lag 3 (p=0.0); does not beat the AR benchmark out-of-sample; relationship unstable over time",
+      "source": "StatCan v65201210 (36-10-0434-01)"
+    },
+    "unemp": {
+      "target": "Unemployment rate (SA)",
+      "aligned_frequency": "quarterly",
+      "cross_correlation": {
+        "n_overlap": 58,
+        "overlap_start": "2011-10-01",
+        "overlap_end": "2026-01-01",
+        "contemporaneous_corr": -0.2856,
+        "peak_lead": -1,
+        "peak_corr": 0.4214,
+        "leads_target": false,
+        "profile": [
+          {
+            "lead": -9,
+            "corr": -0.0623,
+            "n": 49
+          },
+          {
+            "lead": -8,
+            "corr": 0.0504,
+            "n": 50
+          },
+          {
+            "lead": -7,
+            "corr": 0.1117,
+            "n": 51
+          },
+          {
+            "lead": -6,
+            "corr": 0.2903,
+            "n": 52
+          },
+          {
+            "lead": -5,
+            "corr": 0.2961,
+            "n": 53
+          },
+          {
+            "lead": -4,
+            "corr": 0.2309,
+            "n": 54
+          },
+          {
+            "lead": -3,
+            "corr": 0.3115,
+            "n": 55
+          },
+          {
+            "lead": -2,
+            "corr": 0.2768,
+            "n": 56
+          },
+          {
+            "lead": -1,
+            "corr": 0.4214,
+            "n": 57
+          },
+          {
+            "lead": 0,
+            "corr": -0.2856,
+            "n": 58
+          },
+          {
+            "lead": 1,
+            "corr": -0.3636,
+            "n": 57
+          },
+          {
+            "lead": 2,
+            "corr": -0.2476,
+            "n": 56
+          },
+          {
+            "lead": 3,
+            "corr": -0.2177,
+            "n": 55
+          },
+          {
+            "lead": 4,
+            "corr": -0.2166,
+            "n": 54
+          },
+          {
+            "lead": 5,
+            "corr": -0.2451,
+            "n": 53
+          },
+          {
+            "lead": 6,
+            "corr": -0.1721,
+            "n": 52
+          },
+          {
+            "lead": 7,
+            "corr": -0.1328,
+            "n": 51
+          },
+          {
+            "lead": 8,
+            "corr": -0.0299,
+            "n": 50
+          },
+          {
+            "lead": 9,
+            "corr": -0.0055,
+            "n": 49
+          }
+        ]
+      },
+      "granger": {
+        "pvalue_by_lag": {
+          "1": 0.0721,
+          "2": 0.0031,
+          "3": 0.009,
+          "4": 0.0141,
+          "5": 0.0271,
+          "6": 0.0649,
+          "7": 0.0424,
+          "8": 0.0801,
+          "9": 0.1405
+        },
+        "best_lag": 2,
+        "best_pvalue": 0.0031,
+        "causes_at_5pct": true,
+        "note": "Granger causality is predictive precedence, not economic causation."
+      },
+      "rolling_correlation": {
+        "window_periods": 20,
+        "window_years": 5,
+        "min": -0.801,
+        "max": 0.559,
+        "latest": 0.108,
+        "mean": -0.195,
+        "sign_flips": 6,
+        "stable": false
+      },
+      "predictive_regression": {
+        "1": {
+          "n": 58,
+          "ar_benchmark_r2": 0.4372,
+          "with_variable_r2": 0.4702,
+          "incremental_r2": 0.0329,
+          "coef": -0.29885,
+          "hac_tstat": -0.907,
+          "hac_pvalue": 0.3643,
+          "significant_at_5pct": false
+        },
+        "3": {
+          "n": 57,
+          "ar_benchmark_r2": 0.0725,
+          "with_variable_r2": 0.0936,
+          "incremental_r2": 0.0211,
+          "coef": -0.23851,
+          "hac_tstat": -1.367,
+          "hac_pvalue": 0.1718,
+          "significant_at_5pct": false
+        },
+        "6": {
+          "n": 54,
+          "ar_benchmark_r2": 0.0521,
+          "with_variable_r2": 0.114,
+          "incremental_r2": 0.0619,
+          "coef": -0.40961,
+          "hac_tstat": -2.843,
+          "hac_pvalue": 0.0045,
+          "significant_at_5pct": true
+        },
+        "12": {
+          "n": 48,
+          "ar_benchmark_r2": 0.0437,
+          "with_variable_r2": 0.0547,
+          "incremental_r2": 0.0111,
+          "coef": 0.17543,
+          "hac_tstat": 1.122,
+          "hac_pvalue": 0.2618,
+          "significant_at_5pct": false
+        }
+      },
+      "oos": {
+        "1": {
+          "error": "needs 60 observations, have 58"
+        },
+        "3": {
+          "error": "needs 60 observations, have 57"
+        },
+        "6": {
+          "error": "needs 60 observations, have 54"
+        },
+        "12": {
+          "error": "needs 60 observations, have 48"
+        }
+      },
+      "summary": "peak |\u03c1| = 0.42 (lags by 1 periods); Granger-causes at lag 2 (p=0.0031); does not beat the AR benchmark out-of-sample; relationship unstable over time",
+      "source": "StatCan v2062815 (14-10-0287-01)"
+    },
+    "rate": {
+      "target": "Target for the overnight rate",
+      "aligned_frequency": "quarterly",
+      "cross_correlation": {
+        "n_overlap": 58,
+        "overlap_start": "2011-10-01",
+        "overlap_end": "2026-01-01",
+        "contemporaneous_corr": -0.1482,
+        "peak_lead": 8,
+        "peak_corr": 0.3188,
+        "leads_target": true,
+        "profile": [
+          {
+            "lead": -9,
+            "corr": 0.0423,
+            "n": 49
+          },
+          {
+            "lead": -8,
+            "corr": 0.0353,
+            "n": 50
+          },
+          {
+            "lead": -7,
+            "corr": 0.0078,
+            "n": 51
+          },
+          {
+            "lead": -6,
+            "corr": -0.0546,
+            "n": 52
+          },
+          {
+            "lead": -5,
+            "corr": -0.0977,
+            "n": 53
+          },
+          {
+            "lead": -4,
+            "corr": -0.1258,
+            "n": 54
+          },
+          {
+            "lead": -3,
+            "corr": -0.1592,
+            "n": 55
+          },
+          {
+            "lead": -2,
+            "corr": -0.1903,
+            "n": 56
+          },
+          {
+            "lead": -1,
+            "corr": -0.2297,
+            "n": 57
+          },
+          {
+            "lead": 0,
+            "corr": -0.1482,
+            "n": 58
+          },
+          {
+            "lead": 1,
+            "corr": -0.0986,
+            "n": 57
+          },
+          {
+            "lead": 2,
+            "corr": -0.0453,
+            "n": 56
+          },
+          {
+            "lead": 3,
+            "corr": 0.0149,
+            "n": 55
+          },
+          {
+            "lead": 4,
+            "corr": 0.0853,
+            "n": 54
+          },
+          {
+            "lead": 5,
+            "corr": 0.1529,
+            "n": 53
+          },
+          {
+            "lead": 6,
+            "corr": 0.2141,
+            "n": 52
+          },
+          {
+            "lead": 7,
+            "corr": 0.2835,
+            "n": 51
+          },
+          {
+            "lead": 8,
+            "corr": 0.3188,
+            "n": 50
+          },
+          {
+            "lead": 9,
+            "corr": 0.2591,
+            "n": 49
+          }
+        ]
+      },
+      "granger": {
+        "pvalue_by_lag": {
+          "1": 0.2299,
+          "2": 0.6579,
+          "3": 0.5915,
+          "4": 0.6555,
+          "5": 0.5218,
+          "6": 0.4223,
+          "7": 0.2856,
+          "8": 0.2256,
+          "9": 0.5118
+        },
+        "best_lag": 8,
+        "best_pvalue": 0.2256,
+        "causes_at_5pct": false,
+        "note": "Granger causality is predictive precedence, not economic causation."
+      },
+      "rolling_correlation": {
+        "window_periods": 20,
+        "window_years": 5,
+        "min": -0.692,
+        "max": 0.13,
+        "latest": -0.625,
+        "mean": -0.191,
+        "sign_flips": 3,
+        "stable": false
+      },
+      "predictive_regression": {
+        "1": {
+          "n": 58,
+          "ar_benchmark_r2": 0.9318,
+          "with_variable_r2": 0.9336,
+          "incremental_r2": 0.0018,
+          "coef": 0.07504,
+          "hac_tstat": 1.132,
+          "hac_pvalue": 0.2576,
+          "significant_at_5pct": false
+        },
+        "3": {
+          "n": 58,
+          "ar_benchmark_r2": 0.5983,
+          "with_variable_r2": 0.615,
+          "incremental_r2": 0.0167,
+          "coef": 0.22796,
+          "hac_tstat": 1.317,
+          "hac_pvalue": 0.1879,
+          "significant_at_5pct": false
+        },
+        "6": {
+          "n": 55,
+          "ar_benchmark_r2": 0.1366,
+          "with_variable_r2": 0.2087,
+          "incremental_r2": 0.0721,
+          "coef": 0.47144,
+          "hac_tstat": 1.627,
+          "hac_pvalue": 0.1038,
+          "significant_at_5pct": false
+        },
+        "12": {
+          "n": 49,
+          "ar_benchmark_r2": 0.0037,
+          "with_variable_r2": 0.0037,
+          "incremental_r2": 0.0,
+          "coef": 0.00031,
+          "hac_tstat": 0.001,
+          "hac_pvalue": 0.999,
+          "significant_at_5pct": false
+        }
+      },
+      "oos": {
+        "1": {
+          "error": "needs 60 observations, have 58"
+        },
+        "3": {
+          "error": "needs 60 observations, have 58"
+        },
+        "6": {
+          "error": "needs 60 observations, have 55"
+        },
+        "12": {
+          "error": "needs 60 observations, have 49"
+        }
+      },
+      "summary": "peak |\u03c1| = 0.32 (leads by 8 periods); no Granger causality (best p=0.2256); does not beat the AR benchmark out-of-sample; relationship unstable over time",
+      "source": "Valet V39079"
+    }
+  },
+  "redundancy": {
+    "applicable": false,
+    "reason": "no shortlist supplied"
+  },
+  "verdict": {
+    "recommendation": "KEEP \u2014 informative for: CPI-trim, y/y %, Monthly real GDP by industry, y/y %, Target for the overnight rate, Total CPI inflation, y/y %, Unemployment rate (SA)",
+    "meaning": "the variable is not obviously useless. It passed at least one of three permissive tests for at least one target. It does NOT mean the variable belongs in the model; that is decided by backtesting it against the shortlist.",
+    "strength": "3 clear passes (Total CPI inflation, y/y %; Monthly real GDP by industry, y/y %; Target for the overnight rate), 2 marginal passes (CPI-trim, y/y %; Unemployment rate (SA)).",
+    "reason": "Passes for 5 of 5 target(s). Strongest evidence is for Total CPI inflation, y/y %: it leads it by 3 quarters with |\u03c1| = 0.37, above the 0.3 floor; it Granger-causes it (p = 0.0081 at lag 1). Also a clear pass for Monthly real GDP by industry, y/y %; Target for the overnight rate. Marginal for CPI-trim, y/y %: the pass rests only on Granger, so it would not survive a stricter gate. Marginal for Unemployment rate (SA): the pass rests only on Granger, so it would not survive a stricter gate.",
+    "gate": {
+      "rule": "A variable passes for a target when ANY of the three tests below holds. Passing at least one target gives KEEP, passing none gives WEAK, and a correlation above 0.9 with something already on the shortlist downgrades KEEP to KEEP ONE.",
+      "tests": [
+        {
+          "name": "Leads the target",
+          "criterion": "peak |correlation| >= 0.3 at a positive lead",
+          "threshold": 0.3,
+          "set_in": "config.LEAD_CORR"
+        },
+        {
+          "name": "Beats the AR benchmark",
+          "criterion": "out-of-sample RMSE ratio < 1.0 at one or more horizons",
+          "threshold": 1.0,
+          "set_in": "relationships.oos_gain (fixed at 1.0)"
+        },
+        {
+          "name": "Granger causality",
+          "criterion": "lowest p-value across the tested lags < 0.05",
+          "threshold": 0.05,
+          "set_in": "relationships.granger (fixed at 0.05)"
+        }
+      ],
+      "per_target": [
+        {
+          "target": "Total CPI inflation, y/y %",
+          "evaluated": true,
+          "frequency": "quarterly",
+          "peak_lead": 3,
+          "peak_corr": 0.3707,
+          "lead_test": true,
+          "oos_win_horizons": [],
+          "best_rmse_ratio": null,
+          "oos_test": false,
+          "granger_pvalue": 0.0081,
+          "granger_lag": 1,
+          "granger_test": true,
+          "passed": true,
+          "marginal": false
+        },
+        {
+          "target": "CPI-trim, y/y %",
+          "evaluated": true,
+          "frequency": "quarterly",
+          "peak_lead": 3,
+          "peak_corr": 0.2815,
+          "lead_test": false,
+          "oos_win_horizons": [],
+          "best_rmse_ratio": null,
+          "oos_test": false,
+          "granger_pvalue": 0.006,
+          "granger_lag": 8,
+          "granger_test": true,
+          "passed": true,
+          "marginal": true
+        },
+        {
+          "target": "Monthly real GDP by industry, y/y %",
+          "evaluated": true,
+          "frequency": "quarterly",
+          "peak_lead": 1,
+          "peak_corr": 0.5085,
+          "lead_test": true,
+          "oos_win_horizons": [],
+          "best_rmse_ratio": null,
+          "oos_test": false,
+          "granger_pvalue": 0.0,
+          "granger_lag": 3,
+          "granger_test": true,
+          "passed": true,
+          "marginal": false
+        },
+        {
+          "target": "Unemployment rate (SA)",
+          "evaluated": true,
+          "frequency": "quarterly",
+          "peak_lead": -1,
+          "peak_corr": 0.4214,
+          "lead_test": false,
+          "oos_win_horizons": [],
+          "best_rmse_ratio": null,
+          "oos_test": false,
+          "granger_pvalue": 0.0031,
+          "granger_lag": 2,
+          "granger_test": true,
+          "passed": true,
+          "marginal": true
+        },
+        {
+          "target": "Target for the overnight rate",
+          "evaluated": true,
+          "frequency": "quarterly",
+          "peak_lead": 8,
+          "peak_corr": 0.3188,
+          "lead_test": true,
+          "oos_win_horizons": [],
+          "best_rmse_ratio": null,
+          "oos_test": false,
+          "granger_pvalue": 0.2256,
+          "granger_lag": 8,
+          "granger_test": false,
+          "passed": true,
+          "marginal": false
+        }
+      ],
+      "n_targets_evaluated": 5,
+      "n_targets_passed": 5,
+      "redundancy_downgrade": false,
+      "caveats": [
+        "The three tests are combined with OR, so any one of them alone carries a pass. The gate is tuned to avoid discarding a useful variable, so it is permissive.",
+        "Granger causality takes the lowest p-value across every tested lag and compares it to 0.05, which inflates the false-positive rate well above 5%. Treat it as the weakest of the three tests.",
+        "Beating the AR benchmark counts any RMSE ratio below 1.0, with no test of significance, so an improvement of a fraction of a percent counts as a win.",
+        "A pass is marked marginal when it rests only on Granger or on an RMSE gain under 2%, with no lead. The label is for reading the result; it does not change the recommendation.",
+        "Red flags are advisory. They never change the recommendation."
+      ]
+    },
+    "recommended_transform": "diff",
+    "recommended_transform_label": "first difference",
+    "transform_reason": "already expressed as a rate and I(1) in levels; the first difference is the change in percentage points, which is how the Bank discusses it",
+    "integration_order": "I(1)",
+    "seasonality": "little seasonality \u2014 series looks seasonally adjusted or naturally smooth",
+    "frequency": "quarterly",
+    "strengths": [
+      "leads Total CPI inflation, y/y % by 3 periods (|\u03c1|=0.37)",
+      "leads Monthly real GDP by industry, y/y % by 1 periods (|\u03c1|=0.51)",
+      "leads Target for the overnight rate by 8 periods (|\u03c1|=0.32)"
+    ],
+    "red_flags": [
+      "5.2% of observations are outliers"
+    ]
+  },
+  "economics": {
+    "series_id": "INDINF_OUTGAPR_Q",
+    "note": {
+      "name": "Output gap, historical MPR estimate (real time)",
+      "aliases": [
+        "OUTPUT_GAP_RT"
+      ],
+      "measures": "The output gap as the Bank estimated it at the time, taken from each successive MPR without revision. Quarterly from 2011Q3.",
+      "channel": "Same channel as the current estimate, but this is what the Bank actually saw when it set policy, so it is the honest version for a reaction function and for real-time forecasting.",
+      "typical_lead": "As for the current estimate, 2 to 6 quarters to core inflation.",
+      "targets": {
+        "cpi": {
+          "sign": "+",
+          "why": "excess demand lets firms raise prices",
+          "puzzle": "real-time gaps are revised a lot, so the signal is noisier than the final-vintage series"
+        },
+        "cpi_trim": {
+          "sign": "+",
+          "why": "core inflation responds to domestic excess demand",
+          "puzzle": "real-time gaps are revised a lot; the sample is also short, from 2011"
+        },
+        "gdp_m": {
+          "sign": "?",
+          "why": "momentum (positive) against mean reversion of the gap (negative)"
+        },
+        "unemp": {
+          "sign": "-",
+          "why": "excess demand draws down unemployment (Okun's law)"
+        },
+        "rate": {
+          "sign": "+",
+          "why": "this is the gap the Bank reacted to, so it should track the policy rate better than any revised estimate"
+        }
+      },
+      "key": "INDINF_OUTGAPR_Q"
+    },
+    "notes_file": "tests/eda/variable_notes.toml",
+    "sign_convention": "Signs come from the predictive regression: the coefficient on the variable when the target h periods ahead is regressed on the variable and the target's own current value, at the horizon where it is most significant. \"Expected\" is the sign the notes file says theory predicts for a rise in the variable.",
+    "per_target": [
+      {
+        "key": "cpi",
+        "target": "Total CPI inflation, y/y %",
+        "expected_sign": "+",
+        "observed_sign": "-",
+        "horizon": 12,
+        "coef": -0.24384,
+        "hac_pvalue": 0.0285,
+        "check": "contradicts",
+        "sentences": [
+          "A rise in the variable is followed by a lower target 12 quarters later (HAC t = -2.19, p = 0.029). **Counter-intuitive:** theory expects a positive sign (excess demand lets firms raise prices). The usual explanation: real-time gaps are revised a lot, so the signal is noisier than the final-vintage series. Expect a Q&A question on this.",
+          "The correlation peaks with the variable 3 quarters ahead (\u03c1 = 0.37), so it moves early enough to help a forecast.",
+          "The 5-year rolling correlation swings between -0.159 and 0.536 (latest 0.311) and changes sign: the relationship depends on the regime, so say which regime the projection assumes."
+        ]
+      },
+      {
+        "key": "cpi_trim",
+        "target": "CPI-trim, y/y %",
+        "expected_sign": "+",
+        "observed_sign": "+",
+        "horizon": 1,
+        "coef": 0.12611,
+        "hac_pvalue": 0.0691,
+        "check": "insignificant",
+        "sentences": [
+          "No horizon gives a significant sign (best HAC p = 0.069 at h=1), so the data say nothing reliable about direction. Theory expects a positive sign: core inflation responds to domestic excess demand.",
+          "The correlation peaks with the variable 3 quarters ahead (\u03c1 = 0.28), but at |\u03c1| below 0.3 the lead is too weak to lean on.",
+          "The 5-year rolling correlation swings between -0.343 and 0.287 (latest 0.155) and changes sign: the relationship depends on the regime, so say which regime the projection assumes."
+        ]
+      },
+      {
+        "key": "gdp_m",
+        "target": "Monthly real GDP by industry, y/y %",
+        "expected_sign": "?",
+        "observed_sign": "+",
+        "horizon": 3,
+        "coef": 1.78911,
+        "hac_pvalue": 0.0002,
+        "check": "ambiguous",
+        "sentences": [
+          "A rise in the variable is followed by a higher target 3 quarters later (HAC t = 3.76, p = 0.000). Theory is ambiguous here: momentum (positive) against mean reversion of the gap (negative). The data side with the positive channel over this sample.",
+          "The correlation peaks with the variable 1 quarter ahead (\u03c1 = 0.51), so it moves early enough to help a forecast.",
+          "The 5-year rolling correlation swings between -0.182 and 0.883 (latest 0.381) and changes sign: the relationship depends on the regime, so say which regime the projection assumes."
+        ]
+      },
+      {
+        "key": "unemp",
+        "target": "Unemployment rate (SA)",
+        "expected_sign": "-",
+        "observed_sign": "-",
+        "horizon": 6,
+        "coef": -0.40961,
+        "hac_pvalue": 0.0045,
+        "check": "matches",
+        "sentences": [
+          "A rise in the variable is followed by a lower target 6 quarters later (HAC t = -2.84, p = 0.004), which is the sign theory expects: excess demand draws down unemployment (Okun's law).",
+          "The correlation peaks with the target 1 quarter ahead (\u03c1 = 0.42): the variable mostly follows the target rather than predicting it.",
+          "The 5-year rolling correlation swings between -0.801 and 0.559 (latest 0.108) and changes sign: the relationship depends on the regime, so say which regime the projection assumes."
+        ]
+      },
+      {
+        "key": "rate",
+        "target": "Target for the overnight rate",
+        "expected_sign": "+",
+        "observed_sign": "+",
+        "horizon": 6,
+        "coef": 0.47144,
+        "hac_pvalue": 0.1038,
+        "check": "insignificant",
+        "sentences": [
+          "No horizon gives a significant sign (best HAC p = 0.104 at h=6), so the data say nothing reliable about direction. Theory expects a positive sign: this is the gap the Bank reacted to, so it should track the policy rate better than any revised estimate.",
+          "The correlation peaks with the variable 8 quarters ahead (\u03c1 = 0.32), so it moves early enough to help a forecast.",
+          "The 5-year rolling correlation swings between -0.692 and 0.13 (latest -0.625) and changes sign: the relationship depends on the regime, so say which regime the projection assumes."
+        ]
+      }
+    ],
+    "diagnostics": [
+      "In the form it enters the model (first difference), a shock fades by half in 0.2 quarters. That is fast: period-to-period moves are mostly noise, and the information is in the cumulated change, not the latest print."
+    ]
+  }
+}

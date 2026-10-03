@@ -15,7 +15,8 @@ src/models/           estimators, each a Python bridge + R script: bsvars (SBVAR
 tests/                everything we RUN to evaluate things. Not unit tests.
   backtesting/        model testing framework: candidates vs benchmarks
   eda/                variable screening: does a series earn a slot in the model
-reports/              generated output, gitignored except its README (reports/eda/<slug>/ from the screener)
+reports/              generated output, gitignored except its README (reports/eda/<slug>/ from the screener,
+                      reports/eda/<date>_variable_search/ from a batch)
 notebooks/            worked runs, one dated file per run, committed WITH outputs so results are readable on GitHub
                       (<date>_sbvar, <date>_model_ablation, ...; date first so they sort); <date>_assumptions.md lists the assumptions behind a batch
   examples/           two smoke-test notebooks, one per package, committed without outputs
@@ -118,8 +119,13 @@ See `references/data_sources.md` for the inventory. The ones that bite:
   optimistic, like everything else here that uses revised data.
 - StatCan stamps "at annual rates" onto dollar levels. Do not trust source
   text about units; trust the numbers.
-- FRED targets need `FRED_API_KEY`; without it they are skipped with a note,
-  not an error.
+- FRED targets and candidates need `FRED_API_KEY`, read from the environment
+  or from a gitignored `.env` at the repo root; without it they are skipped
+  with a note, not an error. FRED's keyless CSV endpoint times out from some
+  networks; the API with a key works.
+- GSCPI (NY Fed) and Brent (EIA) have no API. `helpers/data.py` downloads
+  their Excel files once (needs `xlrd`, in the dev extras) and caches
+  `data/raw/gscpi.csv` and `data/raw/brent_monthly.csv`, which are committed.
 - `data/raw/boc_mpr_forecasts.csv` does not exist yet, so the MPR benchmark
   logs `DATA_UNAVAILABLE`. That is expected, not a bug.
 
@@ -160,7 +166,9 @@ Done so far: the panel builder (`helpers/panel.py`); the three R bridges
 six-variable SBVAR with its lag ablation, the SBVAR/BVAR/SVAR model ablation
 at 1, 2, 4 and 8 lags, and the one-at-a-time variable swaps (PR #9). The
 reading so far is that BVAR(4) forecasts best and bsvars is kept for the
-structural story.
+structural story. The team's variable tracker is now `tests/eda/candidates.csv`,
+screened in one go by `python -m eda.screen_candidates`; the 2026-10-03 ranking
+and reports are committed under `reports/eda/2026-10-03_variable_search/`.
 
 In rough order: `data/raw/boc_mpr_forecasts.csv` (Valet carries the MPR
 projection tables as `MPR_<yyyy>M<mm>_SQP_CAN_CPI_YOY` and friends, so it can

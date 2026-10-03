@@ -45,6 +45,37 @@ Official starting points:
 | Policy | Bank rate, monthly, 1943 onward (= overnight target + 25 bp since Feb 1996) | StatCan | `v122530` (10-10-0122-01) |
 | Benchmark | MPR projection tables, per publication | Valet | `MPR_<yyyy>M<mm>_SQP_CAN_CPI_YOY`, `..._CORE_YOY`; the raw material for `data/raw/boc_mpr_forecasts.csv` |
 
+## Candidate screening sources (2026-10-03)
+
+The live inventory is `tests/eda/candidates.csv` (owner, purpose, source and
+ID per series); the IDs below were resolved against the APIs that day.
+
+| Block | Series | Source | ID |
+|---|---|---|---|
+| Activity | Output gap, historical MPR estimates as published at the time (2011Q3 onward) | Valet | `INDINF_OUTGAPR_Q` |
+| Trade | Foreign demand for non-commodity exports: FAM-IO and GRACE (2007 = 100, 1992 onward) | Valet | `INDINF_FAM_WIOD_Q`, `INDINF_GRACE_Q` |
+| Financial | GoC long-term benchmark yield; marketable bond average yields 1-3y and over 10y (daily, 2001 onward) | Valet | `BD.CDN.LONG.DQ.YLD`, `CDN.AVG.1YTO3Y.AVG`, `CDN.AVG.OVER.10.AVG` |
+| Labour | Bank wage measures, y/y: SEPH, LFS, LFS-Micro, wage-common, unit labour cost total economy | Valet | `INDINF_SEPHWC_M`, `INDINF_LFSWC_M`, `INDINF_LFSMICRO_M`, `INDINF_WC_Q` (ends 2024Q3), `INDINF_ULCTE_Q` |
+| Labour | Labour market indicator (2003 onward) | Valet | `INDINF_LMI_Q` |
+| Labour | BOS labour shortages (% firms, 1997Q3) and intensity (balance, 2001) | Valet | `INDINF_SLSALLSEC_Q`, `INDINF_BOS_LSI_Q` |
+| Labour | BOS future employment, double-weighted balance (2017 onward only; the long national series is on the BOS data page, not Valet) | Valet | `BOS_EMPLOYMENT_MAGNITUDE` |
+| Labour | LFS: participation rate, prime-age employment rate, labour force level; Ontario and Quebec unemployment (SA) | StatCan 14-10-0287-01 | `v2062816`, `v2062952`, `v2062810`; `v2063949`, `v2063760` |
+| Labour | Average hourly wage, all employees (NSA, 1997) | StatCan 14-10-0063-01 | `v2132579` |
+| Labour | SEPH average weekly earnings, industrial aggregate (SA, 2001) | StatCan 14-10-0223-01 | `v1544290282` |
+| Labour | Unit labour cost, business sector (index, SA, 1981) | StatCan 36-10-0206-01 | `v1409159` |
+| Labour | Job vacancies and vacancy rate (SA monthly, 2015 onward) | StatCan 14-10-0432-01 | `v1481212145`, `v1481212147` |
+| Labour | Share unemployed 27 weeks or more (SA) | StatCan 14-10-0342-01 | `v1078668606` |
+| Labour | EI regular beneficiaries (SA, 1997) | StatCan 14-10-0011-01 | `v64549350` |
+| Labour | Manufacturing employment (SA) | StatCan 14-10-0355-01 | `v2057609` |
+| Labour | Population, quarterly | StatCan 17-10-0009-01 | `v1` |
+| Housing | New housing price index, total (monthly, 1981); quarterly y/y on Valet | StatCan 18-10-0205-01 / Valet | `v111955442` / `INDINF_NHPI_Q` |
+| Housing | New condominium apartment price index, 9-CMA composite (quarterly, 2017) | StatCan 18-10-0273-01 | `v1353834718` |
+| Prices | Industrial product price index, total (monthly, 1956) | StatCan 18-10-0265-01 | `v1230995983` |
+| Prices | Producer prices, manufacturing: total (q/q growth, ends 2022) and domestic (index) | FRED (OECD) | `CANPIEAMP01GPQ`, `CANPPDMMINMEI` |
+| Expectations | Bond-implied inflation expectations (1991); Consensus 2-3 year CPI forecast (1993) | Valet | `INDINF_INFEXP_BOND_Q`, `INDINF_EXPECTTWOTHREE_Q` |
+| Supply | Global Supply Chain Pressure Index (monthly, 1998) | NY Fed Excel, cached as `data/raw/gscpi.csv` | `helpers.data.gscpi()` |
+| Oil | Brent spot, monthly average (1987) | EIA Excel, cached as `data/raw/brent_monthly.csv` | `helpers.data.brent()` |
+
 ## International / external
 
 | Series | Source | ID |

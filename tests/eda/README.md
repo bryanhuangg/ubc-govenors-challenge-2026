@@ -27,6 +27,31 @@ for var in candidates:
     screen.save(result, f"reports/eda/{var.slug}")
 ```
 
+## Screening the whole tracker
+
+`candidates.csv` is the team's variable tracker in machine-readable form: one
+row per series with the owner, the tracker's purpose and status, the source
+(`valet`, `statcan`, `fred`, `panel` for a series registered in
+`helpers/panel.py`, `data` for a `helpers.data` fetcher) and the screener's
+`--units` override. Rows marked `unavailable` or `target` are carried through
+to the ranking as not screened, with the reason, so the list and the results
+never drift apart.
+
+```bash
+python -m eda.screen_candidates                      # every row, with figures
+python -m eda.screen_candidates --only GSCPI,NHPI    # a few
+python -m eda.screen_candidates --no-figures         # about 10 minutes instead of 20
+```
+
+A batch writes to a dated folder, `reports/eda/<YYYY-MM-DD>_variable_search/`. Each
+candidate gets `<panel_name>/` there and the batch writes `ranking.csv` and
+`ranking.md` beside them: verdict, clear and marginal
+passes, the chosen transform, and per target the gate result, best
+out-of-sample RMSE ratio, peak lead and the sign check against the notes.
+Sorted by clear passes, then targets passed, then RMSE ratio. Adding a
+candidate means adding a row here and an entry in `variable_notes.toml`.
+The 2026-10-03 batch is committed under `reports/eda/2026-10-03_variable_search/`.
+
 ## Module map
 
 `screen.py` is the public face and `cli.py` the command line; the work happens in `engine/`. `from eda import screen` is all a

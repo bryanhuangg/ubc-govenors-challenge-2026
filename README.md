@@ -23,7 +23,8 @@ On Windows, run it from PowerShell or a Python subprocess rather than Git Bash.
 
 Data comes live from the Bank of Canada's Valet API and Statistics Canada,
 with no credentials. The US series in the screener's target list come from
-FRED and need a free key in `FRED_API_KEY`; without it they are skipped with a
+FRED and need a free key in `FRED_API_KEY`, set in the environment or in a
+`.env` file at the repo root (gitignored); without it they are skipped with a
 note, not an error.
 
 ## Layout

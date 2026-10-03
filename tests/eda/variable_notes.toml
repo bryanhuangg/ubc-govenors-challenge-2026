@@ -196,7 +196,7 @@ why = "policy is smoothed, and the Bank moves in sequences of same-direction ste
 
 [FXUSDCAD]
 name = "USD/CAD exchange rate"
-aliases = ["IEXE0101"]
+aliases = ["IEXE0101", "USDCAD", "FXMUSDCAD", "v37426"]
 measures = "Canadian dollars per US dollar, daily. A rise is a weaker Canadian dollar."
 channel = "Depreciation raises import prices (exchange-rate pass-through) and makes exports more competitive. The CAD also moves with oil prices, so the exchange rate carries commodity and terms-of-trade shocks into the Canadian economy."
 typical_lead = "Pass-through to consumer prices is small and spread over 1 to 2 years; trade volumes respond over several quarters."
@@ -222,3 +222,1395 @@ why = "competitiveness gains lower unemployment, while the terms-of-trade loss b
 [FXUSDCAD.targets.rate]
 sign = "?"
 why = "a weaker dollar adds to inflation and invites tightening (positive), but the CAD also weakens because the Bank is cutting relative to the Fed (negative)"
+
+# =============================================================================
+# Candidates from the team's variable tracker (tests/eda/candidates.csv),
+# screened in batch by `python -m eda.screen_candidates`. Keyed by source ID;
+# the alias is the panel name the model code would use.
+# =============================================================================
+
+# --- Supply -------------------------------------------------------------------
+
+[gscpi]
+name = "Global Supply Chain Pressure Index"
+aliases = ["GSCPI"]
+measures = "The New York Fed's composite of shipping costs and PMI delivery-time, backlog and inventory components, in standard deviations from its 1998-onward mean. Monthly."
+channel = "Supply-chain strain raises the cost and delay of imported inputs and goods, pushing goods inflation up while restraining output: a supply shock with the opposite sign on prices and activity."
+typical_lead = "Goods prices respond within 2 to 4 quarters; the 2021-22 episode peaked about a year before core inflation did."
+
+[gscpi.targets.cpi]
+sign = "+"
+why = "import and input-cost pressure passes into goods prices"
+
+[gscpi.targets.cpi_trim]
+sign = "+"
+why = "the pressure reaches core goods prices with a lag, as the 2021-22 episode showed"
+puzzle = "outside 2021-22 the index was small and goods were a shrinking share of core, so the link may rest on one episode"
+
+[gscpi.targets.gdp_m]
+sign = "-"
+why = "bottlenecks ration inputs and delay deliveries, holding back production"
+puzzle = "pressure also rises when global demand for goods is strong, which lifts Canadian exports and output"
+
+[gscpi.targets.unemp]
+sign = "+"
+why = "a supply shock that restrains output restrains hiring"
+puzzle = "in 2021-22 pressure peaked while labour markets were tightening on reopening demand"
+
+[gscpi.targets.rate]
+sign = "+"
+why = "the Bank tightens when imported cost pressure threatens to feed expectations, even if it looks through the first round"
+
+# --- Output gaps -------------------------------------------------------------------
+
+[INDINF_OUTGAPMPR_Q]
+name = "Output gap, current MPR estimate"
+aliases = ["OUTPUT_GAP"]
+measures = "Actual minus potential output as a percent of potential, the Bank's staff estimate as published in the latest Monetary Policy Report. Quarterly, revised back to 1981 at every MPR."
+channel = "The Bank's own summary of excess demand or slack: a positive gap means demand outruns capacity and firms raise prices and wages; a negative gap means the reverse. It is the state variable in the Bank's reaction function."
+typical_lead = "Slack feeds into core inflation over 2 to 6 quarters; policy responds within one or two decisions."
+
+[INDINF_OUTGAPMPR_Q.targets.cpi]
+sign = "+"
+why = "excess demand lets firms raise prices (the Phillips curve in output-gap form)"
+puzzle = "headline is dominated by energy, which follows the global cycle, so the link is weaker than to core"
+
+[INDINF_OUTGAPMPR_Q.targets.cpi_trim]
+sign = "+"
+why = "core inflation responds to domestic excess demand"
+puzzle = "this is the latest vintage, estimated knowing how inflation turned out, so backtests on it flatter the relationship"
+
+[INDINF_OUTGAPMPR_Q.targets.gdp_m]
+sign = "?"
+why = "a positive gap means growth has run above potential (positive momentum) but gaps close, so growth tends to slow afterwards (negative)"
+
+[INDINF_OUTGAPMPR_Q.targets.unemp]
+sign = "-"
+why = "excess demand draws down slack and unemployment (Okun's law)"
+
+[INDINF_OUTGAPMPR_Q.targets.rate]
+sign = "+"
+why = "the Bank raises the policy rate when the economy runs above capacity"
+
+[INDINF_OUTGAPR_Q]
+name = "Output gap, historical MPR estimate (real time)"
+aliases = ["OUTPUT_GAP_RT"]
+measures = "The output gap as the Bank estimated it at the time, taken from each successive MPR without revision. Quarterly from 2011Q3."
+channel = "Same channel as the current estimate, but this is what the Bank actually saw when it set policy, so it is the honest version for a reaction function and for real-time forecasting."
+typical_lead = "As for the current estimate, 2 to 6 quarters to core inflation."
+
+[INDINF_OUTGAPR_Q.targets.cpi]
+sign = "+"
+why = "excess demand lets firms raise prices"
+puzzle = "real-time gaps are revised a lot, so the signal is noisier than the final-vintage series"
+
+[INDINF_OUTGAPR_Q.targets.cpi_trim]
+sign = "+"
+why = "core inflation responds to domestic excess demand"
+puzzle = "real-time gaps are revised a lot; the sample is also short, from 2011"
+
+[INDINF_OUTGAPR_Q.targets.gdp_m]
+sign = "?"
+why = "momentum (positive) against mean reversion of the gap (negative)"
+
+[INDINF_OUTGAPR_Q.targets.unemp]
+sign = "-"
+why = "excess demand draws down unemployment (Okun's law)"
+
+[INDINF_OUTGAPR_Q.targets.rate]
+sign = "+"
+why = "this is the gap the Bank reacted to, so it should track the policy rate better than any revised estimate"
+
+[INDINF_OUTGAPI_Q]
+name = "Output gap, integrated framework"
+aliases = ["OUTPUT_GAP_INTEGRATED"]
+measures = "The Bank's structural output-gap estimate: potential built up from trend labour input and trend productivity. Quarterly from 1981, latest vintage."
+channel = "Same excess-demand channel as the MPR gap. Because potential is built from its components it is less sensitive to end-of-sample filtering, so it may move more smoothly and lead core inflation more cleanly."
+typical_lead = "2 to 6 quarters to core inflation."
+
+[INDINF_OUTGAPI_Q.targets.cpi]
+sign = "+"
+why = "excess demand lets firms raise prices"
+puzzle = "headline follows energy prices more than domestic slack"
+
+[INDINF_OUTGAPI_Q.targets.cpi_trim]
+sign = "+"
+why = "core inflation responds to domestic excess demand"
+puzzle = "latest vintage, so it was estimated knowing how inflation turned out"
+
+[INDINF_OUTGAPI_Q.targets.gdp_m]
+sign = "?"
+why = "momentum (positive) against mean reversion of the gap (negative)"
+
+[INDINF_OUTGAPI_Q.targets.unemp]
+sign = "-"
+why = "excess demand draws down unemployment (Okun's law)"
+
+[INDINF_OUTGAPI_Q.targets.rate]
+sign = "+"
+why = "the Bank raises the policy rate when the economy runs above capacity"
+
+[INDINF_OUTGAPM_Q]
+name = "Output gap, extended multivariate filter"
+aliases = ["OUTPUT_GAP_EMF"]
+measures = "The Bank's statistical output-gap estimate: a multivariate filter that uses inflation, unemployment and capacity-use relationships to separate trend from cycle. Quarterly from 1981, latest vintage."
+channel = "Same excess-demand channel. Being a two-sided filter it is revised most at the end of the sample, which is exactly where a forecast needs it."
+typical_lead = "2 to 6 quarters to core inflation."
+
+[INDINF_OUTGAPM_Q.targets.cpi]
+sign = "+"
+why = "excess demand lets firms raise prices"
+puzzle = "headline follows energy prices more than domestic slack"
+
+[INDINF_OUTGAPM_Q.targets.cpi_trim]
+sign = "+"
+why = "core inflation responds to domestic excess demand"
+puzzle = "the filter uses inflation to locate the gap, so part of the fit is built in"
+
+[INDINF_OUTGAPM_Q.targets.gdp_m]
+sign = "?"
+why = "momentum (positive) against mean reversion of the gap (negative)"
+
+[INDINF_OUTGAPM_Q.targets.unemp]
+sign = "-"
+why = "excess demand draws down unemployment (Okun's law)"
+
+[INDINF_OUTGAPM_Q.targets.rate]
+sign = "+"
+why = "the Bank raises the policy rate when the economy runs above capacity"
+
+# --- Foreign demand -----------------------------------------------------------------
+
+[INDINF_FAM_WIOD_Q]
+name = "Foreign activity measure (FAM-IO)"
+aliases = ["FAM_IO"]
+measures = "The Bank's index of foreign demand for Canadian non-commodity exports, weighting trading partners' demand components by the 2014 World Input-Output tables. 2007 = 100, quarterly from 1992."
+channel = "Foreign demand drives Canadian non-commodity exports, and through them manufacturing output, investment and employment. It is the external-demand half of the small-open-economy block that the baseline model lacks."
+typical_lead = "Exports respond within 1 to 2 quarters; the effect on domestic prices takes a year or more."
+
+[INDINF_FAM_WIOD_Q.targets.cpi]
+sign = "+"
+why = "stronger foreign demand lifts Canadian activity and, with it, pricing power"
+puzzle = "the same global upswings lift commodity and energy prices, so headline may respond to oil rather than to export demand"
+
+[INDINF_FAM_WIOD_Q.targets.cpi_trim]
+sign = "+"
+why = "export demand tightens domestic capacity, which feeds core inflation with a lag"
+
+[INDINF_FAM_WIOD_Q.targets.gdp_m]
+sign = "+"
+why = "exports are a fifth of output and follow foreign demand directly"
+
+[INDINF_FAM_WIOD_Q.targets.unemp]
+sign = "-"
+why = "export-sector hiring follows foreign orders"
+
+[INDINF_FAM_WIOD_Q.targets.rate]
+sign = "+"
+why = "stronger external demand closes the output gap and brings tightening"
+
+[INDINF_GRACE_Q]
+name = "Global real activity for Canadian exports (GRACE)"
+aliases = ["GRACE"]
+measures = "The Bank's broader foreign-demand index for Canadian non-commodity exports, with time-varying weights estimated from a wide set of international indicators. 2007 = 100, quarterly from 1992."
+channel = "As for FAM-IO: foreign demand drives non-commodity exports and the domestic activity behind them."
+typical_lead = "Exports respond within 1 to 2 quarters; domestic prices take a year or more."
+
+[INDINF_GRACE_Q.targets.cpi]
+sign = "+"
+why = "stronger foreign demand lifts Canadian activity and pricing power"
+puzzle = "global upswings also lift oil, so headline may be responding to energy"
+
+[INDINF_GRACE_Q.targets.cpi_trim]
+sign = "+"
+why = "export demand tightens domestic capacity, which feeds core inflation with a lag"
+
+[INDINF_GRACE_Q.targets.gdp_m]
+sign = "+"
+why = "exports follow foreign demand directly"
+
+[INDINF_GRACE_Q.targets.unemp]
+sign = "-"
+why = "export-sector hiring follows foreign orders"
+
+[INDINF_GRACE_Q.targets.rate]
+sign = "+"
+why = "stronger external demand closes the output gap and brings tightening"
+
+# --- Bond yields -------------------------------------------------------------------
+
+["BD.CDN.2YR.DQ.YLD"]
+name = "GoC 2-year benchmark yield"
+aliases = ["GOC_2Y"]
+measures = "Yield on the Government of Canada 2-year benchmark bond. Daily from 2001."
+channel = "The 2-year yield is the market's expected average policy rate over the next two years plus a small term premium, so it moves ahead of the Bank and summarises what markets expect of it. It is also the rate behind many mortgage and business loans, so it transmits policy to spending."
+typical_lead = "Leads the policy rate by 1 to 3 quarters; its effect on demand and then inflation takes 4 to 8 quarters."
+
+["BD.CDN.2YR.DQ.YLD".targets.cpi]
+sign = "?"
+why = "yields rise when markets expect higher inflation (positive), but tighter borrowing costs lower inflation a year or more later (negative)"
+
+["BD.CDN.2YR.DQ.YLD".targets.cpi_trim]
+sign = "?"
+why = "expected-inflation component (positive) against the tightening effect on demand (negative)"
+
+["BD.CDN.2YR.DQ.YLD".targets.gdp_m]
+sign = "-"
+why = "higher borrowing costs slow housing, investment and consumption"
+puzzle = "yields rise when growth prospects improve, so the raw correlation is often positive at short leads"
+
+["BD.CDN.2YR.DQ.YLD".targets.unemp]
+sign = "+"
+why = "tighter financial conditions slow hiring over the following year"
+puzzle = "yields rise in expansions, when unemployment is still falling"
+
+["BD.CDN.2YR.DQ.YLD".targets.rate]
+sign = "+"
+why = "the 2-year yield prices the policy path the Bank then delivers"
+
+["BD.CDN.5YR.DQ.YLD"]
+name = "GoC 5-year benchmark yield"
+aliases = ["GOC_5Y"]
+measures = "Yield on the Government of Canada 5-year benchmark bond. Daily from 2001."
+channel = "The 5-year yield is the reference rate for Canada's most common mortgage term, so it is the most direct link from policy expectations to housing and household spending. It mixes expected policy, expected inflation and a term premium."
+typical_lead = "Housing responds within 2 to 4 quarters; inflation a year or more later."
+
+["BD.CDN.5YR.DQ.YLD".targets.cpi]
+sign = "?"
+why = "expected inflation lifts yields (positive) while costlier mortgages slow demand and inflation later (negative)"
+
+["BD.CDN.5YR.DQ.YLD".targets.cpi_trim]
+sign = "?"
+why = "expected-inflation component (positive) against the tightening effect on shelter and demand (negative)"
+
+["BD.CDN.5YR.DQ.YLD".targets.gdp_m]
+sign = "-"
+why = "the 5-year mortgage rate is the main channel from rates to housing and consumption"
+puzzle = "yields rise when growth prospects improve"
+
+["BD.CDN.5YR.DQ.YLD".targets.unemp]
+sign = "+"
+why = "tighter financial conditions slow hiring over the following year"
+puzzle = "yields rise in expansions, when unemployment is still falling"
+
+["BD.CDN.5YR.DQ.YLD".targets.rate]
+sign = "+"
+why = "it embeds the expected policy path, which the Bank then delivers"
+
+["BD.CDN.10YR.DQ.YLD"]
+name = "GoC 10-year benchmark yield"
+aliases = ["GOC_10Y"]
+measures = "Yield on the Government of Canada 10-year benchmark bond. Daily from 2001."
+channel = "Long yields carry long-run inflation expectations, the expected neutral rate and a term premium, and move with US Treasuries more than with the Bank. They set the cost of long-term borrowing. In the variable-swap notebook the 10-year yield replaced the policy rate and did best at long horizons."
+typical_lead = "Long rates lead investment by several quarters; their link to inflation is through expectations over years."
+
+["BD.CDN.10YR.DQ.YLD".targets.cpi]
+sign = "?"
+why = "higher long-run inflation expectations lift yields (positive), while tighter long-term credit slows demand (negative)"
+
+["BD.CDN.10YR.DQ.YLD".targets.cpi_trim]
+sign = "?"
+why = "expectations component (positive) against the tightening effect (negative)"
+
+["BD.CDN.10YR.DQ.YLD".targets.gdp_m]
+sign = "-"
+why = "higher long-term borrowing costs slow investment"
+puzzle = "long yields rise when global growth prospects improve, and they track US yields more than Canadian conditions"
+
+["BD.CDN.10YR.DQ.YLD".targets.unemp]
+sign = "+"
+why = "tighter long-term credit slows investment and hiring"
+puzzle = "yields rise in expansions, when unemployment is still falling"
+
+["BD.CDN.10YR.DQ.YLD".targets.rate]
+sign = "+"
+why = "long yields embed the expected path of policy and the neutral rate"
+puzzle = "much of the 10-year yield is US-driven term premium that the Bank does not follow"
+
+["BD.CDN.LONG.DQ.YLD"]
+name = "GoC long-term benchmark yield"
+aliases = ["GOC_LONG"]
+measures = "Yield on the Government of Canada long-term (about 30-year) benchmark bond. Daily from 2001."
+channel = "The far end of the curve: long-run inflation expectations, the neutral rate and term premium, with little policy signal. Mostly pension and insurance demand; moves with global long rates."
+typical_lead = "Weak and slow link to any target; useful mainly as the long-run expectations anchor."
+
+["BD.CDN.LONG.DQ.YLD".targets.cpi]
+sign = "?"
+why = "long-run inflation expectations lift the yield (positive); tighter credit works the other way (negative), but the far end of the curve moves little with either"
+
+["BD.CDN.LONG.DQ.YLD".targets.cpi_trim]
+sign = "?"
+why = "as for headline: expectations against the tightening effect"
+
+["BD.CDN.LONG.DQ.YLD".targets.gdp_m]
+sign = "-"
+why = "higher long-term borrowing costs slow investment"
+puzzle = "the long bond tracks global rates and pension demand more than Canadian conditions"
+
+["BD.CDN.LONG.DQ.YLD".targets.unemp]
+sign = "+"
+why = "tighter long-term credit slows investment and hiring"
+puzzle = "the long bond moves little with the Canadian cycle"
+
+["BD.CDN.LONG.DQ.YLD".targets.rate]
+sign = "+"
+why = "a higher neutral rate lifts both the long bond and the policy rate over time"
+puzzle = "term premium and global demand for duration dominate, so the link is loose"
+
+["CDN.AVG.1YTO3Y.AVG"]
+name = "Marketable bond average yield, 1 to 3 years"
+aliases = ["MKT_1Y3Y"]
+measures = "Average yield of all outstanding Government of Canada marketable bonds with 1 to 3 years to maturity. Daily from 2001."
+channel = "A broader, smoother version of the 2-year benchmark: the market's expected policy path over the next two to three years, which transmits to short-term business and consumer lending."
+typical_lead = "Leads the policy rate by 1 to 3 quarters; effects on demand and inflation take 4 to 8 quarters."
+
+["CDN.AVG.1YTO3Y.AVG".targets.cpi]
+sign = "?"
+why = "expected inflation lifts yields (positive) while tighter credit lowers inflation later (negative)"
+
+["CDN.AVG.1YTO3Y.AVG".targets.cpi_trim]
+sign = "?"
+why = "expected-inflation component (positive) against the tightening effect (negative)"
+
+["CDN.AVG.1YTO3Y.AVG".targets.gdp_m]
+sign = "-"
+why = "higher short-term borrowing costs slow spending"
+puzzle = "yields rise when growth prospects improve"
+
+["CDN.AVG.1YTO3Y.AVG".targets.unemp]
+sign = "+"
+why = "tighter financial conditions slow hiring over the following year"
+puzzle = "yields rise in expansions, when unemployment is still falling"
+
+["CDN.AVG.1YTO3Y.AVG".targets.rate]
+sign = "+"
+why = "it prices the policy path the Bank then delivers"
+
+["CDN.AVG.OVER.10.AVG"]
+name = "Marketable bond average yield, over 10 years"
+aliases = ["MKT_10Y_PLUS"]
+measures = "Average yield of all outstanding Government of Canada marketable bonds with more than 10 years to maturity. Daily from 2001."
+channel = "A broad long-end yield: long-run inflation expectations, the neutral rate and term premium. Sets the cost of long-term borrowing and tracks global long rates."
+typical_lead = "Long rates lead investment by several quarters; their link to inflation runs through expectations over years."
+
+["CDN.AVG.OVER.10.AVG".targets.cpi]
+sign = "?"
+why = "long-run inflation expectations lift the yield (positive) while tighter long-term credit slows demand (negative)"
+
+["CDN.AVG.OVER.10.AVG".targets.cpi_trim]
+sign = "?"
+why = "expectations component (positive) against the tightening effect (negative)"
+
+["CDN.AVG.OVER.10.AVG".targets.gdp_m]
+sign = "-"
+why = "higher long-term borrowing costs slow investment"
+puzzle = "long yields rise with global growth prospects and track US yields"
+
+["CDN.AVG.OVER.10.AVG".targets.unemp]
+sign = "+"
+why = "tighter long-term credit slows investment and hiring"
+puzzle = "yields rise in expansions, when unemployment is still falling"
+
+["CDN.AVG.OVER.10.AVG".targets.rate]
+sign = "+"
+why = "long yields embed the expected path of policy and the neutral rate"
+puzzle = "much of the long end is US-driven term premium"
+
+# --- Housing and producer prices -----------------------------------------------------
+
+[v111955442]
+name = "New housing price index"
+aliases = ["NHPI", "INDINF_NHPI_Q"]
+measures = "Builders' selling prices of new houses, total of house and land, Canada, monthly from 1981. Enters as year-over-year growth."
+channel = "New-house prices track construction costs and housing demand. They feed CPI directly through the replacement-cost part of owned accommodation, which is a sizeable core component, and indirectly through housing wealth and residential investment."
+typical_lead = "Replacement cost enters CPI within 1 to 2 quarters; the demand channel takes 2 to 4 quarters."
+
+[v111955442.targets.cpi]
+sign = "+"
+why = "owned-accommodation replacement cost in the CPI is built from this index, and higher house prices signal strong demand"
+
+[v111955442.targets.cpi_trim]
+sign = "+"
+why = "replacement cost is a core component, and housing demand tightens capacity"
+
+[v111955442.targets.gdp_m]
+sign = "+"
+why = "rising new-house prices come with strong residential investment and a wealth effect on consumption"
+
+[v111955442.targets.unemp]
+sign = "-"
+why = "a housing boom employs construction and related services"
+
+[v111955442.targets.rate]
+sign = "+"
+why = "the Bank leans against housing-led demand and the inflation it brings"
+puzzle = "house prices respond to rates quickly, so the link may run the other way at short leads"
+
+[v1353834718]
+name = "New condominium apartment price index"
+aliases = ["CONDO_PRICE"]
+measures = "Prices of new condominium apartments across nine census metropolitan areas, composite. Quarterly from 2017 only."
+channel = "Condominium prices track urban housing demand and investor activity. The sample is too short for a reliable signal; it is screened to record that, not because it can enter the model."
+typical_lead = "As for new-house prices, 1 to 4 quarters, but with only nine years of data."
+
+[v1353834718.targets.cpi]
+sign = "+"
+why = "higher new-unit prices raise replacement cost and signal demand"
+puzzle = "nine years of data spanning the pandemic make any sign unreliable"
+
+[v1353834718.targets.cpi_trim]
+sign = "+"
+why = "replacement cost is a core component"
+puzzle = "the sample is too short to separate housing from the pandemic cycle"
+
+[v1353834718.targets.gdp_m]
+sign = "+"
+why = "condominium construction is a large part of urban residential investment"
+
+[v1353834718.targets.unemp]
+sign = "-"
+why = "construction employment follows the condominium cycle"
+
+[v1353834718.targets.rate]
+sign = "+"
+why = "the Bank leans against housing-led demand"
+puzzle = "condominium prices respond to rates quickly, so the link may run the other way"
+
+[v1230995983]
+name = "Industrial product price index"
+aliases = ["IPPI"]
+measures = "Prices received by Canadian manufacturers for major product groups, excluding sales taxes and transport beyond the factory gate. Monthly from 1956; enters as year-over-year growth."
+channel = "Producer prices are the input-cost stage of the pricing chain: cost pressure at the factory gate passes to consumer goods prices with a lag. The index is also heavily weighted to energy and metals, so it carries commodity shocks."
+typical_lead = "Goods prices respond over 1 to 3 quarters; the core response is smaller and slower."
+
+[v1230995983.targets.cpi]
+sign = "+"
+why = "factory-gate price increases pass to consumer goods prices"
+puzzle = "the index is dominated by energy and metals, which reach headline directly through gasoline, so the lead may be short or nil"
+
+[v1230995983.targets.cpi_trim]
+sign = "+"
+why = "cost pass-through reaches core goods with a lag"
+puzzle = "core strips out the energy components that move the IPPI most"
+
+[v1230995983.targets.gdp_m]
+sign = "?"
+why = "rising producer prices can mean strong demand (positive) or a cost squeeze on margins and output (negative)"
+
+[v1230995983.targets.unemp]
+sign = "?"
+why = "strong demand lowers unemployment while a cost shock raises it"
+
+[v1230995983.targets.rate]
+sign = "+"
+why = "cost pressure that threatens to pass into consumer prices invites tightening"
+
+[CANPIEAMP01GPQ]
+name = "Producer price index, total manufacturing (growth)"
+aliases = ["PPI_TOTAL_MFG"]
+measures = "OECD measure of Canadian manufacturing producer prices, total, already expressed as quarter-on-quarter growth in percent. On FRED; the series ends in 2022."
+channel = "As for the IPPI: factory-gate cost pressure ahead of consumer goods prices. Discontinued, so it cannot be used in a live forecast."
+typical_lead = "1 to 3 quarters to goods prices."
+
+[CANPIEAMP01GPQ.targets.cpi]
+sign = "+"
+why = "factory-gate price increases pass to consumer goods prices"
+puzzle = "dominated by energy and metals, which reach headline directly"
+
+[CANPIEAMP01GPQ.targets.cpi_trim]
+sign = "+"
+why = "cost pass-through reaches core goods with a lag"
+
+[CANPIEAMP01GPQ.targets.gdp_m]
+sign = "?"
+why = "strong demand (positive) against a cost squeeze (negative)"
+
+[CANPIEAMP01GPQ.targets.unemp]
+sign = "?"
+why = "strong demand lowers unemployment while a cost shock raises it"
+
+[CANPIEAMP01GPQ.targets.rate]
+sign = "+"
+why = "cost pressure that threatens to pass into consumer prices invites tightening"
+
+[CANPPDMMINMEI]
+name = "Producer price index, domestic manufacturing"
+aliases = ["PPI_DOMESTIC_MFG"]
+measures = "OECD measure of Canadian producer prices for manufacturing destined for the domestic market, monthly index on FRED."
+channel = "Isolates the cost pressure facing domestic buyers, stripping out export pricing, so it is the cleaner input-cost measure for Canadian consumer prices."
+typical_lead = "1 to 3 quarters to goods prices."
+
+[CANPPDMMINMEI.targets.cpi]
+sign = "+"
+why = "domestic factory-gate prices pass to consumer goods prices"
+
+[CANPPDMMINMEI.targets.cpi_trim]
+sign = "+"
+why = "cost pass-through reaches core goods with a lag"
+
+[CANPPDMMINMEI.targets.gdp_m]
+sign = "?"
+why = "strong demand (positive) against a cost squeeze (negative)"
+
+[CANPPDMMINMEI.targets.unemp]
+sign = "?"
+why = "strong demand lowers unemployment while a cost shock raises it"
+
+[CANPPDMMINMEI.targets.rate]
+sign = "+"
+why = "cost pressure that threatens to pass into consumer prices invites tightening"
+
+# --- Regional unemployment -------------------------------------------------------
+
+[v2063949]
+name = "Unemployment rate, Ontario"
+aliases = ["UNEMP_ON"]
+measures = "Ontario unemployment rate, 15 and over, seasonally adjusted, monthly from 1976."
+channel = "Ontario is two fifths of the economy and the home of the manufacturing sectors most exposed to US tariffs, so its slack signals both national demand and the tariff shock. Its link to national inflation runs through the same Phillips-curve channel as the national rate."
+typical_lead = "Slack feeds into core inflation over 2 to 6 quarters."
+
+[v2063949.targets.cpi]
+sign = "-"
+why = "more slack weakens wage growth and pricing power"
+puzzle = "headline follows energy prices more than regional slack"
+
+[v2063949.targets.cpi_trim]
+sign = "-"
+why = "core inflation responds to domestic slack (the Phillips curve)"
+puzzle = "the Phillips curve has been flat for long stretches"
+
+[v2063949.targets.gdp_m]
+sign = "-"
+why = "Okun's law: rising unemployment comes with weaker output"
+puzzle = "unemployment lags the cycle"
+
+[v2063949.targets.unemp]
+sign = "+"
+why = "Ontario is a large share of the national rate and both are persistent"
+
+[v2063949.targets.rate]
+sign = "-"
+why = "the Bank cuts when slack opens up"
+
+[v2063760]
+name = "Unemployment rate, Quebec"
+aliases = ["UNEMP_QC"]
+measures = "Quebec unemployment rate, 15 and over, seasonally adjusted, monthly from 1976."
+channel = "Quebec's labour market is the second largest and has tightened structurally relative to the rest of Canada, so its rate tracks demographic supply as much as demand. Same Phillips-curve channel to national inflation."
+typical_lead = "Slack feeds into core inflation over 2 to 6 quarters."
+
+[v2063760.targets.cpi]
+sign = "-"
+why = "more slack weakens wage growth and pricing power"
+puzzle = "headline follows energy prices more than regional slack"
+
+[v2063760.targets.cpi_trim]
+sign = "-"
+why = "core inflation responds to domestic slack"
+puzzle = "the Phillips curve has been flat for long stretches"
+
+[v2063760.targets.gdp_m]
+sign = "-"
+why = "Okun's law: rising unemployment comes with weaker output"
+puzzle = "unemployment lags the cycle"
+
+[v2063760.targets.unemp]
+sign = "+"
+why = "regional and national unemployment are persistent and move together"
+
+[v2063760.targets.rate]
+sign = "-"
+why = "the Bank cuts when slack opens up"
+
+# --- Exchange rate and commodities ---------------------------------------------------
+
+[CEER_BROADNM]
+name = "Canadian effective exchange rate (nominal)"
+aliases = ["CEER"]
+measures = "Trade-weighted index of the Canadian dollar against the currencies of Canada's trading partners, nominal, 1999 onward. A rise is a stronger Canadian dollar, the opposite sign to USD/CAD."
+channel = "The same pass-through and competitiveness channel as USD/CAD, measured against all partners rather than the US alone. Because it is signed the other way, every expected sign flips relative to USD/CAD."
+typical_lead = "Pass-through to consumer prices is small and spread over 1 to 2 years."
+
+[CEER_BROADNM.targets.cpi]
+sign = "-"
+why = "a stronger dollar makes imports cheaper (pass-through)"
+puzzle = "the dollar strengthens with oil, and dearer gasoline raises headline directly"
+
+[CEER_BROADNM.targets.cpi_trim]
+sign = "-"
+why = "cheaper imports reach core goods prices slowly"
+puzzle = "a stronger dollar often reflects a positive terms-of-trade shock that lifts demand and core inflation"
+
+[CEER_BROADNM.targets.gdp_m]
+sign = "?"
+why = "appreciation hurts net exports (negative) but usually reflects rising commodity income (positive)"
+
+[CEER_BROADNM.targets.unemp]
+sign = "?"
+why = "lost competitiveness raises unemployment while the terms-of-trade gain behind the appreciation lowers it"
+
+[CEER_BROADNM.targets.rate]
+sign = "?"
+why = "a stronger dollar lowers inflation and argues for easing (negative), but the dollar strengthens when the Bank is tightening relative to others (positive)"
+
+[brent]
+name = "Brent crude oil price"
+aliases = ["BRENT", "POILBREUSDM"]
+measures = "Europe Brent spot price, monthly average in US dollars per barrel, from the EIA, 1987 onward. Enters as year-over-year growth."
+channel = "The global oil price. For Canada it is a terms-of-trade shock: higher oil raises national income, energy investment and the dollar, while lifting gasoline and transport costs that feed headline CPI directly and core slowly."
+typical_lead = "Gasoline moves headline within the month; the core and activity effects take 2 to 6 quarters."
+
+[brent.targets.cpi]
+sign = "+"
+why = "gasoline and fuel are in the CPI basket and move with crude within weeks"
+
+[brent.targets.cpi_trim]
+sign = "+"
+why = "energy costs pass into transport, food and goods prices over the following year"
+puzzle = "trim drops the most extreme price moves each month, so it strips out the first-round energy effect by construction"
+
+[brent.targets.gdp_m]
+sign = "+"
+why = "Canada is a net oil exporter, so higher prices raise income and energy investment"
+puzzle = "higher fuel costs squeeze consumers and manufacturing, and a global oil shock usually comes with weaker world demand"
+
+[brent.targets.unemp]
+sign = "-"
+why = "energy investment and the income it generates lower unemployment, mainly in the producing provinces"
+puzzle = "the national effect is small and the oil-consuming provinces lose"
+
+[brent.targets.rate]
+sign = "+"
+why = "an oil-driven rise in headline inflation and income brings tightening"
+puzzle = "the Bank looks through the first-round energy effect, and oil shocks often arrive with weaker demand that argues for easing"
+
+["M.ENER"]
+name = "BCPI energy sub-index"
+aliases = ["BCPI_ENERGY"]
+measures = "The energy component of the Bank of Canada commodity price index: crude oil, natural gas and coal, weighted by Canadian production, in US dollars. Monthly from 1972."
+channel = "Canada's own energy terms of trade. Mostly crude, so it carries the same shock as Brent, but weighted to the grades Canada sells (WCS discount included)."
+typical_lead = "Headline within the month; core and activity over 2 to 6 quarters."
+
+["M.ENER".targets.cpi]
+sign = "+"
+why = "gasoline and fuel move with crude within weeks"
+
+["M.ENER".targets.cpi_trim]
+sign = "+"
+why = "energy costs pass into transport and goods prices over the following year"
+puzzle = "trim strips out the first-round energy effect by construction"
+
+["M.ENER".targets.gdp_m]
+sign = "+"
+why = "Canada is a net energy exporter, so higher prices raise income and investment"
+puzzle = "fuel costs squeeze consumers and oil shocks arrive with weaker world demand"
+
+["M.ENER".targets.unemp]
+sign = "-"
+why = "energy investment lowers unemployment in the producing provinces"
+puzzle = "the national effect is small"
+
+["M.ENER".targets.rate]
+sign = "+"
+why = "an energy-driven rise in inflation and income brings tightening"
+puzzle = "the Bank looks through first-round energy effects"
+
+["M.BCPI"]
+name = "Bank of Canada commodity price index, total"
+aliases = ["BCPI"]
+measures = "Chain Fisher index of the US-dollar prices of 26 commodities Canada produces, weighted by production: energy, metals, forestry, agriculture and fisheries. Monthly from 1972. The baseline model's commodity slot."
+channel = "Canada's terms of trade in one number. Higher commodity prices raise export income, investment and the dollar, and feed consumer prices through energy and food. Ordered first in the structural model because world prices do not respond to Canadian shocks within the quarter."
+typical_lead = "Headline within a quarter through energy and food; core and activity over 2 to 6 quarters."
+
+["M.BCPI".targets.cpi]
+sign = "+"
+why = "energy and food prices in the index reach the CPI basket quickly"
+
+["M.BCPI".targets.cpi_trim]
+sign = "+"
+why = "commodity-driven income and input costs feed core inflation with a lag"
+puzzle = "trim strips out the largest energy and food moves by construction"
+
+["M.BCPI".targets.gdp_m]
+sign = "+"
+why = "a terms-of-trade gain raises income and resource investment"
+puzzle = "commodity booms also strengthen the dollar and squeeze manufacturing"
+
+["M.BCPI".targets.unemp]
+sign = "-"
+why = "resource investment and income lower unemployment"
+puzzle = "the effect is regional and the stronger dollar costs manufacturing jobs"
+
+["M.BCPI".targets.rate]
+sign = "+"
+why = "a terms-of-trade gain adds to demand and inflation, inviting tightening"
+puzzle = "the Bank looks through first-round energy effects"
+
+# --- Activity ------------------------------------------------------------------------
+
+[GDPC1]
+name = "US real GDP"
+aliases = ["US_GDP"]
+measures = "US real GDP in chained 2017 dollars, quarterly, seasonally adjusted at annual rates. Enters as year-over-year growth."
+channel = "Three quarters of Canadian exports go to the US, so US demand drives Canadian exports, manufacturing and investment. It is also the main channel through which tariffs and US recessions reach Canada."
+typical_lead = "Exports respond within 1 to 2 quarters; Canadian prices a year or more later."
+
+[GDPC1.targets.cpi]
+sign = "+"
+why = "US demand lifts Canadian activity and, with global growth, commodity prices"
+
+[GDPC1.targets.cpi_trim]
+sign = "+"
+why = "export demand tightens Canadian capacity, which feeds core inflation with a lag"
+
+[GDPC1.targets.gdp_m]
+sign = "+"
+why = "Canadian exports and investment follow US demand closely"
+
+[GDPC1.targets.unemp]
+sign = "-"
+why = "export-sector hiring follows US orders"
+
+[GDPC1.targets.rate]
+sign = "+"
+why = "stronger US demand closes the Canadian output gap, and the Bank tends to follow the Fed's cycle"
+
+[v62305752]
+name = "Real GDP, quarterly"
+aliases = ["GDP_GROWTH"]
+measures = "Canadian real GDP at market prices in chained 2017 dollars, quarterly, seasonally adjusted. Enters as growth; the model uses the annualised quarter-on-quarter rate."
+channel = "Output growth is the demand side of the output gap without a potential-output assumption. With unemployment it lets a model separate supply shocks (output down, unemployment little changed, inflation up) from demand shocks (output and inflation down, unemployment up)."
+typical_lead = "Demand feeds core inflation over 2 to 6 quarters; the Bank responds within a couple of decisions."
+
+[v62305752.targets.cpi]
+sign = "+"
+why = "faster growth closes the output gap and lifts pricing power"
+puzzle = "headline follows energy more than domestic demand"
+
+[v62305752.targets.cpi_trim]
+sign = "+"
+why = "demand pressure feeds core inflation with a lag"
+puzzle = "a supply shock pairs weak growth with rising inflation, flipping the sign in 2021-22"
+
+[v62305752.targets.gdp_m]
+sign = "+"
+why = "quarterly and monthly GDP growth measure the same thing; growth is mildly persistent"
+
+[v62305752.targets.unemp]
+sign = "-"
+why = "Okun's law: faster growth lowers unemployment"
+
+[v62305752.targets.rate]
+sign = "+"
+why = "the Bank tightens when growth runs above potential"
+
+# --- Wages and labour costs ----------------------------------------------------------
+
+[v2132579]
+name = "Average hourly wage, LFS"
+aliases = ["WAGE_LFS"]
+measures = "Average hourly wage rate of all employees, all industries, from the Labour Force Survey, monthly from 1997, not seasonally adjusted. Enters as year-over-year growth."
+channel = "Wages are firms' largest cost. Wage growth above productivity raises unit costs and core inflation, the second-round channel through which an external shock becomes persistent. The LFS measure is timely but shifts with the mix of jobs, which inflates it in recessions."
+typical_lead = "Unit costs pass into core prices over 2 to 4 quarters."
+
+[v2132579.targets.cpi]
+sign = "+"
+why = "wage growth raises service prices and signals a tight labour market"
+puzzle = "headline follows energy, and wages follow past inflation as much as they lead it"
+
+[v2132579.targets.cpi_trim]
+sign = "+"
+why = "wage growth above productivity raises unit costs and core prices"
+puzzle = "composition effects push the LFS measure up when low-wage jobs are lost, as in 2020"
+
+[v2132579.targets.gdp_m]
+sign = "?"
+why = "wage growth signals strong demand (positive) but squeezes margins and invites tightening (negative)"
+
+[v2132579.targets.unemp]
+sign = "-"
+why = "wages rise when the labour market is tight and unemployment is heading down"
+puzzle = "composition effects raise the measure in recessions, when unemployment rises"
+
+[v2132579.targets.rate]
+sign = "+"
+why = "the Bank treats wage growth above productivity as a second-round risk and tightens"
+
+[INDINF_SEPHWC_M]
+name = "SEPH average weekly earnings growth"
+aliases = ["WAGE_SEPH", "v1544290282"]
+measures = "Year-over-year growth of average weekly earnings from the Survey of Employment, Payrolls and Hours, as published in the Bank's wage-common inputs. Monthly from 1998."
+channel = "Payroll-based wage growth, less affected by survey noise than the LFS but moved by hours worked. Same unit-cost channel to core inflation."
+typical_lead = "Unit costs pass into core prices over 2 to 4 quarters."
+
+[INDINF_SEPHWC_M.targets.cpi]
+sign = "+"
+why = "wage growth raises service prices and signals a tight labour market"
+puzzle = "wages follow past inflation as much as they lead it"
+
+[INDINF_SEPHWC_M.targets.cpi_trim]
+sign = "+"
+why = "wage growth above productivity raises unit costs and core prices"
+puzzle = "weekly earnings fall when hours are cut, which happens early in downturns before prices respond"
+
+[INDINF_SEPHWC_M.targets.gdp_m]
+sign = "?"
+why = "strong demand (positive) against a margin squeeze and tightening (negative)"
+
+[INDINF_SEPHWC_M.targets.unemp]
+sign = "-"
+why = "earnings rise when the labour market is tight"
+
+[INDINF_SEPHWC_M.targets.rate]
+sign = "+"
+why = "the Bank tightens against wage growth above productivity"
+
+[INDINF_LFSMICRO_M]
+name = "LFS-Micro wage growth"
+aliases = ["WAGE_LFS_MICRO"]
+measures = "The Bank's composition-adjusted wage measure built from LFS microdata, year-over-year growth, monthly from 1998."
+channel = "Wage growth with the job-mix effects stripped out, so it tracks the price of labour rather than who is employed. The cleanest of the wage measures for the unit-cost channel."
+typical_lead = "Unit costs pass into core prices over 2 to 4 quarters."
+
+[INDINF_LFSMICRO_M.targets.cpi]
+sign = "+"
+why = "wage growth raises service prices and signals a tight labour market"
+puzzle = "wages follow past inflation as much as they lead it"
+
+[INDINF_LFSMICRO_M.targets.cpi_trim]
+sign = "+"
+why = "wage growth above productivity raises unit costs and core prices"
+
+[INDINF_LFSMICRO_M.targets.gdp_m]
+sign = "?"
+why = "strong demand (positive) against a margin squeeze and tightening (negative)"
+
+[INDINF_LFSMICRO_M.targets.unemp]
+sign = "-"
+why = "wages rise when the labour market is tight"
+
+[INDINF_LFSMICRO_M.targets.rate]
+sign = "+"
+why = "the Bank tightens against wage growth above productivity"
+
+[INDINF_WC_Q]
+name = "Wage-common"
+aliases = ["WAGE_COMMON"]
+measures = "The Bank's estimate of the common component of four wage measures (LFS, SEPH, productivity accounts, national accounts), year-over-year, quarterly from 1998. Last published for 2024Q3."
+channel = "Filters measurement noise out of wage growth to show underlying labour-cost pressure. The Bank's own summary wage measure, but it is published with a long lag and has stopped."
+typical_lead = "Unit costs pass into core prices over 2 to 4 quarters."
+
+[INDINF_WC_Q.targets.cpi]
+sign = "+"
+why = "underlying wage growth raises service prices"
+puzzle = "wages follow past inflation as much as they lead it"
+
+[INDINF_WC_Q.targets.cpi_trim]
+sign = "+"
+why = "wage growth above productivity raises unit costs and core prices"
+
+[INDINF_WC_Q.targets.gdp_m]
+sign = "?"
+why = "strong demand (positive) against a margin squeeze and tightening (negative)"
+
+[INDINF_WC_Q.targets.unemp]
+sign = "-"
+why = "wages rise when the labour market is tight"
+
+[INDINF_WC_Q.targets.rate]
+sign = "+"
+why = "the Bank tightens against wage growth above productivity"
+
+[v1409159]
+name = "Unit labour cost, business sector"
+aliases = ["ULC_BUSINESS"]
+measures = "Labour compensation per unit of real output in the business sector, index, quarterly, seasonally adjusted, from 1981. Enters as year-over-year growth."
+channel = "Unit labour costs are wages net of productivity, so they are the cost measure that actually matters for prices: firms pass on wage growth only to the extent it is not matched by output per hour."
+typical_lead = "Passes into core prices over 2 to 4 quarters."
+
+[v1409159.targets.cpi]
+sign = "+"
+why = "higher unit costs are passed on to prices"
+puzzle = "productivity collapses in recessions push unit costs up while inflation falls"
+
+[v1409159.targets.cpi_trim]
+sign = "+"
+why = "unit labour costs are the main driver of service prices in core"
+puzzle = "productivity is volatile at quarterly frequency, so the series is noisy"
+
+[v1409159.targets.gdp_m]
+sign = "-"
+why = "unit costs rise when output falls faster than employment, so a rise often marks a slowdown"
+puzzle = "in a tight labour market unit costs and output rise together"
+
+[v1409159.targets.unemp]
+sign = "?"
+why = "rising unit costs can mean a tight labour market (unemployment falling) or output falling faster than jobs (unemployment about to rise)"
+
+[v1409159.targets.rate]
+sign = "+"
+why = "the Bank watches unit labour costs as the measure of second-round pressure"
+
+[INDINF_ULCTE_Q]
+name = "Unit labour cost, total economy (growth)"
+aliases = ["ULC_TOTAL"]
+measures = "Labour income divided by GDP at market prices, year-over-year growth, quarterly from 1981, as published in the Bank's indicators of capacity and inflation pressures."
+channel = "As for the business-sector measure: wages net of productivity, the cost that firms pass on. Covers the whole economy including the public sector."
+typical_lead = "Passes into core prices over 2 to 4 quarters."
+
+[INDINF_ULCTE_Q.targets.cpi]
+sign = "+"
+why = "higher unit costs are passed on to prices"
+puzzle = "productivity collapses in recessions push unit costs up while inflation falls"
+
+[INDINF_ULCTE_Q.targets.cpi_trim]
+sign = "+"
+why = "unit labour costs drive service prices in core"
+
+[INDINF_ULCTE_Q.targets.gdp_m]
+sign = "-"
+why = "unit costs rise when output falls faster than employment"
+puzzle = "in a tight labour market unit costs and output rise together"
+
+[INDINF_ULCTE_Q.targets.unemp]
+sign = "?"
+why = "a tight labour market (unemployment falling) or output falling faster than jobs (unemployment about to rise)"
+
+[INDINF_ULCTE_Q.targets.rate]
+sign = "+"
+why = "the Bank watches unit labour costs as the measure of second-round pressure"
+
+# --- Labour supply and slack ----------------------------------------------------------
+
+[v2062952]
+name = "Employment rate, 25 to 54"
+aliases = ["EMP_RATE_PRIME"]
+measures = "Share of the population aged 25 to 54 that is employed, seasonally adjusted, monthly from 1976."
+channel = "Prime-age employment tracks labour demand without the ageing and student effects that move the participation and unemployment rates, so it is a cleaner measure of how much of the workforce is in use."
+typical_lead = "Tightness feeds into wages and core inflation over 2 to 6 quarters."
+
+[v2062952.targets.cpi]
+sign = "+"
+why = "a higher employment rate means a tighter labour market and stronger demand"
+puzzle = "headline follows energy more than domestic slack"
+
+[v2062952.targets.cpi_trim]
+sign = "+"
+why = "labour-market tightness feeds wages and core inflation"
+puzzle = "the Phillips curve has been flat for long stretches"
+
+[v2062952.targets.gdp_m]
+sign = "+"
+why = "more of the prime-age population working means more output"
+
+[v2062952.targets.unemp]
+sign = "-"
+why = "the employment rate rises as unemployment falls"
+
+[v2062952.targets.rate]
+sign = "+"
+why = "the Bank tightens into a tight labour market"
+
+[v2062816]
+name = "Participation rate"
+aliases = ["PARTICIPATION"]
+measures = "Labour force as a share of the population aged 15 and over, seasonally adjusted, monthly from 1976."
+channel = "Labour supply. A rising participation rate adds workers without adding demand, which lowers wage pressure and lets the economy grow faster without inflation. It also moves with ageing, so a falling trend is supply, not slack."
+typical_lead = "Supply effects on wages and prices take a year or more."
+
+[v2062816.targets.cpi]
+sign = "-"
+why = "more labour supply relieves wage pressure"
+puzzle = "participation also rises when jobs are plentiful, which signals strong demand"
+
+[v2062816.targets.cpi_trim]
+sign = "-"
+why = "more labour supply relieves wage pressure in core"
+puzzle = "participation rises in booms, when core inflation is also rising"
+
+[v2062816.targets.gdp_m]
+sign = "+"
+why = "more workers raise potential and actual output"
+
+[v2062816.targets.unemp]
+sign = "+"
+why = "new entrants count as unemployed until hired, so participation rises before unemployment falls"
+puzzle = "discouraged workers leave in downturns, so participation and unemployment often move opposite ways"
+
+[v2062816.targets.rate]
+sign = "-"
+why = "a supply expansion lets the Bank keep rates lower for the same growth"
+
+[v2062810]
+name = "Labour force (level)"
+aliases = ["LABOUR_FORCE"]
+measures = "Number of people employed or looking for work, thousands, seasonally adjusted, monthly from 1976. Enters as year-over-year growth."
+channel = "Labour supply growth sets the job growth needed to hold unemployment steady and sets potential output. The 2022-24 immigration surge is the recent example: fast labour-force growth raised unemployment without weaker demand."
+typical_lead = "Supply effects on wages and prices take a year or more."
+
+[v2062810.targets.cpi]
+sign = "-"
+why = "faster labour supply growth relieves wage pressure"
+puzzle = "population growth also adds demand for housing and goods"
+
+[v2062810.targets.cpi_trim]
+sign = "-"
+why = "faster labour supply growth relieves wage pressure in core"
+puzzle = "population growth adds demand for shelter, a large core component"
+
+[v2062810.targets.gdp_m]
+sign = "+"
+why = "more workers raise output even when output per worker is flat"
+
+[v2062810.targets.unemp]
+sign = "+"
+why = "when supply grows faster than hiring, unemployment rises"
+
+[v2062810.targets.rate]
+sign = "-"
+why = "a supply expansion lets the Bank keep rates lower for the same growth"
+
+[v1]
+name = "Population, quarterly"
+aliases = ["POPULATION"]
+measures = "Canada's population estimate, quarterly from 1946. Enters as year-over-year growth."
+channel = "Population growth, mostly immigration since 2015, drives labour supply, housing demand and aggregate consumption. It raises potential output and demand at once, so its net effect on inflation depends on which arrives first; the 2022-24 surge raised shelter inflation and unemployment together."
+typical_lead = "Slow; effects build over 1 to 2 years."
+
+[v1.targets.cpi]
+sign = "?"
+why = "more people add demand, especially for shelter (positive), while more workers relieve wage pressure (negative)"
+
+[v1.targets.cpi_trim]
+sign = "?"
+why = "shelter demand (positive) against labour-supply relief (negative)"
+
+[v1.targets.gdp_m]
+sign = "+"
+why = "more people mean more output and consumption"
+
+[v1.targets.unemp]
+sign = "+"
+why = "newcomers take time to find work, so faster population growth raises unemployment"
+
+[v1.targets.rate]
+sign = "?"
+why = "demand pressure argues for tightening while the supply expansion argues for easing"
+
+[v1481212145]
+name = "Job vacancies"
+aliases = ["JOB_VACANCIES"]
+measures = "Number of vacant positions from the Job Vacancy and Wage Survey, seasonally adjusted, monthly from 2015. Enters as year-over-year growth."
+channel = "Vacancies measure unmet labour demand. More vacancies per unemployed worker (the Beveridge curve) mean a tighter market and stronger wage pressure before the unemployment rate moves. The sample is short and dominated by the pandemic cycle."
+typical_lead = "Leads wages by 1 to 2 quarters and core inflation by 2 to 4."
+
+[v1481212145.targets.cpi]
+sign = "+"
+why = "unmet labour demand means wage pressure and strong spending"
+puzzle = "nine years of data spanning the pandemic make any sign unreliable"
+
+[v1481212145.targets.cpi_trim]
+sign = "+"
+why = "a tight labour market feeds core inflation through wages"
+
+[v1481212145.targets.gdp_m]
+sign = "+"
+why = "firms post vacancies when demand is strong"
+
+[v1481212145.targets.unemp]
+sign = "-"
+why = "the Beveridge curve: more vacancies, fewer unemployed"
+
+[v1481212145.targets.rate]
+sign = "+"
+why = "the Bank tightens into a tight labour market"
+
+[v1481212147]
+name = "Job vacancy rate"
+aliases = ["JOB_VACANCY_RATE"]
+measures = "Vacancies as a share of vacancies plus payroll employment, seasonally adjusted, monthly from 2015."
+channel = "The vacancy rate scales unmet labour demand by the size of the labour market. It is the tightness measure in Beveridge-curve work and leads wage growth. Short sample."
+typical_lead = "Leads wages by 1 to 2 quarters and core inflation by 2 to 4."
+
+[v1481212147.targets.cpi]
+sign = "+"
+why = "unmet labour demand means wage pressure and strong spending"
+puzzle = "nine years of data spanning the pandemic make any sign unreliable"
+
+[v1481212147.targets.cpi_trim]
+sign = "+"
+why = "a tight labour market feeds core inflation through wages"
+
+[v1481212147.targets.gdp_m]
+sign = "+"
+why = "firms post vacancies when demand is strong"
+
+[v1481212147.targets.unemp]
+sign = "-"
+why = "the Beveridge curve: a higher vacancy rate, lower unemployment"
+
+[v1481212147.targets.rate]
+sign = "+"
+why = "the Bank tightens into a tight labour market"
+
+[v1078668606]
+name = "Share unemployed 27 weeks or more"
+aliases = ["LT_UNEMP_SHARE"]
+measures = "Long-term unemployed as a percent of all unemployed, 15 and over, seasonally adjusted, monthly from 1976."
+channel = "Long spells erode skills and job attachment, so the long-term unemployed compete less for jobs and restrain wages less than the headline rate implies (hysteresis). A high share means measured slack overstates disinflationary pressure."
+typical_lead = "Rises a year or more after unemployment itself; its effect on wages is slow."
+
+[v1078668606.targets.cpi]
+sign = "?"
+why = "a rising share follows a recession (negative for inflation) but means the remaining slack restrains wages less (positive relative to the headline rate)"
+
+[v1078668606.targets.cpi_trim]
+sign = "?"
+why = "lagging-recession effect (negative) against the hysteresis argument that long-term slack restrains core less (positive)"
+
+[v1078668606.targets.gdp_m]
+sign = "+"
+why = "the share peaks well after the trough, when growth has already recovered"
+puzzle = "it is a lagging indicator, so the lead is an artefact of timing rather than a channel"
+
+[v1078668606.targets.unemp]
+sign = "-"
+why = "the share peaks after unemployment does, so a high share means unemployment is already falling"
+
+[v1078668606.targets.rate]
+sign = "+"
+why = "the share rises during recoveries, when the Bank is already raising rates again"
+puzzle = "timing rather than a channel: a high share means the recession is behind us"
+
+[v64549350]
+name = "EI regular beneficiaries"
+aliases = ["EI_BENEFICIARIES"]
+measures = "People receiving regular Employment Insurance benefits, seasonally adjusted, monthly from 1997. Enters as year-over-year growth."
+channel = "Administrative count of recent job losers with enough insured hours to qualify, so it tracks layoffs in the formal sector promptly and without survey noise. Rising beneficiaries mean rising slack."
+typical_lead = "Moves with or slightly ahead of the unemployment rate; feeds inflation over 2 to 6 quarters."
+
+[v64549350.targets.cpi]
+sign = "-"
+why = "layoffs mean slack and weaker spending"
+puzzle = "headline follows energy more than slack"
+
+[v64549350.targets.cpi_trim]
+sign = "-"
+why = "slack lowers core inflation through wages"
+puzzle = "eligibility rule changes, as in 2020-21, move the count without any change in slack"
+
+[v64549350.targets.gdp_m]
+sign = "-"
+why = "layoffs follow and confirm a fall in output"
+
+[v64549350.targets.unemp]
+sign = "+"
+why = "beneficiaries are a subset of the unemployed"
+
+[v64549350.targets.rate]
+sign = "-"
+why = "the Bank cuts when layoffs mount"
+
+[v2057609]
+name = "Manufacturing employment"
+aliases = ["EMP_MANUF"]
+measures = "Employment in manufacturing, thousands, seasonally adjusted, monthly from 1976. Enters as year-over-year growth."
+channel = "Manufacturing is the sector most exposed to US demand, the exchange rate and tariffs. Falling manufacturing employment while services hold up points to a sectoral shock and mismatch rather than economy-wide slack, which matters for how much disinflation to expect."
+typical_lead = "Follows export orders by 1 to 2 quarters."
+
+[v2057609.targets.cpi]
+sign = "+"
+why = "manufacturing hiring signals strong goods demand and exports"
+puzzle = "manufacturing has trended down for decades regardless of inflation"
+
+[v2057609.targets.cpi_trim]
+sign = "+"
+why = "goods-sector tightness feeds wages and core"
+puzzle = "the long decline swamps the cycle"
+
+[v2057609.targets.gdp_m]
+sign = "+"
+why = "manufacturing output and employment move with the goods cycle"
+
+[v2057609.targets.unemp]
+sign = "-"
+why = "factory hiring lowers unemployment, concentrated in Ontario and Quebec"
+
+[v2057609.targets.rate]
+sign = "+"
+why = "a goods-sector upswing adds to demand pressure"
+puzzle = "the Bank responds to the whole economy, not one sector"
+
+# --- Business Outlook Survey ------------------------------------------------------------
+
+[INDINF_SLSALLSEC_Q]
+name = "BOS labour shortages"
+aliases = ["BOS_LABOUR_SHORTAGE"]
+measures = "Share of firms in the Business Outlook Survey reporting labour shortages that restrict their ability to meet demand, all sectors, quarterly from 1997Q3."
+channel = "Firms report shortages before wages move, so this is an early read on labour-market tightness and the wage pressure to come. It is the Bank's own survey, so it also shapes the Bank's view directly."
+typical_lead = "Leads wage growth by 1 to 3 quarters and core inflation by 2 to 4."
+
+[INDINF_SLSALLSEC_Q.targets.cpi]
+sign = "+"
+why = "shortages mean wage pressure and firms at capacity"
+puzzle = "headline follows energy more than domestic tightness"
+
+[INDINF_SLSALLSEC_Q.targets.cpi_trim]
+sign = "+"
+why = "shortages feed wages and core inflation with a lag"
+
+[INDINF_SLSALLSEC_Q.targets.gdp_m]
+sign = "?"
+why = "shortages signal strong demand (positive) but also a binding constraint on output (negative)"
+
+[INDINF_SLSALLSEC_Q.targets.unemp]
+sign = "-"
+why = "firms short of labour keep hiring"
+
+[INDINF_SLSALLSEC_Q.targets.rate]
+sign = "+"
+why = "the Bank reads reported shortages as capacity pressure and tightens"
+
+[INDINF_BOS_LSI_Q]
+name = "BOS intensity of labour shortages"
+aliases = ["BOS_LABOUR_SHORTAGE_INTENSITY"]
+measures = "Balance of opinion in the Business Outlook Survey on whether labour shortages are more or less intense than a year earlier, quarterly from 2001."
+channel = "The change in tightness rather than its level, so it should lead turning points in wage growth. Same survey channel into the Bank's own assessment."
+typical_lead = "Leads wage growth by 1 to 3 quarters and core inflation by 2 to 4."
+
+[INDINF_BOS_LSI_Q.targets.cpi]
+sign = "+"
+why = "intensifying shortages mean rising wage pressure"
+puzzle = "headline follows energy more than domestic tightness"
+
+[INDINF_BOS_LSI_Q.targets.cpi_trim]
+sign = "+"
+why = "intensifying shortages feed wages and core inflation with a lag"
+
+[INDINF_BOS_LSI_Q.targets.gdp_m]
+sign = "?"
+why = "strong demand (positive) against a binding constraint on output (negative)"
+
+[INDINF_BOS_LSI_Q.targets.unemp]
+sign = "-"
+why = "firms short of labour keep hiring"
+
+[INDINF_BOS_LSI_Q.targets.rate]
+sign = "+"
+why = "the Bank reads intensifying shortages as capacity pressure and tightens"
+
+[BOS_EMPLOYMENT_MAGNITUDE]
+name = "BOS future employment"
+aliases = ["BOS_HIRING"]
+measures = "Double-weighted balance of opinion on expected employment at the firm over the next year, from the Business Outlook Survey. On Valet only from 2017; the longer national hiring-intentions series is on the BOS data page."
+channel = "Hiring plans lead actual employment by a quarter or two, so this is the earliest read on labour demand. Too short a sample here to carry a model slot; screened to record that."
+typical_lead = "Leads employment by 1 to 2 quarters, wages by 2 to 3."
+
+[BOS_EMPLOYMENT_MAGNITUDE.targets.cpi]
+sign = "+"
+why = "hiring plans signal demand and coming wage pressure"
+puzzle = "nine years of data spanning the pandemic make any sign unreliable"
+
+[BOS_EMPLOYMENT_MAGNITUDE.targets.cpi_trim]
+sign = "+"
+why = "hiring plans feed wages and core inflation with a lag"
+
+[BOS_EMPLOYMENT_MAGNITUDE.targets.gdp_m]
+sign = "+"
+why = "firms hire when they expect sales to grow"
+
+[BOS_EMPLOYMENT_MAGNITUDE.targets.unemp]
+sign = "-"
+why = "hiring plans become hiring"
+
+[BOS_EMPLOYMENT_MAGNITUDE.targets.rate]
+sign = "+"
+why = "the Bank reads hiring intentions as demand pressure"
+
+[INDINF_LMI_Q]
+name = "Labour market indicator (LMI)"
+aliases = ["LMI"]
+measures = "The Bank's composite of eight labour-market measures (unemployment, participation, hours, long-term unemployment, wages and others), scaled to the unemployment rate, quarterly from 2003."
+channel = "A broader slack measure than the unemployment rate alone, built to catch underemployment, discouraged workers and hours. It reads like an unemployment rate, so it works through the same Phillips-curve channel."
+typical_lead = "Slack feeds into core inflation over 2 to 6 quarters."
+
+[INDINF_LMI_Q.targets.cpi]
+sign = "-"
+why = "more slack weakens wage growth and pricing power"
+puzzle = "headline follows energy more than slack"
+
+[INDINF_LMI_Q.targets.cpi_trim]
+sign = "-"
+why = "core inflation responds to domestic slack (the Phillips curve)"
+puzzle = "the Phillips curve has been flat for long stretches"
+
+[INDINF_LMI_Q.targets.gdp_m]
+sign = "-"
+why = "Okun's law: rising slack comes with weaker output"
+puzzle = "the indicator lags the cycle like the unemployment rate"
+
+[INDINF_LMI_Q.targets.unemp]
+sign = "+"
+why = "the indicator is built around and scaled to the unemployment rate"
+
+[INDINF_LMI_Q.targets.rate]
+sign = "-"
+why = "the Bank cuts when slack opens up"
+
+# --- Inflation expectations -------------------------------------------------------------
+
+[INDINF_INFEXP_BOND_Q]
+name = "Inflation expectations from the bond market"
+aliases = ["INFEXP_BOND"]
+measures = "Expected inflation implied by the spread between nominal and Real Return Bond yields, quarterly from 1991."
+channel = "Expectations shape wage demands and price setting, so a rise in expected inflation becomes actual inflation unless the Bank leans against it. The bond measure is long-horizon and includes a liquidity premium, so it moves less than surveys."
+typical_lead = "Expectations feed into prices over 2 to 8 quarters; the Bank responds to a drift within a few decisions."
+
+[INDINF_INFEXP_BOND_Q.targets.cpi]
+sign = "+"
+why = "higher expected inflation is built into prices and wages"
+puzzle = "the spread moves with Real Return Bond liquidity as much as with expectations"
+
+[INDINF_INFEXP_BOND_Q.targets.cpi_trim]
+sign = "+"
+why = "expectations anchor the persistent part of inflation that core measures"
+
+[INDINF_INFEXP_BOND_Q.targets.gdp_m]
+sign = "?"
+why = "higher expected inflation can mean expected demand strength (positive) or a looming tightening (negative)"
+
+[INDINF_INFEXP_BOND_Q.targets.unemp]
+sign = "?"
+why = "demand strength (negative) against the tightening it invites (positive)"
+
+[INDINF_INFEXP_BOND_Q.targets.rate]
+sign = "+"
+why = "the Bank tightens when expectations drift above target"
+
+[INDINF_EXPECTTWOTHREE_Q]
+name = "Consensus CPI forecast, 2 to 3 years ahead"
+aliases = ["INFEXP_CONSENSUS"]
+measures = "Average of professional forecasters' CPI inflation expectations for two to three years ahead, from Consensus Economics, quarterly from 1993."
+channel = "Medium-term professional expectations: the clearest read on whether the target is credible. A rise means forecasters expect the Bank to miss, which feeds wage and price setting and forces a response."
+typical_lead = "Expectations feed into prices over 2 to 8 quarters."
+
+[INDINF_EXPECTTWOTHREE_Q.targets.cpi]
+sign = "+"
+why = "higher expected inflation is built into prices and wages"
+puzzle = "professional expectations stayed near 2% through most of the sample, so the series has little variance to work with"
+
+[INDINF_EXPECTTWOTHREE_Q.targets.cpi_trim]
+sign = "+"
+why = "expectations anchor the persistent part of inflation that core measures"
+
+[INDINF_EXPECTTWOTHREE_Q.targets.gdp_m]
+sign = "?"
+why = "expected demand strength (positive) against a looming tightening (negative)"
+
+[INDINF_EXPECTTWOTHREE_Q.targets.unemp]
+sign = "?"
+why = "demand strength (negative) against the tightening it invites (positive)"
+
+[INDINF_EXPECTTWOTHREE_Q.targets.rate]
+sign = "+"
+why = "the Bank tightens when expectations drift above target"
