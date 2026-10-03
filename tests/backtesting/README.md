@@ -161,6 +161,33 @@ need to change:
 | `seasonal_period` | 4 | seasonality (quarterly data ⇒ 4) |
 | `ar_lags` | 4 | lag order for the AR(p) benchmark (independent of your spec's own `lags`) |
 
+### 4a. `quick_run` for notebooks
+
+`run_model_tests` is the full slate and logs aggregates. A notebook comparing
+many variants usually wants the rolling backtest only, a log it can throw
+away, and the raw error of every fold so it can split folds after the fact:
+
+```python
+from backtesting import quick_run
+qr = quick_run(spec, panel, window=40)            # benchmarks: no-change and AR(4)
+qr.ratio("random_walk_seasonal")                  # model/benchmark RMSFE by horizon
+qr.ratio("random_walk_seasonal", end="2019-12-31")  # selection folds only
+qr.errors                                         # long: origin, horizon, source, error
+```
+
+Rows go to `reports/backtesting/quick_runs.csv` unless `log_path` says
+otherwise (`None` logs nothing). `errors_to_csv` / `errors_from_csv` and
+`ratio_from_errors` let a run be cached and re-scored without re-estimating.
+
+### 4b. Ideas
+
+`ideas/` holds one module per candidate idea: the variants it defines, how to
+run them and how to score them, so a notebook is a thin layer of calls and
+charts. The first is `ideas/variable_search.py`, the bounded greedy search
+over the tracker variables behind
+[`notebooks/2026-10-03_variable_search.ipynb`](../../notebooks/2026-10-03_variable_search.ipynb);
+its rule is fixed in `notebooks/2026-10-03_assumptions.md`.
+
 ## 5. Benchmark models
 
 | `benchmark` value | What it does |

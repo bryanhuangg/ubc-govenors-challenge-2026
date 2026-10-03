@@ -16,15 +16,17 @@ example and, soon, one file per candidate idea. The code lives in ``engine/``:
     engine/monte_carlo.py  Monte Carlo null-simulation test
     engine/results_log.py  the CSV schema + append/read helpers
     engine/runner.py       orchestrates all of the above
+    engine/quick_run.py    quick_run - rolling backtest only, per-fold errors kept, scratch log
     engine/registry.py     generic Registry[T] used by benchmarks/metrics/test methods
 
 Everything a caller needs is re-exported here::
 
-    from backtesting import ModelSpec, ModelType, DataConfig, RunConfig, run_model_tests
+    from backtesting import ModelSpec, ModelType, DataConfig, RunConfig, run_model_tests, quick_run
 """
 
 from .engine import benchmarks, metrics, results_log  # noqa: F401  (submodules, for `from backtesting import benchmarks`)
 from .engine.config import DataConfig, RunConfig
+from .engine.quick_run import QuickRun, errors_from_csv, errors_to_csv, quick_run, ratio_from_errors, rmsfe_from_errors
 from .engine.results_log import read_log, total_models_tested
 from .engine.runner import run_model_tests
 from .engine.spec import FittedModel, ModelSpec, ModelSpecError, ModelType
@@ -37,6 +39,12 @@ __all__ = [
     "ModelType",
     "FittedModel",
     "run_model_tests",
+    "quick_run",
+    "QuickRun",
+    "errors_to_csv",
+    "errors_from_csv",
+    "ratio_from_errors",
+    "rmsfe_from_errors",
     "read_log",
     "total_models_tested",
     "benchmarks",

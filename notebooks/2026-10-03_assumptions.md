@@ -1,0 +1,144 @@
+# Assumptions behind the October 2026 variable search
+
+Covers `2026-10-03_variable_search.ipynb` and nothing else. The September
+assumptions file still governs the three September notebooks; everything
+below that is not restated there is new.
+
+| Notebook | Question | Model | Sample | Folds |
+|---|---|---|---|---|
+| `2026-10-03_variable_search.ipynb` | Which tracker variables earn a slot in the forecasting model? | BVAR(4) | common sample, 1998Q1-2026Q1 | 66 |
+
+## The rule, fixed before the first run
+
+The search is greedy and bounded, not exhaustive. With 10 candidates there
+are over a thousand subsets; we run about 45 variants.
+
+1. **Round 1.** The six-variable baseline; the baseline with each variable
+   dropped (five variants, the target cannot be dropped); the two
+   alternative output gaps swapped into the activity slot; and each of the
+   eight other candidates added as a seventh variable.
+2. **Advance.** A swap or add-one variant advances if, on the *selection
+   folds*, its RMSFE ratio to no-change is below the baseline's at **every**
+   horizon from 4 to 8. Of those, the best three by the mean ratio over
+   horizons 4 to 8 go to round 2.
+3. **Round 2.** Each advancing variant plus one more candidate (an add, or a
+   gap swap if the gap is still the baseline's). Duplicate variable sets are
+   run once.
+4. **Pick.** The winner is the swap or add variant with the lowest mean
+   ratio over horizons 4 to 8 on the selection folds, across both rounds.
+   Drop-one variants are diagnostics of the current slots, not candidates:
+   the question is which tracker variables to add, and a smaller model that
+   scores well on one fold set is reported, not picked. (The first draft of
+   this rule did not say so and the notebook's code took the global minimum,
+   which was a drop-one variant; both readings are reported in the notebook
+   and the drop-one variant fails the confirmation folds anyway.) It is then
+   compared with the baseline on the *confirmation folds*, which the
+   selection never saw. If it does not beat the baseline there, the honest
+   answer is that the search found nothing robust, and the baseline stands.
+5. **Reported but not used to choose:** horizons 1 to 3, the AR(4)
+   benchmark, Diebold-Mariano p-values.
+
+**Selection folds** are origins up to 2019Q4 (pre-pandemic outcomes to
+2021Q4); **confirmation folds** are origins 2020Q1 to 2024Q1, whose outcomes
+cover the 2021-23 surge and the disinflation. That is a hard confirmation
+set and it is meant to be.
+
+## Why these rules
+
+- **No-change, not AR(4).** The September notebooks found the AR(4) on a
+  40-quarter window weak at long horizons, so ratios to it flatter every
+  model. At horizons 4 and 8 the seasonal random walk is the last
+  observation, the forecast the Bank's own fan charts are judged against.
+- **Horizons 4 to 8.** The Governor's Challenge projection is two years out.
+  Short-horizon skill is mostly persistence and every variant has it.
+- **Every horizon, not the mean.** With about 45 variants and a 5%
+  significance line, two or three would beat the baseline by luck on one
+  horizon. Requiring all five is a cheap multiple-comparison guard.
+- **Hold out the confirmation folds.** The selection rule is applied to many
+  variants, so the best one's selection-fold score is biased up. Its score
+  on folds that never entered the selection is the number to believe.
+- **Greedy.** Interaction effects between candidates are possible but we
+  have no power to detect them on 66 folds. Round 2 catches the first-order
+  ones.
+
+## Data
+
+Everything in the September file holds (latest vintages, quarterly means,
+units, splices, no differencing of unit-root series). In addition:
+
+- **Common sample 1998Q1-2026Q1** (113 quarters), set by EI beneficiaries,
+  whose y/y growth starts in 1998. Every variant, the baseline included, is
+  scored on the same 66 origins (2007Q4-2024Q1; 49 selection, 17 confirmation), so the September numbers for
+  the baseline (1996Q2 sample, 73 folds) are not comparable in level.
+  **(matters: the September file showed sample changes move every number)**
+- **Candidates** are the top two tiers of the 2026-10-03 EDA ranking
+  (`reports/eda/ranking.md`) with history to 1998 or earlier:
+  integrated and extended-multivariate-filter output gaps (as swaps), new
+  housing prices (y/y), EI beneficiaries (y/y), Consensus and bond-implied
+  inflation expectations (levels), FAM-IO, US real GDP, labour force and
+  manufacturing employment (100 × log levels).
+- **Left out, and why.** Job vacancies, the condo price index and the BOS
+  future-employment balance start in 2015-17: too short for a 40-quarter
+  window. The OECD producer-price series on FRED are stale (2022 and 2023)
+  and cannot enter a live forecast. GSCPI, every wage measure, both unit
+  labour costs, the IPPI, population and the long yields had no clear pass
+  in the screen. Brent and BCPI energy are the commodity-slot swap already
+  run in September; the 2- and 10-year yields are the rate-slot swap already
+  run there. The LMI starts in 2003 and would cost another five years of
+  sample.
+- **US GDP** needs `FRED_API_KEY` (environment or `.env`).
+
+## Model
+
+- **BVAR(4), reduced form.** The reduced-form BVAR forecast best in the
+  September model ablation and needs no causal ordering, so a new variable
+  can be added without deciding where it sits in the structural chain. The
+  structural story (bsvars) is fitted once, to the winner, afterwards.
+- **Priors.** As in September: the package's Minnesota prior with default
+  hyperpriors, prior scale from an AR(p) residual standard deviation, own-lag
+  prior mean zero for CPI-trim, the gaps, unemployment, the two expectations
+  series and the two y/y growth rates (housing, EI), random walk for the
+  levels (BCPI, policy rate, USD/CAD, FAM-IO, US GDP, labour force,
+  manufacturing employment).
+- **Draws.** 1000 kept after 500 burn-in per fold, seed fixed, posterior
+  median as the point forecast.
+- **Seven or eight variables on a 40-quarter window.** A seven-variable
+  VAR(4) has 29 coefficients per equation on 36 observations; an
+  eight-variable one 33. The prior is doing almost all the work, which is
+  the point of using a BVAR, but it also means a candidate can fail to help
+  simply because the window is too short to learn its coefficients.
+  **(untested: a 60-quarter window would halve the number of folds)**
+
+## Backtest
+
+- Walk-forward, 40-quarter window, refit every quarter, no embargo, horizons
+  1 to 8, benchmarks no-change and AR(4), as in September.
+- Run through `backtesting.quick_run`, which keeps the per-fold errors so the
+  selection/confirmation split is made after the fact from the same run.
+  Fold errors are cached under `reports/variable_search/<variant>.csv`.
+- Variants run in parallel processes (one R subprocess per fold). The
+  estimator is seeded, so the parallel run reproduces the serial one.
+
+## What the run showed mattered
+
+- **The confirmation split.** The best selection score across every variant
+  belongs to the baseline without BCPI, and it is the worst performer on the
+  confirmation folds (ratio 1.36 against the baseline's 1.18, Diebold-Mariano
+  p below 0.05 at every horizon). The best *confirmation* scores belong to
+  variants with US GDP or new housing prices that are poor on the selection
+  folds. Picking on either fold set alone would have told a different story.
+- **Prior own-lag means.** EI beneficiaries' y/y growth, with a zero own-lag
+  prior mean, produced explosive forecasts after the 2020 spike (confirmation
+  ratio 7.6). A candidate whose history contains one outlier regime needs a
+  tighter prior or a different transform before it can be judged.
+- **Expectations.** Consensus 2-3 year expectations is the only single
+  addition that beats the baseline at every scoring horizon on the selection
+  folds and it also improves the confirmation folds; the bond-implied measure
+  does not. The gain is small (mean ratio 0.79 against 0.81 selection, 1.14
+  against 1.18 confirmation) and never significant on a Diebold-Mariano test.
+
+## Things assumed away
+
+- No real-time vintages (the real-time MPR gap starts in 2011 and was not
+  used). No MPR benchmark. No model combination. No search over lag length
+  or prior tightness alongside the variables. No interaction beyond pairs.

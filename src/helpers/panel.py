@@ -63,6 +63,13 @@ def _statcan(vector: str) -> Callable[[], pd.Series]:
     return lambda: data.statcan_vector(vector, n=2000).iloc[:, 0].astype(float).dropna()
 
 
+def _fred(series_id: str) -> Callable[[], pd.Series]:
+    def _fetch() -> pd.Series:
+        from . import targets
+        return targets.fred(series_id).astype(float).dropna()
+    return _fetch
+
+
 def _policy_rate_spliced() -> pd.Series:
     target = data.valet("V39079").iloc[:, 0].astype(float).dropna().resample("MS").mean().dropna()
     bank_rate = data.statcan_vector("v122530", n=2000).iloc[:, 0].astype(float).dropna()
@@ -109,6 +116,27 @@ SERIES: dict[str, SeriesDef] = {
                   "log100", units="100*ln(CAD per USD)", notes="Up = CAD weaker. 1950 onward."),
         SeriesDef("CEER", "Nominal Canadian effective exchange rate", "Valet CEER_BROADNM", _valet("CEER_BROADNM"),
                   "log100", units="100*ln(index)", notes="Up = CAD stronger (opposite sign to USDCAD). 1999 onward."),
+        # candidates from the 2026-10-03 screen (tests/eda/candidates.csv), for the variable search
+        SeriesDef("OUTPUT_GAP_INTEGRATED", "Output gap, integrated framework, % of potential", "Valet INDINF_OUTGAPI_Q",
+                  _valet("INDINF_OUTGAPI_Q"), agg="last", units="percent", notes="Quarterly, 1981 onward. Latest vintage."),
+        SeriesDef("OUTPUT_GAP_EMF", "Output gap, extended multivariate filter, % of potential", "Valet INDINF_OUTGAPM_Q",
+                  _valet("INDINF_OUTGAPM_Q"), agg="last", units="percent", notes="Quarterly, 1981 onward. Latest vintage."),
+        SeriesDef("NHPI", "New housing price index, y/y %", "StatCan v111955442", _statcan("v111955442"),
+                  "yoy", units="percent", notes="Monthly index averaged within the quarter, then y/y. 1981 onward."),
+        SeriesDef("EI_BENEFICIARIES", "EI regular beneficiaries, y/y %", "StatCan v64549350", _statcan("v64549350"),
+                  "yoy", units="percent", notes="Monthly SA count averaged within the quarter, then y/y. 1997 onward."),
+        SeriesDef("INFEXP_CONSENSUS", "Consensus CPI forecast 2-3 years ahead, %", "Valet INDINF_EXPECTTWOTHREE_Q",
+                  _valet("INDINF_EXPECTTWOTHREE_Q"), agg="last", units="percent", notes="Quarterly, 1993 onward."),
+        SeriesDef("INFEXP_BOND", "Bond-implied inflation expectations, %", "Valet INDINF_INFEXP_BOND_Q",
+                  _valet("INDINF_INFEXP_BOND_Q"), agg="last", units="percent", notes="Quarterly, 1991Q4 onward."),
+        SeriesDef("FAM_IO", "Foreign activity measure (FAM-IO)", "Valet INDINF_FAM_WIOD_Q", _valet("INDINF_FAM_WIOD_Q"),
+                  "log100", agg="last", units="100*ln(index)", notes="Foreign demand for non-commodity exports, 2007=100, 1992 onward."),
+        SeriesDef("US_GDP", "US real GDP", "FRED GDPC1", _fred("GDPC1"),
+                  "log100", agg="last", units="100*ln(chained 2017 USD)", notes="Quarterly SAAR level; needs FRED_API_KEY."),
+        SeriesDef("LABOUR_FORCE", "Labour force, SA", "StatCan v2062810", _statcan("v2062810"),
+                  "log100", units="100*ln(thousands)", notes="Monthly averaged within the quarter. 1976 onward."),
+        SeriesDef("EMP_MANUF", "Manufacturing employment, SA", "StatCan v2057609", _statcan("v2057609"),
+                  "log100", units="100*ln(thousands)", notes="Monthly averaged within the quarter. 1976 onward."),
     ]
 }
 

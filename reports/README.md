@@ -8,6 +8,11 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
 - `sbvar/results_log.csv` — the lag-ablation rows from `notebooks/2026-09-24_sbvar.ipynb`.
 - `ablation/results_log.csv` — the model-by-lag rows from `notebooks/2026-09-24_model_ablation.ipynb`.
 - `alternatives/results_log.csv` — the variable-swap rows from `notebooks/2026-09-26_variable_ablation.ipynb`.
+- `backtesting/quick_runs.csv` — the scratch log `backtesting.quick_run` appends to by default.
+- `variable_search/<variant>.csv` — per-fold errors of each variant in the
+  October variable search (`backtesting.ideas.variable_search`), cached so the
+  notebook re-scores without re-estimating. Not committed; the notebook's
+  outputs carry the results.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

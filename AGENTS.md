@@ -13,7 +13,7 @@ src/helpers/          shared library: data fetchers (Valet, StatCan, FRED), poli
                       panel.py (series registry -> quarterly panel the backtester takes)
 src/models/           estimators, each a Python bridge + R script: bsvars (SBVAR), bvar (BVAR), svar (vars)
 tests/                everything we RUN to evaluate things. Not unit tests.
-  backtesting/        model testing framework: candidates vs benchmarks
+  backtesting/        model testing framework: candidates vs benchmarks; ideas/ holds one module per candidate idea
   eda/                variable screening: does a series earn a slot in the model
 reports/              generated output, gitignored except its README (reports/eda/<slug>/ from the screener,
                       reports/eda/<date>_variable_search/ from a batch)
@@ -168,11 +168,19 @@ at 1, 2, 4 and 8 lags, and the one-at-a-time variable swaps (PR #9). The
 reading so far is that BVAR(4) forecasts best and bsvars is kept for the
 structural story. The team's variable tracker is now `tests/eda/candidates.csv`,
 screened in one go by `python -m eda.screen_candidates`; the 2026-10-03 ranking
-and reports are committed under `reports/eda/2026-10-03_variable_search/`.
+and reports are committed under `reports/eda/2026-10-03_variable_search/`. The
+greedy search that followed (`2026-10-03_variable_search.ipynb`) found one small,
+consistent gain: Consensus 2-3 year inflation expectations added and the
+integrated output gap in the activity slot. It holds on held-out 2020-24 origins
+but no Diebold-Mariano test rejects equal accuracy, so treat it as the working
+seven-variable spec, not a result.
+
+Also done: `backtesting.quick_run` (rolling backtest only, per-fold errors
+kept, scratch log by default) and the first idea module,
+`tests/backtesting/ideas/variable_search.py`, with its notebook
+`2026-10-03_variable_search.ipynb` and assumptions file.
 
 In rough order: `data/raw/boc_mpr_forecasts.csv` (Valet carries the MPR
 projection tables as `MPR_<yyyy>M<mm>_SQP_CAN_CPI_YOY` and friends, so it can
-be built from the API), a `quick_run` helper for notebooks (rolling backtest
-only, scratch log by default), one file per candidate idea under
-`tests/backtesting/ideas/`, a seed for the Monte Carlo draws, and moving
+be built from the API), a seed for the Monte Carlo draws, and moving
 backtest results to one file per deliberate run under `reports/`.

@@ -132,10 +132,13 @@ def _validate_run_config(config: RunConfig) -> None:
 
 
 @TEST_METHOD_REGISTRY.register(ROLLING_BACKTEST)
-def _rolling_backtest_rows(
-    spec: ModelSpec, panel: pd.DataFrame, config: RunConfig, data_range: int
+def rolling_backtest_rows(
+    spec: ModelSpec, panel: pd.DataFrame, config: RunConfig, data_range: int,
+    result: BacktestResult | None = None,
 ) -> list[dict]:
-    result: BacktestResult = run_rolling_backtest(spec, panel, config)
+    """Rows for one rolling backtest. ``result`` lets quick_run reuse a backtest it already ran."""
+    if result is None:
+        result = run_rolling_backtest(spec, panel, config)
     # MASE's (and any future scale-free metric's) denominator uses the full
     # panel's target series, not a per-fold training slice - see README.md
     # §8. It only normalizes error magnitude (never informs a forecast), but

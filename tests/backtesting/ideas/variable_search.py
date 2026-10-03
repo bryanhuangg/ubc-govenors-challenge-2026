@@ -1,0 +1,191 @@
+"""Idea: which tracker variables earn a slot in the forecasting BVAR?
+
+A bounded greedy search, not a blind one. Every variant is the six-variable
+baseline with one change (round 1) or two (round 2), estimated as a BVAR(4)
+and walk-forward backtested on one common sample so every variant faces the
+same folds. The rule for what advances and what wins is fixed in
+``notebooks/2026-10-03_assumptions.md`` before the first run.
+
+    from backtesting.ideas import variable_search as vs
+    df = vs.common_panel()
+    vs.run_all(vs.round1(), df, jobs=6)            # cached per variant under reports/variable_search/
+    table = vs.score_table(vs.round1())
+    winners = vs.advance(table)
+    vs.run_all(vs.round2(winners), df, jobs=6)
+
+Each variant's fold errors are written to ``reports/variable_search/<id>.csv``
+once and read back after that, so a notebook can be re-run without
+re-estimating anything. Pass ``force=True`` to redo a variant.
+"""
+
+from __future__ import annotations
+
+import os
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
+from pathlib import Path
+
+import pandas as pd
+
+import backtesting
+from backtesting import ModelSpec, ModelType, errors_from_csv, errors_to_csv, quick_run, ratio_from_errors
+from helpers import panel
+from models import bvar
+
+REPO = Path(backtesting.__file__).resolve().parents[2]
+OUT = REPO / "reports" / "variable_search"
+
+TARGET = "CPI_TRIM"
+BASELINE: tuple[str, ...] = ("CPI_TRIM", "BCPI", "OUTPUT_GAP", "UNEMP", "POLICY_RATE", "USDCAD")
+#: Own-lag prior mean of zero (rates, gaps, growth rates); everything else gets a random walk.
+STATIONARY: frozenset[str] = frozenset({
+    "CPI_TRIM", "OUTPUT_GAP", "UNEMP",
+    "OUTPUT_GAP_INTEGRATED", "OUTPUT_GAP_EMF", "NHPI", "EI_BENEFICIARIES", "INFEXP_CONSENSUS", "INFEXP_BOND",
+})
+#: Candidates from the 2026-10-03 screen (reports/eda/ranking.md), top two tiers, with enough history.
+ADD_CANDIDATES: tuple[str, ...] = (
+    "NHPI", "EI_BENEFICIARIES", "INFEXP_CONSENSUS", "INFEXP_BOND", "FAM_IO", "US_GDP", "LABOUR_FORCE", "EMP_MANUF",
+)
+#: Alternative output gaps replace the baseline gap rather than joining it.
+GAP_SWAPS: tuple[str, ...] = ("OUTPUT_GAP_INTEGRATED", "OUTPUT_GAP_EMF")
+ALL_SERIES: tuple[str, ...] = BASELINE + ADD_CANDIDATES + GAP_SWAPS
+
+LAGS = 4
+WINDOW = 40
+DRAWS, BURN = 1000, 500
+HORIZONS = tuple(range(1, 9))
+SCORE_HORIZONS = (4, 5, 6, 7, 8)
+SELECT_END = "2019-12-31"  #: origins up to here select; later origins confirm
+BENCH = "random_walk_seasonal"  #: at h>=4 the no-change forecast, the honest yardstick
+N_ADVANCE = 3
+
+
+@dataclass(frozen=True)
+class Variant:
+    id: str
+    variables: tuple[str, ...]
+    round: str
+    note: str = ""
+
+    @property
+    def path(self) -> Path:
+        return OUT / f"{self.id}.csv"
+
+
+def _with(vars_: tuple[str, ...], add: str | None = None, drop: str | None = None,
+          swap: tuple[str, str] | None = None) -> tuple[str, ...]:
+    out = list(vars_)
+    if drop:
+        out.remove(drop)
+    if swap:
+        out[out.index(swap[0])] = swap[1]
+    if add:
+        out.append(add)
+    return tuple(out)
+
+
+def round1() -> list[Variant]:
+    out = [Variant("baseline", BASELINE, "baseline", "the six-variable model as backtested in September")]
+    out += [Variant(f"drop_{v}", _with(BASELINE, drop=v), "drop-one", f"baseline without {v}")
+            for v in BASELINE if v != TARGET]
+    out += [Variant(f"swap_{g}", _with(BASELINE, swap=("OUTPUT_GAP", g)), "swap", f"{g} in the activity slot")
+            for g in GAP_SWAPS]
+    out += [Variant(f"add_{c}", _with(BASELINE, add=c), "add-one", f"baseline plus {c}") for c in ADD_CANDIDATES]
+    return out
+
+
+def round2(winners: list[Variant]) -> list[Variant]:
+    """Each winner plus one more candidate not already in it; duplicates by variable set dropped."""
+    out, seen = [], set()
+    for w in winners:
+        for c in ADD_CANDIDATES + GAP_SWAPS:
+            if c in w.variables:
+                continue
+            if c in GAP_SWAPS:
+                if "OUTPUT_GAP" not in w.variables:
+                    continue
+                vars_ = _with(w.variables, swap=("OUTPUT_GAP", c))
+            else:
+                vars_ = _with(w.variables, add=c)
+            key = frozenset(vars_)
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(Variant(f"{w.id}+{c}", vars_, "add-two", f"{w.note}, then {c}"))
+    return out
+
+
+def common_panel(cache: dict | None = None) -> pd.DataFrame:
+    """Every series the search can use, on the sample where all of them exist."""
+    return panel.build_panel(ALL_SERIES, cache=cache)
+
+
+def spec_for(v: Variant) -> ModelSpec:
+    stationary = [s for s in v.variables if s in STATIONARY]
+    return ModelSpec(model_id=f"bvar_{v.id}_lags{LAGS}", model_type=ModelType.BVAR,
+                     variables=(TARGET, *[s for s in v.variables if s != TARGET]), lags=LAGS,
+                     fit=bvar.make_fit(LAGS, stationary=stationary, draws=DRAWS, burn=BURN))
+
+
+def run_variant(v: Variant, df: pd.DataFrame, force: bool = False) -> Path:
+    """Backtest one variant on ``df`` (already the common sample) and cache its fold errors."""
+    if v.path.exists() and not force:
+        return v.path
+    spec = spec_for(v)
+    qr = quick_run(spec, df[list(spec.variables)], window=WINDOW, horizons=HORIZONS, log_path=None, verbose=False)
+    print(f"- {v.id}: {qr.result.n_folds_fitted}/{qr.result.n_folds_attempted} folds", flush=True)
+    return errors_to_csv(qr, v.path)
+
+
+def run_all(variants: list[Variant], df: pd.DataFrame, jobs: int = 1, force: bool = False) -> list[Path]:
+    todo = [v for v in variants if force or not v.path.exists()]
+    print(f"{len(variants)} variants, {len(todo)} to run, {jobs} process(es)", flush=True)
+    if jobs > 1 and todo:
+        # One BLAS thread per R process: six processes each grabbing every core
+        # run slower than one process alone. Children inherit the environment.
+        for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "R_NUM_THREADS"):
+            os.environ.setdefault(var, "1")
+        with ProcessPoolExecutor(jobs) as pool:
+            list(pool.map(run_variant, todo, [df] * len(todo), [force] * len(todo)))
+    else:
+        for v in todo:
+            run_variant(v, df, force)
+    return [v.path for v in variants]
+
+
+def score(v: Variant) -> dict:
+    """Ratios to no-change by horizon on selection and confirmation folds, plus the headline mean over h=4..8."""
+    e = errors_from_csv(v.path)
+    sel = ratio_from_errors(e, BENCH, end=SELECT_END)
+    con = ratio_from_errors(e, BENCH, start=pd.Timestamp(SELECT_END) + pd.Timedelta(days=1))
+    allf = ratio_from_errors(e, BENCH)
+    n_sel = e[(e.source == "model") & (e.origin <= SELECT_END)].origin.nunique()
+    n_con = e[(e.source == "model") & (e.origin > SELECT_END)].origin.nunique()
+    row = {"variant": v.id, "round": v.round, "n_vars": len(v.variables), "folds_select": n_sel, "folds_confirm": n_con,
+           "select_mean_4_8": float(sel.loc[list(SCORE_HORIZONS)].mean()),
+           "confirm_mean_4_8": float(con.loc[list(SCORE_HORIZONS)].mean()),
+           "all_mean_4_8": float(allf.loc[list(SCORE_HORIZONS)].mean()),
+           "all_mean_1_3": float(allf.loc[[1, 2, 3]].mean())}
+    row.update({f"sel_h{h}": float(sel.loc[h]) for h in HORIZONS})
+    row.update({f"con_h{h}": float(con.loc[h]) for h in HORIZONS})
+    return row
+
+
+def score_table(variants: list[Variant]) -> pd.DataFrame:
+    df = pd.DataFrame([score(v) for v in variants]).set_index("variant")
+    base = df.loc["baseline"] if "baseline" in df.index else None
+    if base is not None:
+        sel_cols = [f"sel_h{h}" for h in SCORE_HORIZONS]
+        df["beats_baseline_every_h4_8"] = (df[sel_cols] < base[sel_cols]).all(axis=1)
+        df["vs_baseline_select"] = df["select_mean_4_8"] - base["select_mean_4_8"]
+        df["vs_baseline_confirm"] = df["confirm_mean_4_8"] - base["confirm_mean_4_8"]
+    return df.sort_values("select_mean_4_8")
+
+
+def advance(table: pd.DataFrame, variants: list[Variant], n: int = N_ADVANCE) -> list[Variant]:
+    """The rule from the assumptions file: beat the baseline at every scoring horizon on the
+    selection folds, then take the best ``n`` by mean ratio. Only add-one and swap variants advance."""
+    ok = table[(table["round"].isin(["add-one", "swap"])) & table["beats_baseline_every_h4_8"]]
+    ids = list(ok.sort_values("select_mean_4_8").index[:n])
+    by_id = {v.id: v for v in variants}
+    return [by_id[i] for i in ids]
