@@ -171,31 +171,21 @@ at 1, 2, 4 and 8 lags, and the one-at-a-time variable swaps (PR #9). The
 reading so far is that BVAR(4) forecasts best and bsvars is kept for the
 structural story. The team's variable tracker is now `tests/eda/candidates.csv`,
 screened in one go by `python -m eda.screen_candidates`; the 2026-10-03 ranking
-and reports are committed under `reports/eda/2026-10-03_variable_search/`. The
-greedy search that followed (`2026-10-03_variable_search.ipynb`) found one small,
-consistent gain: Consensus 2-3 year inflation expectations added and the
-integrated output gap in the activity slot. It holds on held-out 2020-24 origins
-but no Diebold-Mariano test rejects equal accuracy, so treat it as the working
-seven-variable spec, not a result. The bsvars grid that followed
-(`2026-10-03_bsvar_grid.ipynb`: activity measure, expectations, lags, foreign
-block) found the estimator matters most: every bsvars cell forecasts worse than
-the BVAR after 2020. Forecast with the seven-variable BVAR(4), using monthly GDP
-in the activity slot whenever the MPR gap is a quarter stale; tell the
-structural story with the bsvars pick (GDP growth, unemployment, CPI-trim,
-expectations, policy rate, USD/CAD; BCPI and US GDP exogenous; 2 lags).
-The headline re-run (`2026-10-03_headline_target.ipynb`, total CPI as the
-target, which is what the guidelines and the inflation target refer to) kept
-the structure and dropped the addition: expectations are neutral and CPI-trim
-hurts a headline model, so the September six is the headline model and
-headline is the easier target after 2020. bsvars cannot forecast three years
-out (confirmation ratios 1.5 to 10 over horizons 4 to 12). Plan: one BVAR(4)
-architecture, two fits, inflation column set to the series being forecast;
-headline carries the projection, trim the policy story.
-
-Also done: `backtesting.quick_run` (rolling backtest only, per-fold errors
-kept, scratch log by default) and the first idea module,
-`tests/backtesting/ideas/variable_search.py`, with its notebook
-`2026-10-03_variable_search.ipynb` and assumptions file.
+and reports are committed under `reports/eda/2026-10-03_variable_search/`.
+`notebooks/2026-10-03_model_search.ipynb` is the whole model search in one
+place, written to be read start to finish: the greedy variable search and the
+structural grid, each scored on CPI-trim and on total CPI, plus the rate-slot
+check. Its rules are in `2026-10-03_assumptions.md`. The engines are
+`tests/backtesting/ideas/variable_search.py`, `bsvar_grid.py` and
+`final_search.py` (the configuration per target), on `backtesting.quick_run`.
+The reading: forecast with the seven-variable reduced-form BVAR(4) (BCPI,
+integrated gap or monthly GDP when the gap is stale, unemployment, the
+inflation series, Consensus expectations, policy rate, USD/CAD), fit once on
+total CPI for the projection and once on CPI-trim for the policy story; tell
+the structural story with bsvars at one to two years and never use it for the
+three-year numbers. Expectations help trim and are neutral for headline; no
+other tracker variable earned a slot; headline beats no-change after 2020
+where trim did not.
 
 In rough order: `data/raw/boc_mpr_forecasts.csv` (Valet carries the MPR
 projection tables as `MPR_<yyyy>M<mm>_SQP_CAN_CPI_YOY` and friends, so it can

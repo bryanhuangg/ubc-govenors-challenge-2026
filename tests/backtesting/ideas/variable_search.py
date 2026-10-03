@@ -8,12 +8,12 @@ same folds. The rule for what advances and what wins is fixed in
 
     from backtesting.ideas import variable_search as vs
     df = vs.common_panel()
-    vs.run_all(vs.round1(), df, jobs=6)            # cached per variant under reports/variable_search/
+    vs.run_all(vs.round1(), df, jobs=6)            # cached per variant under reports/variable_search/ by default
     table = vs.score_table(vs.round1())
     winners = vs.advance(table)
     vs.run_all(vs.round2(winners), df, jobs=6)
 
-Each variant's fold errors are written to ``reports/variable_search/<id>.csv``
+Each variant's fold errors are written to ``<out>/<id>.csv`` (``reports/variable_search/`` by default)
 once and read back after that, so a notebook can be re-run without
 re-estimating anything. Pass ``force=True`` to redo a variant.
 """
