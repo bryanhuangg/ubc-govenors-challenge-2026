@@ -111,6 +111,9 @@ SERIES: dict[str, SeriesDef] = {
                   notes="Quarterly, 1981 onward. Latest vintage, so heavily revised."),
         SeriesDef("GDP_GROWTH", "Real GDP growth, q/q annualised %", "StatCan v62305752", _statcan("v62305752"),
                   "saar", agg="last", units="percent", notes="Quarterly chained-dollar GDP, 1961 onward."),
+        SeriesDef("GDP_MONTHLY", "Monthly real GDP by industry, 100*ln", "StatCan v65201210", _statcan("v65201210"),
+                  "log100", units="100*ln(chained 2017 CAD)", notes="Monthly from 1997, averaged within the quarter; the "
+                  "activity measure that updates fastest (about two months after the reference month)."),
         # exchange rate
         SeriesDef("USDCAD", "USD/CAD, monthly average", "StatCan v37426 + Valet FXMUSDCAD from 2017", _usdcad_spliced,
                   "log100", units="100*ln(CAD per USD)", notes="Up = CAD weaker. 1950 onward."),

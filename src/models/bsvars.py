@@ -18,6 +18,13 @@ plumbing shared with the other R-backed estimators. Two entry points:
   ``train_df``'s first column, the target. The median, because a handful of
   explosive draws on a short window can wreck the mean.
 
+``exogenous`` names columns that enter every equation as regressors but
+have no equation of their own (the X in SVAR-X; bsvars uses their current
+value only). Over the forecast horizon they follow ``exo_path``: ``"hold"``
+keeps each at its last value, the no-change path a backtest can honestly
+use; a DataFrame with ``horizon`` rows and one column per exogenous variable
+is a scenario path for notebooks.
+
 Two knobs matter on short windows. ``standardize`` (default on) centres and
 scales each series inside the window before estimation and maps results
 back, because bsvars' prior precision is the same for every coefficient
@@ -33,6 +40,8 @@ plus R start-up.
 
 from __future__ import annotations
 
+import os
+import tempfile
 from pathlib import Path
 from typing import Sequence
 
@@ -58,15 +67,29 @@ def fit(
     standardize: bool = True,
     shrink: float = 1.0,
     hyper_s_AA: float = 10.0,
+    exogenous: Sequence[str] = (),
+    exo_path: str | pd.DataFrame = "hold",
 ) -> RFitResult:
     """Estimate with bsvars on ``data`` (columns in structural order) and
     return forecasts and, if ``irf_horizon > 0``, impulse responses, in data
     units. ``stationary`` names the columns whose own-lag prior mean should
-    be zero. See the module docstring for ``standardize`` and ``shrink``.
+    be zero; ``exogenous`` the columns with no equation of their own. See the
+    module docstring for ``standardize``, ``shrink`` and ``exo_path``.
     """
     args = [lags, draws, burn, horizon, irf_horizon, seed, flags(data, stationary),
-            1 if standardize else 0, f"{shrink:g}", f"{hyper_s_AA:g}"]
-    return run_r_fit(R_SCRIPT, data, args)
+            1 if standardize else 0, f"{shrink:g}", f"{hyper_s_AA:g}", flags(data, exogenous)]
+    if isinstance(exo_path, pd.DataFrame):
+        missing = set(exogenous) - set(exo_path.columns)
+        if missing or len(exo_path) != horizon:
+            raise ValueError(f"exo_path needs {horizon} rows and columns {list(exogenous)}")
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="") as f:
+            exo_path[list(exogenous)].to_csv(f, index=False)
+            path = f.name
+        try:
+            return run_r_fit(R_SCRIPT, data, [*args, path])
+        finally:
+            os.unlink(path)
+    return run_r_fit(R_SCRIPT, data, [*args, exo_path])
 
 
 def make_fit(
@@ -82,17 +105,23 @@ def make_fit(
     shrink: float = 1.0,
     hyper_s_AA: float = 10.0,
     stat: str = "median",
+    exogenous: Sequence[str] = (),
 ):
     """Build the backtester's ``fit(train_df)`` callable. ``train_df``'s first
-    column is the target; columns are re-ordered to ``ordering`` before
-    estimation so identification is by the structural order, not by which
-    variable is being scored. ``horizon`` must cover the backtest's
+    column is the target; columns are re-ordered to ``ordering`` (the
+    endogenous block, in structural order) with any ``exogenous`` columns
+    after it, so identification is by the structural order, not by which
+    variable is being scored. Exogenous columns are held at their last value
+    over the horizon. ``horizon`` must cover the backtest's
     ``embargo + max(horizons)``."""
     ordering = list(ordering)
+    exogenous = list(exogenous)
+    if set(ordering) & set(exogenous):
+        raise ValueError("a column cannot be both in the ordering and exogenous")
 
     def _fit(train: pd.DataFrame) -> FittedR:
-        res = fit(train[ordering], lags, stationary=stationary, horizon=horizon, draws=draws, burn=burn,
-                  seed=seed, standardize=standardize, shrink=shrink, hyper_s_AA=hyper_s_AA)
+        res = fit(train[ordering + exogenous], lags, stationary=stationary, horizon=horizon, draws=draws, burn=burn,
+                  seed=seed, standardize=standardize, shrink=shrink, hyper_s_AA=hyper_s_AA, exogenous=exogenous)
         return FittedR(res, train.columns[0], stat)
 
     return _fit

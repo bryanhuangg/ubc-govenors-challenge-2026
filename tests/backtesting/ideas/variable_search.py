@@ -127,17 +127,19 @@ def spec_for(v: Variant) -> ModelSpec:
                      fit=bvar.make_fit(LAGS, stationary=stationary, draws=DRAWS, burn=BURN))
 
 
-def run_variant(v: Variant, df: pd.DataFrame, force: bool = False) -> Path:
-    """Backtest one variant on ``df`` (already the common sample) and cache its fold errors."""
+def run_variant(v, df: pd.DataFrame, force: bool = False, spec_fn=None) -> Path:
+    """Backtest one variant on ``df`` (already the common sample) and cache its fold errors.
+
+    ``v`` needs ``.id`` and ``.path``; ``spec_fn(v)`` builds its ModelSpec (default: this module's)."""
     if v.path.exists() and not force:
         return v.path
-    spec = spec_for(v)
-    qr = quick_run(spec, df[list(spec.variables)], window=WINDOW, horizons=HORIZONS, log_path=None, verbose=False)
+    spec = (spec_fn or spec_for)(v)
+    qr = quick_run(spec, df[list(spec.all_series)], window=WINDOW, horizons=HORIZONS, log_path=None, verbose=False)
     print(f"- {v.id}: {qr.result.n_folds_fitted}/{qr.result.n_folds_attempted} folds", flush=True)
     return errors_to_csv(qr, v.path)
 
 
-def run_all(variants: list[Variant], df: pd.DataFrame, jobs: int = 1, force: bool = False) -> list[Path]:
+def run_all(variants: list, df: pd.DataFrame, jobs: int = 1, force: bool = False, spec_fn=None) -> list[Path]:
     todo = [v for v in variants if force or not v.path.exists()]
     print(f"{len(variants)} variants, {len(todo)} to run, {jobs} process(es)", flush=True)
     if jobs > 1 and todo:
@@ -146,10 +148,10 @@ def run_all(variants: list[Variant], df: pd.DataFrame, jobs: int = 1, force: boo
         for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "R_NUM_THREADS"):
             os.environ.setdefault(var, "1")
         with ProcessPoolExecutor(jobs) as pool:
-            list(pool.map(run_variant, todo, [df] * len(todo), [force] * len(todo)))
+            list(pool.map(run_variant, todo, [df] * len(todo), [force] * len(todo), [spec_fn] * len(todo)))
     else:
         for v in todo:
-            run_variant(v, df, force)
+            run_variant(v, df, force, spec_fn)
     return [v.path for v in variants]
 
 

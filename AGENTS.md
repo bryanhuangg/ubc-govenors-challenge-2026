@@ -116,7 +116,10 @@ See `references/data_sources.md` for the inventory. The ones that bite:
   changing either.
 - `INDINF_OUTGAPMPR_Q` is the Bank's *current* output-gap estimate for every
   past quarter, not what it believed at the time. Backtests on it are
-  optimistic, like everything else here that uses revised data.
+  optimistic, like everything else here that uses revised data. The gap
+  series (all three vintages) also update only with each MPR, so any panel
+  that includes one ends at the last MPR quarter; `GDP_MONTHLY` and
+  `GDP_GROWTH` are the activity measures that reach the latest quarter.
 - StatCan stamps "at annual rates" onto dollar levels. Do not trust source
   text about units; trust the numbers.
 - FRED targets and candidates need `FRED_API_KEY`, read from the environment
@@ -173,7 +176,13 @@ greedy search that followed (`2026-10-03_variable_search.ipynb`) found one small
 consistent gain: Consensus 2-3 year inflation expectations added and the
 integrated output gap in the activity slot. It holds on held-out 2020-24 origins
 but no Diebold-Mariano test rejects equal accuracy, so treat it as the working
-seven-variable spec, not a result.
+seven-variable spec, not a result. The bsvars grid that followed
+(`2026-10-03_bsvar_grid.ipynb`: activity measure, expectations, lags, foreign
+block) found the estimator matters most: every bsvars cell forecasts worse than
+the BVAR after 2020. Forecast with the seven-variable BVAR(4), using monthly GDP
+in the activity slot whenever the MPR gap is a quarter stale; tell the
+structural story with the bsvars pick (GDP growth, unemployment, CPI-trim,
+expectations, policy rate, USD/CAD; BCPI and US GDP exogenous; 2 lags).
 
 Also done: `backtesting.quick_run` (rolling backtest only, per-fold errors
 kept, scratch log by default) and the first idea module,

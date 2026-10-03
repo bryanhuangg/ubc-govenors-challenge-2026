@@ -13,6 +13,8 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   October variable search (`backtesting.ideas.variable_search`), cached so the
   notebook re-scores without re-estimating. Not committed; the notebook's
   outputs carry the results.
+- `bsvar_grid/<cell>.csv` — the same for the bsvars grid
+  (`backtesting.ideas.bsvar_grid`).
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

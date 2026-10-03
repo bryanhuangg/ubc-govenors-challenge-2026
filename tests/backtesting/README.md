@@ -116,7 +116,13 @@ spec = ModelSpec(
 ```
 
 `stationary` names the variables whose own-lag prior mean is zero rather
-than a random walk (inflation rates, gaps, unemployment). By default the
+than a random walk (inflation rates, gaps, unemployment). `exogenous` names
+columns that enter every equation but have no equation of their own (the X
+in SVAR-X); the backtester holds them at their last value over the forecast
+horizon, and `bsvars.fit` takes a scenario path instead. A spec with an
+exogenous block is declared as `ModelType.VARX` (the fit closure carries the
+structural ordering), since `ModelSpec` allows `ordering` and `exogenous`
+on different model types. By default the
 bridge standardises each series inside the window (bsvars' prior precision
 ignores regressor scale) and returns the posterior median path (a few
 explosive draws on a short window wreck the mean); `shrink` and
@@ -186,7 +192,10 @@ run them and how to score them, so a notebook is a thin layer of calls and
 charts. The first is `ideas/variable_search.py`, the bounded greedy search
 over the tracker variables behind
 [`notebooks/2026-10-03_variable_search.ipynb`](../../notebooks/2026-10-03_variable_search.ipynb);
-its rule is fixed in `notebooks/2026-10-03_assumptions.md`.
+its rule is fixed in `notebooks/2026-10-03_assumptions.md`. The second,
+`ideas/bsvar_grid.py`, runs the finalists in bsvars over activity measure,
+expectations, lag length and foreign-block treatment
+([`notebooks/2026-10-03_bsvar_grid.ipynb`](../../notebooks/2026-10-03_bsvar_grid.ipynb)).
 
 ## 5. Benchmark models
 

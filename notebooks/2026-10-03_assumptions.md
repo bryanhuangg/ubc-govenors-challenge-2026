@@ -1,12 +1,13 @@
-# Assumptions behind the October 2026 variable search
+# Assumptions behind the October 2026 variable search and the bsvars grid
 
-Covers `2026-10-03_variable_search.ipynb` and nothing else. The September
-assumptions file still governs the three September notebooks; everything
-below that is not restated there is new.
+Covers the two notebooks below and nothing else. The September assumptions
+file still governs the three September notebooks; everything below that is
+not restated there is new.
 
 | Notebook | Question | Model | Sample | Folds |
 |---|---|---|---|---|
 | `2026-10-03_variable_search.ipynb` | Which tracker variables earn a slot in the forecasting model? | BVAR(4) | common sample, 1998Q1-2026Q1 | 66 |
+| `2026-10-03_bsvar_grid.ipynb` | In the structural estimator, which activity measure, lag length and foreign-block treatment, with or without expectations? | bsvars, plus two BVAR(4) comparisons | common sample, 1997Q1-2026Q1 | 70 |
 
 ## The rule, fixed before the first run
 
@@ -136,6 +137,67 @@ units, splices, no differencing of unit-root series). In addition:
   folds and it also improves the confirmation folds; the bond-implied measure
   does not. The gain is small (mean ratio 0.79 against 0.81 selection, 1.14
   against 1.18 confirmation) and never significant on a Diebold-Mariano test.
+
+## The bsvars grid, fixed before its first run
+
+Same backtest, same scoring rule, same selection/confirmation split as the
+search. The grid has four dimensions and 36 cells, plus two BVAR(4)
+comparisons on the same sample:
+
+- **Activity slot:** the integrated output gap (best in the search), quarterly
+  GDP growth (annualised q/q), or the log level of monthly real GDP averaged
+  within the quarter. The gap updates only with each MPR, so a live forecast
+  from it can start no later than the last MPR quarter (2026Q1 today); the
+  GDP measures reach 2026Q2 and the monthly one reaches July. This dimension
+  asks what the gap's lag costs.
+- **Expectations:** with or without Consensus 2-3 year CPI expectations,
+  ordered after inflation and before the policy rate (expectations respond to
+  inflation within the quarter; the Bank responds to both).
+- **Lags:** 2 or 4. September found the Bayesian models insensitive to lag
+  length at short horizons; a seven-variable model on 40 quarters may prefer 2.
+- **Foreign block:** BCPI endogenous and ordered first (September's setup);
+  BCPI exogenous; or BCPI and US real GDP both exogenous. Exogenous series
+  enter every equation through their current value and have no equation of
+  their own, so world prices and US demand cannot respond to Canadian
+  shocks even at lags. **Over the forecast horizon they are held at their last
+  value.** That is the no-change assumption, chosen so the backtest stays an
+  honest forecast; conditioning on the realised path would be a scenario
+  evaluation, not a forecast, and is left for the scenario notebooks.
+- **Reference cell:** gap, no expectations, 4 lags, BCPI endogenous, which is
+  the September six-variable SBVAR with the integrated gap. Every cell is
+  compared with it; the advancement test (beat it at every scoring horizon on
+  the selection folds) and the confirmation check are as in the search.
+- **Pick rule:** lowest selection score among cells that beat the reference at
+  every scoring horizon; confirmed on the held-out folds. If no cell clears
+  both, the reference stands. The gap-free cells are reported separately as
+  the candidates for the live forecast, because the gap cells cannot forecast
+  from the latest quarter.
+- **Sample 1997Q1-2026Q1** (117 quarters, 70 origins, 2006Q4-2024Q1; 53
+  selection, 17 confirmation), set by monthly GDP, which starts in 1997.
+- **bsvars settings** as in September: standardised inside the window, default
+  hyperpriors, 1000 draws after 500 burn-in, posterior median, seed fixed.
+  Monthly GDP and US GDP are log levels with the random-walk own-lag prior.
+
+## What the grid showed mattered
+
+- **The estimator, above everything in the grid.** Every bsvars cell scores
+  1.25 to 3.1 on the confirmation folds against 1.11 to 1.33 for the BVAR(4)
+  comparisons, and the best bsvars selection score (0.857) trails every BVAR
+  cell (0.78 to 0.80). bsvars for structure, BVAR for forecasts, as in
+  September but with the gap measured.
+- **Expectations** help in every estimator and on both fold sets (bsvars
+  marginal means 1.12 to 0.98 selection, 2.22 to 1.75 confirmation).
+- **Four lags beat two** on average in bsvars; the foreign-block treatment has
+  no consistent winner (endogenous better before 2020, exogenous after).
+- **The pick rule's first candidate failed confirmation by 0.001** (integrated
+  gap with expectations, 4 lags: 1.956 against the reference's 1.955), and
+  the pick fell to the next advancing cell, quarterly GDP growth with
+  expectations, 2 lags, BCPI and US GDP exogenous (0.859 / 1.418). That cell
+  is gap-free, so it can forecast from 2026Q2.
+- **The gap's lag in the forecasting model** costs about 3% on the
+  confirmation folds when monthly GDP replaces it (BVAR 1.146 against 1.109)
+  and improves horizons 1 to 3; quarterly GDP growth in the BVAR is best on
+  selection (0.781) and worst on confirmation (1.333).
 
 ## Things assumed away
 
