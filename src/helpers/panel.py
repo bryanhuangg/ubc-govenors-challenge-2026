@@ -70,6 +70,12 @@ def _fred(series_id: str) -> Callable[[], pd.Series]:
     return _fetch
 
 
+def _data(fn: str) -> Callable[[], pd.Series]:
+    def _fetch() -> pd.Series:
+        return getattr(data, fn)().astype(float).dropna()
+    return _fetch
+
+
 def _policy_rate_spliced() -> pd.Series:
     target = data.valet("V39079").iloc[:, 0].astype(float).dropna().resample("MS").mean().dropna()
     bank_rate = data.statcan_vector("v122530", n=2000).iloc[:, 0].astype(float).dropna()
@@ -140,6 +146,49 @@ SERIES: dict[str, SeriesDef] = {
                   "log100", units="100*ln(thousands)", notes="Monthly averaged within the quarter. 1976 onward."),
         SeriesDef("EMP_MANUF", "Manufacturing employment, SA", "StatCan v2057609", _statcan("v2057609"),
                   "log100", units="100*ln(thousands)", notes="Monthly averaged within the quarter. 1976 onward."),
+        # the rest of the screened tracker, for the everything-as-add-one round
+        SeriesDef("GSCPI", "Global Supply Chain Pressure Index, s.d. from mean", "NY Fed (helpers.data.gscpi)", _data("gscpi"),
+                  units="standard deviations", notes="Monthly averaged within the quarter, 1998 onward. Zero-mean series: level, stationary."),
+        SeriesDef("BRENT", "Brent crude, USD/bbl", "EIA (helpers.data.brent)", _data("brent"),
+                  "log100", units="100*ln(USD/bbl)", notes="Monthly averaged within the quarter, 1987 onward."),
+        SeriesDef("GRACE", "Global real activity for Canadian exports (GRACE)", "Valet INDINF_GRACE_Q", _valet("INDINF_GRACE_Q"),
+                  "log100", agg="last", units="100*ln(index)", notes="2007=100, quarterly from 1992."),
+        SeriesDef("WAGE_SEPH", "SEPH average weekly earnings, y/y %", "Valet INDINF_SEPHWC_M", _valet("INDINF_SEPHWC_M"),
+                  units="percent", notes="Already y/y; monthly averaged within the quarter, 1998 onward."),
+        SeriesDef("WAGE_LFS_MICRO", "LFS-Micro wage growth, y/y %", "Valet INDINF_LFSMICRO_M", _valet("INDINF_LFSMICRO_M"),
+                  units="percent", notes="Already y/y; monthly averaged within the quarter, 1998 onward."),
+        SeriesDef("WAGE_LFS", "LFS average hourly wage, y/y %", "StatCan v2132579", _statcan("v2132579"),
+                  "yoy", units="percent", notes="NSA level averaged within the quarter, then y/y. 1997 onward."),
+        SeriesDef("ULC_BUSINESS", "Unit labour cost, business sector, y/y %", "StatCan v1409159", _statcan("v1409159"),
+                  "yoy", agg="last", units="percent", notes="Quarterly SA index, then y/y. 1981 onward."),
+        SeriesDef("ULC_TOTAL", "Unit labour cost, total economy, y/y %", "Valet INDINF_ULCTE_Q", _valet("INDINF_ULCTE_Q"),
+                  agg="last", units="percent", notes="Already y/y, quarterly from 1981."),
+        SeriesDef("IPPI", "Industrial product price index, y/y %", "StatCan v1230995983", _statcan("v1230995983"),
+                  "yoy", units="percent", notes="Monthly index averaged within the quarter, then y/y. 1956 onward."),
+        SeriesDef("POPULATION", "Population, y/y %", "StatCan v1", _statcan("v1"),
+                  "yoy", agg="last", units="percent", notes="Quarterly estimate, then y/y. 1946 onward."),
+        SeriesDef("LT_UNEMP_SHARE", "Share unemployed 27 weeks or more, %", "StatCan v1078668606", _statcan("v1078668606"),
+                  units="percent", notes="SA, monthly averaged within the quarter. 1976 onward."),
+        SeriesDef("UNEMP_ON", "Unemployment rate, Ontario, SA, %", "StatCan v2063949", _statcan("v2063949"),
+                  units="percent", notes="Monthly averaged within the quarter. 1976 onward."),
+        SeriesDef("UNEMP_QC", "Unemployment rate, Quebec, SA, %", "StatCan v2063760", _statcan("v2063760"),
+                  units="percent", notes="Monthly averaged within the quarter. 1976 onward."),
+        SeriesDef("EMP_RATE_PRIME", "Employment rate, 25-54, SA, %", "StatCan v2062952", _statcan("v2062952"),
+                  units="percent", notes="Monthly averaged within the quarter. 1976 onward."),
+        SeriesDef("PARTICIPATION", "Participation rate, SA, %", "StatCan v2062816", _statcan("v2062816"),
+                  units="percent", notes="Monthly averaged within the quarter. 1976 onward."),
+        SeriesDef("BOS_LABOUR_SHORTAGE", "BOS labour shortages, % of firms", "Valet INDINF_SLSALLSEC_Q", _valet("INDINF_SLSALLSEC_Q"),
+                  agg="last", units="percent", notes="Quarterly from 1997Q3."),
+        SeriesDef("BOS_LABOUR_SHORTAGE_INTENSITY", "BOS intensity of labour shortages, balance", "Valet INDINF_BOS_LSI_Q",
+                  _valet("INDINF_BOS_LSI_Q"), agg="last", units="balance of opinion", notes="Quarterly from 2001."),
+        SeriesDef("GOC_5Y", "GoC 5-year benchmark yield, %", "Valet BD.CDN.5YR.DQ.YLD", _valet("BD.CDN.5YR.DQ.YLD"),
+                  units="percent", notes="Daily, 2001 onward."),
+        SeriesDef("GOC_LONG", "GoC long-term benchmark yield, %", "Valet BD.CDN.LONG.DQ.YLD", _valet("BD.CDN.LONG.DQ.YLD"),
+                  units="percent", notes="Daily, 2001 onward."),
+        SeriesDef("MKT_1Y3Y", "Marketable bond average yield 1-3y, %", "Valet CDN.AVG.1YTO3Y.AVG", _valet("CDN.AVG.1YTO3Y.AVG"),
+                  units="percent", notes="Daily, 2001 onward."),
+        SeriesDef("MKT_10Y_PLUS", "Marketable bond average yield over 10y, %", "Valet CDN.AVG.OVER.10.AVG", _valet("CDN.AVG.OVER.10.AVG"),
+                  units="percent", notes="Daily, 2001 onward."),
     ]
 }
 

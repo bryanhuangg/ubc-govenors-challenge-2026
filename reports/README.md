@@ -9,11 +9,12 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
 - `ablation/results_log.csv` — the model-by-lag rows from `notebooks/2026-09-24_model_ablation.ipynb`.
 - `alternatives/results_log.csv` — the variable-swap rows from `notebooks/2026-09-26_variable_ablation.ipynb`.
 - `backtesting/quick_runs.csv` — the scratch log `backtesting.quick_run` appends to by default.
-- `model_search/<target>_search/`, `<target>_grid/`, `rate_slot/` — per-fold
-  errors of every variant and cell in `notebooks/2026-10-03_model_search.ipynb`
-  (`backtesting.ideas.final_search`), cached so the notebook re-scores without
-  re-estimating. Not committed; the notebook's outputs carry the results.
-  Delete a folder to re-run that part.
+- `model_search/<target>_round1_a/`, `_round1_b/`, `_round2/`, `_drop/`,
+  `_estimator/` — per-fold errors of every variant in
+  `notebooks/2026-10-03_model_search.ipynb` (`backtesting.ideas.model_search`),
+  cached so the notebook re-scores without re-estimating. Not committed; the
+  notebook's outputs carry the results. Delete a folder to re-run that part
+  (the whole thing is about an hour with eight processes).
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

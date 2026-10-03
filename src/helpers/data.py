@@ -13,12 +13,29 @@ import io
 import zipfile
 from pathlib import Path
 
+import time
+
 import pandas as pd
 import requests
 
 VALET = "https://www.bankofcanada.ca/valet"
 STATCAN_WDS = "https://www150.statcan.gc.ca/t1/wds/rest"
 RAW = Path(__file__).resolve().parents[2] / "data" / "raw"
+
+
+def _request(method: str, url: str, *, tries: int = 3, **kwargs) -> requests.Response:
+    """``requests.request`` with retries on timeouts and connection errors (StatCan and Valet both drop
+    requests now and then); the last failure is raised."""
+    for attempt in range(tries):
+        try:
+            r = requests.request(method, url, **kwargs)
+            r.raise_for_status()
+            return r
+        except (requests.Timeout, requests.ConnectionError) as e:
+            if attempt == tries - 1:
+                raise
+            time.sleep(5 * (attempt + 1))
+    raise RuntimeError("unreachable")
 
 
 def valet(*series: str, start: str | None = None, end: str | None = None) -> pd.DataFrame:
@@ -29,8 +46,7 @@ def valet(*series: str, start: str | None = None, end: str | None = None) -> pd.
     if end:
         params["end_date"] = end
     url = f"{VALET}/observations/{','.join(series)}/json"
-    r = requests.get(url, params=params, timeout=60)
-    r.raise_for_status()
+    r = _request("GET", url, params=params, timeout=60)
     obs = r.json()["observations"]
     rows = {o["d"]: {s: _num(o.get(s, {}).get("v")) for s in series} for o in obs}
     df = pd.DataFrame.from_dict(rows, orient="index")
@@ -79,12 +95,12 @@ def statcan_vector(
     leading "v". Release timestamps are available via :func:`statcan_vector_meta`.
     """
     ids = [str(v).lower().lstrip("v") for v in vectors]
-    r = requests.post(
+    r = _request(
+        "POST",
         f"{STATCAN_WDS}/getDataFromVectorsAndLatestNPeriods",
         json=[{"vectorId": int(i), "latestN": n} for i in ids],
         timeout=90,
     )
-    r.raise_for_status()
     cols = {}
     for item in r.json():
         if item.get("status") != "SUCCESS":

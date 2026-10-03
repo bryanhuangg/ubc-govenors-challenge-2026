@@ -172,20 +172,23 @@ reading so far is that BVAR(4) forecasts best and bsvars is kept for the
 structural story. The team's variable tracker is now `tests/eda/candidates.csv`,
 screened in one go by `python -m eda.screen_candidates`; the 2026-10-03 ranking
 and reports are committed under `reports/eda/2026-10-03_variable_search/`.
-`notebooks/2026-10-03_model_search.ipynb` is the whole model search in one
-place, written to be read start to finish: the greedy variable search and the
-structural grid, each scored on CPI-trim and on total CPI, plus the rate-slot
-check. Its rules are in `2026-10-03_assumptions.md`. The engines are
-`tests/backtesting/ideas/variable_search.py`, `bsvar_grid.py` and
-`final_search.py` (the configuration per target), on `backtesting.quick_run`.
-The reading: forecast with the seven-variable reduced-form BVAR(4) (BCPI,
-integrated gap or monthly GDP when the gap is stale, unemployment, the
-inflation series, Consensus expectations, policy rate, USD/CAD), fit once on
-total CPI for the projection and once on CPI-trim for the policy story; tell
-the structural story with bsvars at one to two years and never use it for the
-three-year numbers. Expectations help trim and are neutral for headline; no
-other tracker variable earned a slot; headline beats no-change after 2020
-where trim did not.
+`notebooks/2026-10-03_model_search.ipynb` is the model search in one place,
+written to be read start to finish: how a model is scored, the screen as
+documentation, then every testable tracker series added to the September six
+as a seventh variable (BVAR(4), both inflation targets, two sample groups),
+pairs from whatever advanced, the pick, the drop-one check, and the chosen
+seven variables under the bsvars prior against the Minnesota prior. Its rules
+are in `2026-10-03_assumptions.md`; the engine is
+`tests/backtesting/ideas/variable_search.py` with `model_search.py` as the
+configuration, on `backtesting.quick_run`. The reading: the seven-variable
+model (BCPI, output gap, unemployment, the inflation series, Consensus
+expectations, policy rate, USD/CAD), fit on total CPI for the projection and on
+CPI-trim for the policy story; expectations help trim and are neutral for
+headline; no other tracker series clears both fold sets; every baseline slot
+earns its place; the structural model is the same model with a recursive
+ordering, and the bsvars package's prior forecasts far worse on these windows,
+so forecasts come from the Minnesota-prior fit. `models.bsvars` also takes an
+exogenous block (held at last value, or a scenario path) for the oil scenarios.
 
 In rough order: `data/raw/boc_mpr_forecasts.csv` (Valet carries the MPR
 projection tables as `MPR_<yyyy>M<mm>_SQP_CAN_CPI_YOY` and friends, so it can

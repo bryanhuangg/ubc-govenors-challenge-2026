@@ -39,8 +39,12 @@ TARGET = "CPI_TRIM"
 BASELINE: tuple[str, ...] = ("CPI_TRIM", "BCPI", "OUTPUT_GAP", "UNEMP", "POLICY_RATE", "USDCAD")
 #: Own-lag prior mean of zero (rates, gaps, growth rates); everything else gets a random walk.
 STATIONARY: frozenset[str] = frozenset({
-    "CPI_TRIM", "CPI_TOTAL", "OUTPUT_GAP", "UNEMP",
+    "CPI_TRIM", "CPI_TOTAL", "OUTPUT_GAP", "UNEMP", "GDP_GROWTH",
     "OUTPUT_GAP_INTEGRATED", "OUTPUT_GAP_EMF", "NHPI", "EI_BENEFICIARIES", "INFEXP_CONSENSUS", "INFEXP_BOND",
+    # the everything round: rates, shares, balances and y/y growth rates revert; log levels and yields get the random walk
+    "GSCPI", "WAGE_SEPH", "WAGE_LFS_MICRO", "WAGE_LFS", "ULC_BUSINESS", "ULC_TOTAL", "IPPI", "POPULATION",
+    "LT_UNEMP_SHARE", "UNEMP_ON", "UNEMP_QC", "EMP_RATE_PRIME", "PARTICIPATION",
+    "BOS_LABOUR_SHORTAGE", "BOS_LABOUR_SHORTAGE_INTENSITY",
 })
 #: Candidates from the 2026-10-03 screen (reports/eda/2026-10-03_variable_search/ranking.md), top two tiers, with enough history.
 ADD_CANDIDATES: tuple[str, ...] = (

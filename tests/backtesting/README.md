@@ -189,12 +189,12 @@ otherwise (`None` logs nothing). `errors_to_csv` / `errors_from_csv` and
 
 `ideas/` holds one module per candidate idea: the variants it defines, how to
 run them and how to score them, so a notebook is a thin layer of calls and
-charts. Two engines and one configuration: `ideas/variable_search.py` is the
-bounded greedy search over variables (BVAR(4)); `ideas/bsvar_grid.py` runs
-the finalists in bsvars over activity measure, expectations, lag length and
-foreign-block treatment; both take the scored target, cache folder and
-horizons per variant. `ideas/final_search.py` configures them for CPI-trim
-and for total CPI, adds the rate-slot check, and is what
+charts. `ideas/variable_search.py` is the engine: the greedy search over
+variables in a BVAR(4), with the scored target, cache folder and horizons
+set per variant, parallel runs and per-variant error caches.
+`ideas/model_search.py` configures it for CPI-trim and for total CPI (every
+testable tracker series as a seventh variable, then pairs, then the pick),
+adds the estimator check against the bsvars prior, and is what
 [`notebooks/2026-10-03_model_search.ipynb`](../../notebooks/2026-10-03_model_search.ipynb)
 calls. The rules are fixed in `notebooks/2026-10-03_assumptions.md`.
 
