@@ -72,7 +72,7 @@ units, splices, no differencing of unit-root series). In addition:
   the baseline (1996Q2 sample, 73 folds) are not comparable in level.
   **(matters: the September file showed sample changes move every number)**
 - **Candidates** are the top two tiers of the 2026-10-03 EDA ranking
-  (`reports/eda/ranking.md`) with history to 1998 or earlier:
+  (`reports/eda/2026-10-03_variable_search/ranking.md`) with history to 1998 or earlier:
   integrated and extended-multivariate-filter output gaps (as swaps), new
   housing prices (y/y), EI beneficiaries (y/y), Consensus and bond-implied
   inflation expectations (levels), FAM-IO, US real GDP, labour force and

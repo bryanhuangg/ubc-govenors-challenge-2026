@@ -42,7 +42,7 @@ STATIONARY: frozenset[str] = frozenset({
     "CPI_TRIM", "OUTPUT_GAP", "UNEMP",
     "OUTPUT_GAP_INTEGRATED", "OUTPUT_GAP_EMF", "NHPI", "EI_BENEFICIARIES", "INFEXP_CONSENSUS", "INFEXP_BOND",
 })
-#: Candidates from the 2026-10-03 screen (reports/eda/ranking.md), top two tiers, with enough history.
+#: Candidates from the 2026-10-03 screen (reports/eda/2026-10-03_variable_search/ranking.md), top two tiers, with enough history.
 ADD_CANDIDATES: tuple[str, ...] = (
     "NHPI", "EI_BENEFICIARIES", "INFEXP_CONSENSUS", "INFEXP_BOND", "FAM_IO", "US_GDP", "LABOUR_FORCE", "EMP_MANUF",
 )
