@@ -119,7 +119,7 @@ def summarise(row: pd.Series, result: dict, outdir: Path, seconds: float) -> dic
         out[f"{key}_sign"] = econ.get(key, {}).get("check", "")
     out["red_flags"] = " | ".join(ver.get("red_flags", []))
     out["seconds"] = round(seconds, 1)
-    out["outdir"] = str(outdir.relative_to(REPO) if outdir.is_relative_to(REPO) else outdir)
+    out["outdir"] = (outdir.relative_to(REPO) if outdir.is_relative_to(REPO) else outdir).as_posix()
     return out
 
 
