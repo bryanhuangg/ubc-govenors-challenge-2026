@@ -183,6 +183,14 @@ the BVAR after 2020. Forecast with the seven-variable BVAR(4), using monthly GDP
 in the activity slot whenever the MPR gap is a quarter stale; tell the
 structural story with the bsvars pick (GDP growth, unemployment, CPI-trim,
 expectations, policy rate, USD/CAD; BCPI and US GDP exogenous; 2 lags).
+The headline re-run (`2026-10-03_headline_target.ipynb`, total CPI as the
+target, which is what the guidelines and the inflation target refer to) kept
+the structure and dropped the addition: expectations are neutral and CPI-trim
+hurts a headline model, so the September six is the headline model and
+headline is the easier target after 2020. bsvars cannot forecast three years
+out (confirmation ratios 1.5 to 10 over horizons 4 to 12). Plan: one BVAR(4)
+architecture, two fits, inflation column set to the series being forecast;
+headline carries the projection, trim the policy story.
 
 Also done: `backtesting.quick_run` (rolling backtest only, per-fold errors
 kept, scratch log by default) and the first idea module,

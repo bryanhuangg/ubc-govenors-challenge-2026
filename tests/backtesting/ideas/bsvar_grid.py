@@ -45,7 +45,7 @@ EXPECTATIONS = {"noexp": (), "exp": ("INFEXP_CONSENSUS",)}
 LAG_CHOICES = (2, 4)
 #: name -> (endogenous foreign series ordered first, exogenous series)
 FOREIGN = {"endo": (("BCPI",), ()), "exo": ((), ("BCPI",)), "exous": ((), ("BCPI", "US_GDP"))}
-STATIONARY = frozenset({"OUTPUT_GAP_INTEGRATED", "GDP_GROWTH", "UNEMP", "CPI_TRIM", "INFEXP_CONSENSUS"})
+STATIONARY = frozenset({"OUTPUT_GAP_INTEGRATED", "GDP_GROWTH", "UNEMP", "CPI_TRIM", "CPI_TOTAL", "INFEXP_CONSENSUS"})
 ALL_SERIES = ("CPI_TRIM", "UNEMP", "POLICY_RATE", "USDCAD", "BCPI", "US_GDP", "INFEXP_CONSENSUS", *ACTIVITY.values())
 REFERENCE = "gap_noexp_p4_endo"  #: the September six-variable SBVAR, gap swapped for the integrated one
 
@@ -61,10 +61,13 @@ class GridVariant:
     estimator: str  #: "bsvars" or "bvar"
     round: str = "grid"
     note: str = ""
+    target: str = TARGET
+    out: Path | None = None
+    horizons: tuple[int, ...] = HORIZONS
 
     @property
     def path(self) -> Path:
-        return OUT / f"{self.id}.csv"
+        return (self.out or OUT) / f"{self.id}.csv"
 
     @property
     def latest_quarter_series(self) -> str:
@@ -72,26 +75,33 @@ class GridVariant:
         return "OUTPUT_GAP_INTEGRATED" if "OUTPUT_GAP_INTEGRATED" in self.variables else "GDP_GROWTH" if "GDP_GROWTH" in self.variables else "monthly"
 
 
-def _order(activity: str, expectations: tuple[str, ...], foreign_endo: tuple[str, ...]) -> tuple[str, ...]:
+def _order(activity: str, expectations: tuple[str, ...], foreign_endo: tuple[str, ...],
+           inflation: tuple[str, ...] = ("CPI_TRIM",)) -> tuple[str, ...]:
     """Slow to fast: foreign prices, activity, labour, inflation, expectations, policy, exchange rate."""
-    return (*foreign_endo, activity, "UNEMP", "CPI_TRIM", *expectations, "POLICY_RATE", "USDCAD")
+    return (*foreign_endo, activity, "UNEMP", *inflation, *expectations, "POLICY_RATE", "USDCAD")
 
 
-def grid() -> list[GridVariant]:
-    out = []
+def grid(*, inflation: tuple[str, ...] = ("CPI_TRIM",), target: str = TARGET, out: Path | None = None,
+         horizons: tuple[int, ...] = HORIZONS) -> list[GridVariant]:
+    """``inflation`` is the inflation block in structural order; ``target`` the scored one."""
+    kw = dict(target=target, out=out, horizons=horizons)
+    out_ = []
     for (a, act), (e, exp), p, (f, (endo, exo)) in product(ACTIVITY.items(), EXPECTATIONS.items(), LAG_CHOICES, FOREIGN.items()):
-        out.append(GridVariant(f"{a}_{e}_p{p}_{f}", _order(act, exp, endo), exo, p, "bsvars",
-                               note=f"activity {act}, {'with' if exp else 'no'} expectations, {p} lags, foreign block {f}"))
-    return out
+        out_.append(GridVariant(f"{a}_{e}_p{p}_{f}", _order(act, exp, endo, inflation), exo, p, "bsvars",
+                                note=f"activity {act}, {'with' if exp else 'no'} expectations, {p} lags, foreign block {f}", **kw))
+    return out_
 
 
-def bvar_comparisons() -> list[GridVariant]:
+def bvar_comparisons(*, inflation: tuple[str, ...] = ("CPI_TRIM",), target: str = TARGET, out: Path | None = None,
+                     horizons: tuple[int, ...] = HORIZONS) -> list[GridVariant]:
     """The reduced-form BVAR(4) on the same sample: the search's baseline, its winner, and the winner with each gap-free activity measure."""
+    kw = dict(target=target, out=out, horizons=horizons)
+    exp = ("INFEXP_CONSENSUS",)
     return [
-        GridVariant("bvar_gap_noexp_p4", _order("OUTPUT_GAP_INTEGRATED", (), ("BCPI",)), (), 4, "bvar", "bvar", "BVAR(4), six variables"),
-        GridVariant("bvar_gap_exp_p4", _order("OUTPUT_GAP_INTEGRATED", ("INFEXP_CONSENSUS",), ("BCPI",)), (), 4, "bvar", "bvar", "BVAR(4), the search's winner"),
-        GridVariant("bvar_gdpq_exp_p4", _order("GDP_GROWTH", ("INFEXP_CONSENSUS",), ("BCPI",)), (), 4, "bvar", "bvar", "BVAR(4), winner with quarterly GDP growth in the activity slot"),
-        GridVariant("bvar_gdpm_exp_p4", _order("GDP_MONTHLY", ("INFEXP_CONSENSUS",), ("BCPI",)), (), 4, "bvar", "bvar", "BVAR(4), winner with monthly GDP in the activity slot"),
+        GridVariant("bvar_gap_noexp_p4", _order("OUTPUT_GAP_INTEGRATED", (), ("BCPI",), inflation), (), 4, "bvar", "bvar", "BVAR(4), six variables", **kw),
+        GridVariant("bvar_gap_exp_p4", _order("OUTPUT_GAP_INTEGRATED", exp, ("BCPI",), inflation), (), 4, "bvar", "bvar", "BVAR(4), the search's winner", **kw),
+        GridVariant("bvar_gdpq_exp_p4", _order("GDP_GROWTH", exp, ("BCPI",), inflation), (), 4, "bvar", "bvar", "BVAR(4), winner with quarterly GDP growth in the activity slot", **kw),
+        GridVariant("bvar_gdpm_exp_p4", _order("GDP_MONTHLY", exp, ("BCPI",), inflation), (), 4, "bvar", "bvar", "BVAR(4), winner with monthly GDP in the activity slot", **kw),
     ]
 
 
@@ -101,11 +111,13 @@ def common_panel(cache: dict | None = None) -> pd.DataFrame:
 
 def spec_for(v: GridVariant) -> ModelSpec:
     stationary = [s for s in v.variables if s in STATIONARY]
-    variables = (TARGET, *[s for s in v.variables if s != TARGET])
+    variables = (v.target, *[s for s in v.variables if s != v.target])
+    horizon = max(v.horizons)
     if v.estimator == "bvar":
         return ModelSpec(model_id=f"bvar_{v.id}", model_type=ModelType.BVAR, variables=variables, lags=v.lags,
-                         fit=bvar.make_fit(v.lags, stationary=stationary, draws=DRAWS, burn=BURN))
-    fit = bsvars.make_fit(v.lags, ordering=v.variables, stationary=stationary, exogenous=v.exogenous, draws=DRAWS, burn=BURN)
+                         fit=bvar.make_fit(v.lags, stationary=stationary, horizon=horizon, draws=DRAWS, burn=BURN))
+    fit = bsvars.make_fit(v.lags, ordering=v.variables, stationary=stationary, exogenous=v.exogenous,
+                          horizon=horizon, draws=DRAWS, burn=BURN)
     if v.exogenous:
         # ModelSpec allows an ordering only on SVAR/SBVAR and exogenous only on VARX; the fit
         # closure carries the structural ordering, so the spec is declared as a VARX.

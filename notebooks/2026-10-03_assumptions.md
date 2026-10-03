@@ -1,13 +1,14 @@
-# Assumptions behind the October 2026 variable search and the bsvars grid
+# Assumptions behind the October 2026 variable search, the bsvars grid and the headline re-run
 
-Covers the two notebooks below and nothing else. The September assumptions
+Covers the three notebooks below and nothing else. The September assumptions
 file still governs the three September notebooks; everything below that is
 not restated there is new.
 
 | Notebook | Question | Model | Sample | Folds |
 |---|---|---|---|---|
 | `2026-10-03_variable_search.ipynb` | Which tracker variables earn a slot in the forecasting model? | BVAR(4) | common sample, 1998Q1-2026Q1 | 66 |
-| `2026-10-03_bsvar_grid.ipynb` | In the structural estimator, which activity measure, lag length and foreign-block treatment, with or without expectations? | bsvars, plus two BVAR(4) comparisons | common sample, 1997Q1-2026Q1 | 70 |
+| `2026-10-03_bsvar_grid.ipynb` | In the structural estimator, which activity measure, lag length and foreign-block treatment, with or without expectations? | bsvars, plus four BVAR(4) comparisons | common sample, 1997Q1-2026Q1 | 70 |
+| `2026-10-03_headline_target.ipynb` | Do the same variables and settings win when total CPI is the scored target? | BVAR(4) search, then the bsvars grid | 1996Q2-2026Q1 (search), 1997Q1-2026Q1 (grid), horizons to 12 | 66 / 62 |
 
 ## The rule, fixed before the first run
 
@@ -198,6 +199,70 @@ comparisons on the same sample:
   confirmation folds when monthly GDP replaces it (BVAR 1.146 against 1.109)
   and improves horizons 1 to 3; quarterly GDP growth in the BVAR is best on
   selection (0.781) and worst on confirmation (1.333).
+
+## The headline-CPI re-run, fixed before its first run
+
+The search and the grid above scored CPI-trim because the September model
+was built as the Bank's reaction-function model and trim is what the Bank
+reads for underlying inflation. The participant guidelines ask for "CPI
+inflation" over three years, the inflation target is 2% on total CPI, and
+the MPR projection we will be compared with is a headline projection. So
+both exercises are re-run with **total CPI as the scored column**. The
+change of target is recorded here before the first run so it reads as a
+decision, not as a search for a better-looking number.
+
+Covered by `2026-10-03_headline_target.ipynb`.
+
+- **Target:** `CPI_TOTAL` (Valet `STATIC_TOTALCPICHANGE`, y/y %), first
+  column of every spec, zero own-lag prior mean like trim.
+- **Baseline:** the September six with total CPI in the inflation slot.
+  **CPI-trim becomes a candidate** like any other, added as a seventh
+  variable in round 1, so the search says whether underlying inflation
+  earns a slot in a headline model rather than assuming it.
+- **Candidates:** the search's list plus CPI-trim, minus EI beneficiaries,
+  which produced explosive paths under the zero own-lag prior in the trim
+  search and needs a different transform before it can be judged. Dropping
+  it moves the common sample to 1996Q2-2026Q1 (120 quarters).
+- **Horizons 1 to 12**, to cover the challenge's three-year projection. The
+  **scoring rule is unchanged** (mean ratio over horizons 4 to 8, selection
+  folds to 2019Q4, beat the baseline at every scoring horizon to advance,
+  confirm on the held-out folds) so the headline results are comparable
+  with the trim results. The mean over horizons 4 to 12 is reported beside
+  it, not used to choose. With 12-quarter outcomes the last origin is
+  2023Q1, so the confirmation set has 13 folds rather than 17.
+- **Grid:** the same 36 cells and four BVAR comparisons, scored on total
+  CPI. The inflation block of the structural ordering is trim then total if
+  `add_CPI_TRIM` passes the advancement test in round 1 (underlying
+  inflation first, the noisier headline responding to it within the
+  quarter), and total alone otherwise. Everything else as in the trim grid.
+  The grid's common sample is 1997Q1-2026Q1 because of monthly GDP.
+- **Reading rule.** The question is whether the same variables win under
+  both targets. If they do, the September choice of target cost nothing. If
+  they differ, the variables that help only headline (energy, the exchange
+  rate, the foreign block) are forecast variables and the ones that help
+  only trim are story variables, and the presentation should say which is
+  which.
+- **Comparison in percentage points is not meaningful** across targets:
+  headline is about twice as noisy as trim, so its errors in pp are about
+  double for any model. Only ratios to each series' own no-change forecast
+  are compared.
+
+## What the headline re-run showed mattered
+
+- **Structure carries over, the addition does not.** Under total CPI the
+  estimator ranking, the gap's robustness, the GDP-growth trap and the lag
+  result all repeat. Consensus expectations is neutral for headline (BVAR
+  0.831 / 0.912 with, 0.825 / 0.926 without) and CPI-trim hurts a headline
+  model as a seventh variable (0.859 / 1.055 against 0.821 / 0.919). No
+  search variant cleared both tests, so the September six is the headline
+  model.
+- **Headline beats no-change after 2020; trim did not.** BVAR confirmation
+  ratios 0.91 to 1.02 at horizons 4 to 8 and about 0.95 to 0.99 at 4 to 12.
+- **Three-year horizons sink bsvars.** Confirmation ratios over horizons 4
+  to 12 of 1.5 to 10 against 0.98 to 0.99 for the BVAR gap cells.
+- **Dropping BCPI no longer collapses on headline** (0.925 against 0.919),
+  because headline's own lags carry the energy price. It stays for the
+  structural story and the scenarios.
 
 ## Things assumed away
 

@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import os
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import pandas as pd
@@ -39,7 +39,7 @@ TARGET = "CPI_TRIM"
 BASELINE: tuple[str, ...] = ("CPI_TRIM", "BCPI", "OUTPUT_GAP", "UNEMP", "POLICY_RATE", "USDCAD")
 #: Own-lag prior mean of zero (rates, gaps, growth rates); everything else gets a random walk.
 STATIONARY: frozenset[str] = frozenset({
-    "CPI_TRIM", "OUTPUT_GAP", "UNEMP",
+    "CPI_TRIM", "CPI_TOTAL", "OUTPUT_GAP", "UNEMP",
     "OUTPUT_GAP_INTEGRATED", "OUTPUT_GAP_EMF", "NHPI", "EI_BENEFICIARIES", "INFEXP_CONSENSUS", "INFEXP_BOND",
 })
 #: Candidates from the 2026-10-03 screen (reports/eda/2026-10-03_variable_search/ranking.md), top two tiers, with enough history.
@@ -66,10 +66,13 @@ class Variant:
     variables: tuple[str, ...]
     round: str
     note: str = ""
+    target: str = TARGET  #: the scored column; the others are regressors
+    out: Path | None = None  #: cache folder (default OUT)
+    horizons: tuple[int, ...] = HORIZONS
 
     @property
     def path(self) -> Path:
-        return OUT / f"{self.id}.csv"
+        return (self.out or OUT) / f"{self.id}.csv"
 
 
 def _with(vars_: tuple[str, ...], add: str | None = None, drop: str | None = None,
@@ -84,34 +87,39 @@ def _with(vars_: tuple[str, ...], add: str | None = None, drop: str | None = Non
     return tuple(out)
 
 
-def round1() -> list[Variant]:
-    out = [Variant("baseline", BASELINE, "baseline", "the six-variable model as backtested in September")]
-    out += [Variant(f"drop_{v}", _with(BASELINE, drop=v), "drop-one", f"baseline without {v}")
-            for v in BASELINE if v != TARGET]
-    out += [Variant(f"swap_{g}", _with(BASELINE, swap=("OUTPUT_GAP", g)), "swap", f"{g} in the activity slot")
-            for g in GAP_SWAPS]
-    out += [Variant(f"add_{c}", _with(BASELINE, add=c), "add-one", f"baseline plus {c}") for c in ADD_CANDIDATES]
-    return out
+def round1(baseline: tuple[str, ...] = BASELINE, adds: tuple[str, ...] = ADD_CANDIDATES,
+           swaps: tuple[str, ...] = GAP_SWAPS, *, target: str = TARGET, out: Path | None = None,
+           horizons: tuple[int, ...] = HORIZONS, gap: str = "OUTPUT_GAP") -> list[Variant]:
+    """The baseline, drop-one, gap swaps and add-one variants for one target."""
+    kw = dict(target=target, out=out, horizons=horizons)
+    out_ = [Variant("baseline", baseline, "baseline", "the six-variable model as backtested in September", **kw)]
+    out_ += [Variant(f"drop_{v}", _with(baseline, drop=v), "drop-one", f"baseline without {v}", **kw)
+             for v in baseline if v != target]
+    out_ += [Variant(f"swap_{g}", _with(baseline, swap=(gap, g)), "swap", f"{g} in the activity slot", **kw)
+             for g in swaps if gap in baseline]
+    out_ += [Variant(f"add_{c}", _with(baseline, add=c), "add-one", f"baseline plus {c}", **kw) for c in adds]
+    return out_
 
 
-def round2(winners: list[Variant]) -> list[Variant]:
+def round2(winners: list[Variant], adds: tuple[str, ...] = ADD_CANDIDATES, swaps: tuple[str, ...] = GAP_SWAPS,
+           gap: str = "OUTPUT_GAP") -> list[Variant]:
     """Each winner plus one more candidate not already in it; duplicates by variable set dropped."""
     out, seen = [], set()
     for w in winners:
-        for c in ADD_CANDIDATES + GAP_SWAPS:
+        for c in adds + swaps:
             if c in w.variables:
                 continue
-            if c in GAP_SWAPS:
-                if "OUTPUT_GAP" not in w.variables:
+            if c in swaps:
+                if gap not in w.variables:
                     continue
-                vars_ = _with(w.variables, swap=("OUTPUT_GAP", c))
+                vars_ = _with(w.variables, swap=(gap, c))
             else:
                 vars_ = _with(w.variables, add=c)
             key = frozenset(vars_)
             if key in seen:
                 continue
             seen.add(key)
-            out.append(Variant(f"{w.id}+{c}", vars_, "add-two", f"{w.note}, then {c}"))
+            out.append(replace(w, id=f"{w.id}+{c}", variables=vars_, round="add-two", note=f"{w.note}, then {c}"))
     return out
 
 
@@ -123,8 +131,8 @@ def common_panel(cache: dict | None = None) -> pd.DataFrame:
 def spec_for(v: Variant) -> ModelSpec:
     stationary = [s for s in v.variables if s in STATIONARY]
     return ModelSpec(model_id=f"bvar_{v.id}_lags{LAGS}", model_type=ModelType.BVAR,
-                     variables=(TARGET, *[s for s in v.variables if s != TARGET]), lags=LAGS,
-                     fit=bvar.make_fit(LAGS, stationary=stationary, draws=DRAWS, burn=BURN))
+                     variables=(v.target, *[s for s in v.variables if s != v.target]), lags=LAGS,
+                     fit=bvar.make_fit(LAGS, stationary=stationary, horizon=max(v.horizons), draws=DRAWS, burn=BURN))
 
 
 def run_variant(v, df: pd.DataFrame, force: bool = False, spec_fn=None) -> Path:
@@ -134,7 +142,8 @@ def run_variant(v, df: pd.DataFrame, force: bool = False, spec_fn=None) -> Path:
     if v.path.exists() and not force:
         return v.path
     spec = (spec_fn or spec_for)(v)
-    qr = quick_run(spec, df[list(spec.all_series)], window=WINDOW, horizons=HORIZONS, log_path=None, verbose=False)
+    qr = quick_run(spec, df[list(spec.all_series)], window=WINDOW, horizons=getattr(v, "horizons", HORIZONS),
+                   log_path=None, verbose=False)
     print(f"- {v.id}: {qr.result.n_folds_fitted}/{qr.result.n_folds_attempted} folds", flush=True)
     return errors_to_csv(qr, v.path)
 
@@ -163,13 +172,18 @@ def score(v: Variant) -> dict:
     allf = ratio_from_errors(e, BENCH)
     n_sel = e[(e.source == "model") & (e.origin <= SELECT_END)].origin.nunique()
     n_con = e[(e.source == "model") & (e.origin > SELECT_END)].origin.nunique()
+    hs = sorted(int(h) for h in e["horizon"].unique())
     row = {"variant": v.id, "round": v.round, "n_vars": len(v.variables), "folds_select": n_sel, "folds_confirm": n_con,
            "select_mean_4_8": float(sel.loc[list(SCORE_HORIZONS)].mean()),
            "confirm_mean_4_8": float(con.loc[list(SCORE_HORIZONS)].mean()),
            "all_mean_4_8": float(allf.loc[list(SCORE_HORIZONS)].mean()),
            "all_mean_1_3": float(allf.loc[[1, 2, 3]].mean())}
-    row.update({f"sel_h{h}": float(sel.loc[h]) for h in HORIZONS})
-    row.update({f"con_h{h}": float(con.loc[h]) for h in HORIZONS})
+    if max(hs) >= 12:  # the challenge's three-year horizon, reported beside the pre-registered 4-8 score
+        long = [h for h in hs if 4 <= h <= 12]
+        row.update({"select_mean_4_12": float(sel.loc[long].mean()), "confirm_mean_4_12": float(con.loc[long].mean()),
+                    "all_mean_4_12": float(allf.loc[long].mean())})
+    row.update({f"sel_h{h}": float(sel.loc[h]) for h in hs})
+    row.update({f"con_h{h}": float(con.loc[h]) for h in hs})
     return row
 
 

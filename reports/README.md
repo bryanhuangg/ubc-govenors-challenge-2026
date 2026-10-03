@@ -15,6 +15,8 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   outputs carry the results.
 - `bsvar_grid/<cell>.csv` — the same for the bsvars grid
   (`backtesting.ideas.bsvar_grid`).
+- `headline_search/` and `headline_grid/` — the same two, scored on total
+  CPI (`backtesting.ideas.headline`).
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

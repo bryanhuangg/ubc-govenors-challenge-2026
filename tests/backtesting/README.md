@@ -196,6 +196,9 @@ its rule is fixed in `notebooks/2026-10-03_assumptions.md`. The second,
 `ideas/bsvar_grid.py`, runs the finalists in bsvars over activity measure,
 expectations, lag length and foreign-block treatment
 ([`notebooks/2026-10-03_bsvar_grid.ipynb`](../../notebooks/2026-10-03_bsvar_grid.ipynb)).
+Both take the scored target, cache folder and horizons per variant, and
+`ideas/headline.py` re-runs them with total CPI as the target
+([`notebooks/2026-10-03_headline_target.ipynb`](../../notebooks/2026-10-03_headline_target.ipynb)).
 
 ## 5. Benchmark models
 
