@@ -11,7 +11,7 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.
-- `eda/search/<date>/` — one batch of `python -m eda.screen_candidates`:
+- `eda/<date>_variable_search/` — one batch of `python -m eda.screen_candidates`:
   a folder per candidate in `tests/eda/candidates.csv` plus `ranking.csv`
   and `ranking.md`. The 2026-10-03 batch is committed (force-added, without
   figures) so the team can read it on GitHub.
