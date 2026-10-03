@@ -141,24 +141,49 @@ units, splices, no differencing of unit-root series). In addition:
   from the notebook. The grid's cells and its first-pick knife edge (a cell
   that failed confirmation by one thousandth) are in the git history.
 
-## What the runs showed mattered
+## Findings (3 October 2026, data as published that day)
 
-- **The confirmation split.** Under the trim target the best selection score
-  of all (the baseline without BCPI) was the worst on the confirmation folds;
-  the best confirmation scores (US GDP, house prices) were poor on selection.
-  Choosing on either set alone would have picked a different model.
-- **The prior.** The chosen seven variables forecast far worse after 2020
-  under the `bsvars` prior than under the Minnesota prior, and at three years
-  by multiples. The structure is the same; the prior is not.
-- **Target changes the addition, not the structure.** Consensus expectations
-  helped CPI-trim on both fold sets and are neutral for total CPI; CPI-trim
-  hurts a headline model as a seventh variable. Every baseline slot earns
-  its place under both targets, the policy rate most.
-- **Headline beats no-change after 2020; trim did not.** Energy is a
+Scores are RMSFE ratios to no-change, mean over horizons 4 to 8; group A
+sample 1998Q1-2026Q1, 49 selection folds and 13 confirmation folds.
+
+| Scored on | Model | Selection | Confirmation | Confirmation, h4-12 |
+|---|---|---|---|---|
+| CPI-trim | September six | 0.806 | 1.214 | 1.496 |
+| CPI-trim | Pick: + Consensus expectations, integrated gap in the activity slot | 0.766 | 1.118 | 1.296 |
+| CPI-trim | the seven under the bsvars prior | 0.862 | 1.940 | 3.024 |
+| Total CPI | September six | 0.805 | 0.919 | 0.965 |
+| Total CPI | Pick: + Ontario unemployment + BOS labour shortages | 0.755 | 0.900 | 0.936 |
+| Total CPI | the seven (six + expectations) under the bsvars prior | 0.773 | 1.296 | 1.818 |
+
+- **Of 37 testable series, one clears both fold sets per target.** Consensus
+  expectations for CPI-trim (every round-2 pair that clears both contains
+  it; the best swaps in the integrated gap). Ontario's unemployment rate for
+  total CPI (best pair adds the BOS labour-shortage share). Nothing else,
+  including every wage measure, both unit labour costs, producer prices,
+  population, GSCPI and the yields, helps on both fold sets for either
+  target. Group B adds nothing for trim; for total CPI, BOS shortage
+  intensity clears selection and ties the baseline on confirmation.
+- **The gains are small.** 5% / 8% for the trim pick before / after 2020;
+  6% / 2% for the headline pick. No Diebold-Mariano test would reject equal
+  accuracy on 13 folds.
+- **Every baseline variable earns its place.** Removing any worsens the
+  confirmation score under both targets; the policy rate most (trim
+  selection score above 1 without it). Removing BCPI improves the pre-2020
+  score under both targets and is the worst change for trim after 2020
+  (1.346): the clearest case for holding out the confirmation folds.
+- **The prior matters more than any variable.** The same seven variables
+  forecast far worse after 2020 under the bsvars prior than under the
+  Minnesota prior, and at three years by about a factor of two. The
+  structural model should be the Minnesota-prior fit with the recursive
+  ordering applied; bsvars is a cross-check on the shock responses.
+- **Headline beats no-change after 2020; trim does not.** Energy is a
   forecastable part of headline through commodity prices and the exchange
   rate.
-- **Prior own-lag means.** A y/y growth rate with one outlier regime (EI
-  beneficiaries in 2020) extrapolates under a zero own-lag prior mean.
+- **Recommended single specification:** the six plus Consensus expectations
+  with the integrated gap, four lags, Minnesota prior, recursive ordering
+  (BCPI, gap, unemployment, inflation, expectations, policy rate, USD/CAD),
+  with the inflation column set to the series being forecast. The headline
+  pick is the documented alternative.
 
 ## Things assumed away
 
