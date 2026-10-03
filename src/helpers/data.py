@@ -143,3 +143,60 @@ def valet_meta(series_id: str) -> dict:
         return r.json().get("seriesDetails", {})
     except Exception:
         return {}
+
+
+# ---------------------------------------------------------------------------
+# Sources with no API: downloaded once, cached as CSV under data/raw
+# ---------------------------------------------------------------------------
+
+GSCPI_URL = "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx"
+EIA_BRENT_URL = "https://www.eia.gov/dnav/pet/hist_xls/RBRTEm.xls"
+_BROWSER = {"User-Agent": "Mozilla/5.0"}
+
+
+def _external_series(name: str, download, cache: bool = True) -> pd.Series:
+    """Read ``data/raw/<name>.csv`` (columns date, value); download and cache it if missing."""
+    path = RAW / f"{name}.csv"
+    if cache and path.exists():
+        df = pd.read_csv(path, parse_dates=["date"])
+        return pd.Series(df["value"].values, index=pd.DatetimeIndex(df["date"]), name=name)
+    s = download().rename(name)
+    if cache:
+        RAW.mkdir(parents=True, exist_ok=True)
+        s.rename_axis("date").rename("value").to_csv(path)
+    return s
+
+
+def _month_start(s: pd.Series) -> pd.Series:
+    """Stamp a monthly series at the first of the month, like StatCan and Valet do."""
+    s = s.dropna()
+    s.index = pd.DatetimeIndex(s.index).to_period("M").to_timestamp()
+    return s[~s.index.duplicated(keep="last")].sort_index()
+
+
+def gscpi(cache: bool = True) -> pd.Series:
+    """NY Fed Global Supply Chain Pressure Index, monthly, in standard deviations from its mean.
+
+    Cached as ``data/raw/gscpi.csv``. Downloading needs ``xlrd``: the file is
+    Excel 97 format despite its .xlsx name.
+    """
+    def download() -> pd.Series:
+        r = requests.get(GSCPI_URL, headers=_BROWSER, timeout=60)
+        r.raise_for_status()
+        df = pd.read_excel(io.BytesIO(r.content), sheet_name="GSCPI Monthly Data", engine="xlrd")
+        df = df[["Date", "GSCPI"]].dropna()
+        return _month_start(pd.Series(pd.to_numeric(df["GSCPI"]).values, index=pd.to_datetime(df["Date"])))
+    return _external_series("gscpi", download, cache)
+
+
+def brent(cache: bool = True) -> pd.Series:
+    """EIA Europe Brent spot price, monthly average, US dollars per barrel.
+
+    Cached as ``data/raw/brent_monthly.csv``. Downloading needs ``xlrd``.
+    """
+    def download() -> pd.Series:
+        r = requests.get(EIA_BRENT_URL, headers=_BROWSER, timeout=60)
+        r.raise_for_status()
+        df = pd.read_excel(io.BytesIO(r.content), sheet_name="Data 1", skiprows=2, engine="xlrd")
+        return _month_start(pd.Series(pd.to_numeric(df.iloc[:, 1]).values, index=pd.to_datetime(df.iloc[:, 0])))
+    return _external_series("brent_monthly", download, cache)

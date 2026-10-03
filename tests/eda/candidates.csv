@@ -1,0 +1,52 @@
+panel_name,name,owner,purpose,tracker_status,category,source,source_id,units,agg,start,notes
+GSCPI,Global Supply Chain Pressure Index,Daniel,Model,Strong Candidate,Supply,data,gscpi,percent,,,NY Fed index in standard deviations from its mean; crosses zero so it is differenced not grown. Cached in data/raw/gscpi.csv.
+OUTPUT_GAP,Output gap: current MPR estimate,Luke,General,No,Growth,valet,INDINF_OUTGAPMPR_Q,percent,,,Latest vintage for every past quarter; already the baseline model's activity slot.
+OUTPUT_GAP_RT,Output gap: historical MPR estimate (real time),Luke,General,No,Growth,valet,INDINF_OUTGAPR_Q,percent,,,Starts 2011Q3; the only output-gap series free of revision.
+OUTPUT_GAP_INTEGRATED,Output gap: integrated framework,Luke,Model,Strong Candidate,Growth,valet,INDINF_OUTGAPI_Q,percent,,,
+OUTPUT_GAP_EMF,Output gap: extended multivariate filter,Luke,Model,Weak Candidate,Growth,valet,INDINF_OUTGAPM_Q,percent,,,
+FAM_IO,Foreign activity measure (FAM-IO),Luke,Presentation,No,Trade,valet,INDINF_FAM_WIOD_Q,index,,,Foreign demand for Canadian non-commodity exports; 2007 = 100.
+GRACE,Global real activity for Canadian exports (GRACE),Luke,Presentation,No,Trade,valet,INDINF_GRACE_Q,index,,,2007 = 100.
+GOC_2Y,GoC benchmark bond yield 2-year,Luke,General,No,Interest Rate,valet,BD.CDN.2YR.DQ.YLD,percent,monthly_mean,,Daily from 2001.
+GOC_5Y,GoC benchmark bond yield 5-year,Luke,General,No,Interest Rate,valet,BD.CDN.5YR.DQ.YLD,percent,monthly_mean,,Daily from 2001.
+GOC_10Y,GoC benchmark bond yield 10-year,Luke,Model,Weak Candidate,Interest Rate,valet,BD.CDN.10YR.DQ.YLD,percent,monthly_mean,,Daily from 2001; already tested as the rate-slot swap.
+GOC_LONG,GoC benchmark bond yield long-term,Luke,General,No,Interest Rate,valet,BD.CDN.LONG.DQ.YLD,percent,monthly_mean,,Daily from 2001.
+MKT_1Y3Y,Marketable bond average yield 1 to 3 years,Luke,General,No,Interest Rate,valet,CDN.AVG.1YTO3Y.AVG,percent,monthly_mean,,Daily from 2001.
+MKT_10Y_PLUS,Marketable bond average yield over 10 years,Luke,Model,Strong Candidate,Interest Rate,valet,CDN.AVG.OVER.10.AVG,percent,monthly_mean,,Daily from 2001.
+NHPI,New housing price index,Luke,General,,Housing,statcan,v111955442,index,,,"Total (house and land), Canada, monthly from 1981."
+CONDO_PRICE,New condominium apartment price index,Luke,General,,Housing,statcan,v1353834718,index,,,Nine-CMA composite; quarterly from 2017Q1 only.
+IPPI,Industrial product price index,Luke,General,,Production,statcan,v1230995983,index,,,Total IPPI; the StatCan source behind the two OECD producer-price rows on FRED.
+PPI_TOTAL_MFG,Producer price index: total manufacturing (growth),Luke,General,,Production,fred,CANPIEAMP01GPQ,percent,,,OECD series on FRED; already a quarterly growth rate in percent.
+PPI_DOMESTIC_MFG,Producer price index: domestic manufacturing,Luke,General,,Production,fred,CANPPDMMINMEI,index,,,OECD series on FRED; monthly index.
+UNEMP,Unemployment rate,"Irissie, Yash",Model,,Labor,statcan,v2062815,percent,,,"15 and over, seasonally adjusted; already in the baseline model."
+UNEMP_ON,Unemployment rate: Ontario,Yash,General,,Labor,statcan,v2063949,percent,,,Seasonally adjusted.
+UNEMP_QC,Unemployment rate: Quebec,Yash,General,,Labor,statcan,v2063760,percent,,,Seasonally adjusted.
+USDCAD,USD/CAD exchange rate,Irissie,Model,,Exchange Rate,panel,USDCAD,price,,,StatCan monthly average to 2017 then Valet (the panel's splice); already in the baseline model.
+CEER,Canadian effective exchange rate (nominal),model,Model,,Exchange Rate,valet,CEER_BROADNM,index,,,Not in the tracker; the fx-slot alternative already backtested.
+BRENT,Brent crude oil price,"Irissie, Yash",Model,,Oil,data,brent,price,,,EIA monthly average in USD; cached in data/raw/brent_monthly.csv.
+BCPI_ENERGY,BCPI energy sub-index,Yash,Model,,Oil,valet,M.ENER,index,,,The oil-price option already tested as the commodity-slot swap.
+BCPI,Bank of Canada commodity price index (total),model,Model,,Oil,valet,M.BCPI,index,,,Not in the tracker; the baseline commodity slot screened for comparison.
+US_GDP,US real GDP,Yash,General,,Growth,fred,GDPC1,level,,,Quarterly chained-dollar level; the screener takes its growth rate. The US output-gap version needs GDPPOT and is not built yet.
+GDP_GROWTH,Real GDP (chained dollars),Yash,Model,,Growth,statcan,v62305752,level,,,Quarterly level; the screener takes its growth rate. Already tested as the activity-slot swap.
+WAGE_LFS,Average hourly wage (LFS),Irissie,Presentation,,Labor,statcan,v2132579,price,,,"All employees, all industries, not seasonally adjusted; the screener takes y/y growth."
+WAGE_SEPH,SEPH average weekly earnings growth,Yash,General,,Labor,valet,INDINF_SEPHWC_M,percent,,,Bank's wage-common input; already y/y %.
+WAGE_LFS_MICRO,LFS-Micro wage growth,Yash,General,,Labor,valet,INDINF_LFSMICRO_M,percent,,,Bank's composition-adjusted LFS wage measure; already y/y %.
+WAGE_COMMON,Wage-common,Yash,General,,Labor,valet,INDINF_WC_Q,percent,,,Bank's common component of four wage measures; last observation 2024Q3.
+ULC_BUSINESS,Unit labour cost: business sector,Yash,General,,Labor,statcan,v1409159,index,,,Quarterly index; the screener takes its growth rate.
+ULC_TOTAL,Unit labour cost: total economy growth,Yash,General,,Labor,valet,INDINF_ULCTE_Q,percent,,,Labour income over GDP at market prices; already y/y %.
+EMP_RATE_PRIME,Employment rate: 25 to 54,Yash,General,,Labor,statcan,v2062952,percent,,,Seasonally adjusted.
+PARTICIPATION,Participation rate,Yash,General,,Labor,statcan,v2062816,percent,,,"15 and over, seasonally adjusted."
+LABOUR_FORCE,Labour force (level),Yash,General,,Labor,statcan,v2062810,level,,,Seasonally adjusted thousands; the screener takes its growth rate.
+POPULATION,Population (quarterly),Yash,General,,Labor,statcan,v1,level,,,Quarterly estimate; the screener takes its growth rate.
+JOB_VACANCIES,Job vacancies,Yash,General,,Labor,statcan,v1481212145,level,,,Monthly seasonally adjusted from 2015; thin history.
+JOB_VACANCY_RATE,Job vacancy rate,Yash,General,,Labor,statcan,v1481212147,percent,,,Monthly seasonally adjusted from 2015; thin history.
+UNEMP_PER_VACANCY,Unemployed per vacancy,Yash,General,,Labor,unavailable,derived,,,,Must be built from unemployment (v2062814) over vacancies (v1481212145); not screened yet.
+LT_UNEMP_SHARE,Share unemployed 27 weeks or more,Yash,General,,Labor,statcan,v1078668606,percent,,,Seasonally adjusted.
+EI_BENEFICIARIES,EI regular beneficiaries,Yash,General,,Labor,statcan,v64549350,level,,,Seasonally adjusted persons from 1997; the screener takes its growth rate.
+EMP_MANUF,Manufacturing employment,Yash,General,,Labor,statcan,v2057609,level,,,Seasonally adjusted thousands; the screener takes its growth rate.
+BOS_LABOUR_SHORTAGE,BOS labour shortages (% of firms),Yash,General,,Labor,valet,INDINF_SLSALLSEC_Q,percent,,,Quarterly from 1997Q3.
+BOS_LABOUR_SHORTAGE_INTENSITY,BOS intensity of labour shortages (balance),Yash,General,,Labor,valet,INDINF_BOS_LSI_Q,percent,,,Quarterly from 2001.
+BOS_HIRING,BOS future employment (double-weighted balance),Yash,General,,Labor,valet,BOS_EMPLOYMENT_MAGNITUDE,percent,,,Valet only has this from 2017; the long national balance is on the BOS data page not Valet.
+LMI,Bank of Canada labour market indicator,extra,General,,Labor,valet,INDINF_LMI_Q,percent,,,Not in the tracker; the Bank's composite of eight labour measures from 2003.
+INFEXP_BOND,Inflation expectations implicit in bond spread,extra,General,,Expectations,valet,INDINF_INFEXP_BOND_Q,percent,,,Not in the tracker; the September assumptions file lists expectations as assumed away.
+INFEXP_CONSENSUS,Consensus CPI forecast 2 to 3 years,extra,General,,Expectations,valet,INDINF_EXPECTTWOTHREE_Q,percent,,,Not in the tracker; same reason.
+CPI_TARGET,Bank of Canada CPI,Daniel,Model,Strong Candidate,Inflation,target,cpi,,,,The forecast target itself (targets cpi and cpi_trim); nothing to screen.

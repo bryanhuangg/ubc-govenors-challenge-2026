@@ -15,6 +15,7 @@ warning when the key is absent; every Canadian target works without a key.
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -83,6 +84,11 @@ def _fred_series(series_id: str) -> Callable[[], pd.Series]:
     return _fetch
 
 
+def fred(series_id: str) -> pd.Series:
+    """Fetch one FRED series as a dated Series. Needs ``FRED_API_KEY`` in the environment."""
+    return _fred_series(series_id)()
+
+
 def _to_float(v):
     try:
         return float(v)
@@ -91,8 +97,17 @@ def _to_float(v):
 
 
 def fred_key() -> str | None:
-    """Return the FRED API key from the environment, or None if unset."""
-    return os.environ.get("FRED_API_KEY") or None
+    """Return the FRED API key from the environment or a ``.env`` at the repo root, or None."""
+    key = os.environ.get("FRED_API_KEY")
+    if key:
+        return key
+    env = Path(__file__).resolve().parents[2] / ".env"
+    if env.exists():
+        for line in env.read_text(encoding="utf-8").splitlines():
+            k, _, v = line.partition("=")
+            if k.strip() == "FRED_API_KEY" and v.strip():
+                return v.strip().strip("'\"")
+    return None
 
 
 # ---------------------------------------------------------------------------
