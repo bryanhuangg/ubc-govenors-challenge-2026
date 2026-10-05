@@ -88,6 +88,13 @@ SERIES: dict[str, SeriesDef] = {
                   units="percent", notes="Already a y/y rate. The Bank's preferred core measure."),
         SeriesDef("CPI_TOTAL", "Total CPI inflation, y/y %", "Valet STATIC_TOTALCPICHANGE", _valet("STATIC_TOTALCPICHANGE"),
                   units="percent", notes="Already a y/y rate. For oil-price risk scenarios."),
+        # inflation expectations
+        SeriesDef("INFEXP_CONSENSUS", "Consensus CPI inflation forecast, 2 to 3 years ahead, %", "Valet INDINF_EXPECTTWOTHREE_Q",
+                  _valet("INDINF_EXPECTTWOTHREE_Q"), agg="last", units="percent",
+                  notes="Quarterly, 1993 onward. Rounded to 0.1 and almost flat at 2.0."),
+        SeriesDef("INFEXP_BOND", "Inflation expectations implicit in the nominal-RRB bond spread, %", "Valet INDINF_INFEXP_BOND_Q",
+                  _valet("INDINF_INFEXP_BOND_Q"), agg="last", units="percent",
+                  notes="Quarterly, 1991Q4 onward. Moves far more than the consensus (1.0 to 4.6)."),
         # labour
         SeriesDef("UNEMP", "Unemployment rate, SA, %", "StatCan v2062815", _statcan("v2062815"),
                   units="percent", notes="Monthly, 1976 onward."),
