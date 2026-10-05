@@ -15,8 +15,10 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   length, forecasts, impulse responses and the comparison against the MPR.
 - `covid_dummies/` — `notebooks/2026-10-05_sbvar_covid_dummies.ipynb`: the same outputs, with
   and without pulse dummies for 2020Q2 and 2020Q3.
-- `final_model/` — `notebooks/2026-10-05_sbvar_final_model.ipynb`: the final model (BCPI as a
-  growth rate) against the BCPI-level version, same outputs.
+- `final_model/` — `notebooks/2026-10-06_sbvar_final_model.ipynb`: the forecast, impulse
+  responses, per-fold backtest errors and the comparison against the MPR for the final model.
+- `bcpi_growth/` — `notebooks/2026-10-05_sbvar_bcpi_growth.ipynb`: BCPI growth against BCPI
+  in levels.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

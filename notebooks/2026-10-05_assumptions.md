@@ -1,22 +1,21 @@
 # Assumptions behind the October 2026 SBVAR notebooks
 
-Covers the four notebooks below. Everything not listed here is as in
-`2026-09-26_assumptions.md` (latest vintages, quarterly averages, the two
-splices, bsvars with its hierarchical Minnesota prior, in-window
-standardisation, posterior-median forecasts, fixed seeds, the 40-quarter
-walk-forward). This file records only what differs.
+Covers the final model and the four notebooks that support its choices.
+Everything not listed here is as in `2026-09-26_assumptions.md` (latest
+vintages, quarterly averages, the two splices, bsvars with its hierarchical
+Minnesota prior, in-window standardisation, posterior-median forecasts, fixed
+seeds, the 40-quarter walk-forward). This file records only what differs.
 
-| Notebook | Question | Sample | Folds |
+| Notebook | Role | Sample | Folds |
 |---|---|---|---|
-| `2026-10-05_sbvar_final_model.ipynb` | The final model against BCPI growth at four lags and the BCPI-level model at four lags | 1996Q2-2026Q2 | 74 |
-| `2026-10-05_sbvar_ordering_ablation.ipynb` | Order 1 vs order 2, and order 1 with consensus inflation expectations | 1996Q2-2026Q2 | 74 |
-| `2026-10-05_sbvar_lag_ablation.ipynb` | The final model at 1, 2, 3, 4, 6 and 8 lags | 1996Q2-2026Q2 | 74 |
-| `2026-10-05_sbvar_covid_dummies.ipynb` | The final model with and without pulse dummies for 2020Q2 and 2020Q3 | 1996Q2-2026Q2 | 74 |
+| `2026-10-06_sbvar_final_model.ipynb` | **The model**: forecast, shock responses, accuracy against no-change, AR(4) and the Bank | 1996Q2-2026Q2 | 74 |
+| `2026-10-05_sbvar_bcpi_growth.ipynb` | Supports BCPI as a growth rate (against BCPI growth at four lags and BCPI in levels) | 1996Q2-2026Q2 | 74 |
+| `2026-10-05_sbvar_ordering_ablation.ipynb` | Supports order 2 and leaving expectations out | 1996Q2-2026Q2 | 74 |
+| `2026-10-05_sbvar_lag_ablation.ipynb` | Supports eight lags (1, 2, 3, 4, 6, 8) | 1996Q2-2026Q2 | 74 |
+| `2026-10-05_sbvar_covid_dummies.ipynb` | Supports keeping 2020 in the sample | 1996Q2-2026Q2 | 74 |
 
-All four use bsvars and the final model's specification unless the notebook
-varies it. The three ablations were first run on BCPI in levels at four lags
-and re-run on the final model the same day; the first versions are in the git
-history and their findings are summarised at the end.
+The supporting notebooks vary one choice of the final model and hold the rest
+fixed, except `bcpi_growth`, which also shows the four-lag versions.
 
 ## The final model
 
@@ -67,6 +66,11 @@ history and their findings are summarised at the end.
   the current quarter's CPI, so the current-quarter row favours it.
   Latest-vintage CPI is the outturn. 25 pairs from 2023-26, overlapping, so no
   test is run.
+- **No-change means the latest observation.** The final model's notebook
+  runs its own walk-forward on the backtester's windows and scores against a
+  true no-change forecast, with the backtester's Diebold-Mariano test. The
+  supporting notebooks use the framework's benchmark, so their ratios only
+  rank variants against each other.
 - **The framework's no-change benchmark is too easy near term.**
   `random_walk_seasonal` forecasts each quarter with the value four quarters
   earlier, so one to three quarters ahead it uses data from before the
@@ -80,6 +84,10 @@ history and their findings are summarised at the end.
   seasonal benchmark. **(matters)**
 
 ## Findings, final model
+
+From the `bcpi_growth` notebook; the final model's own notebook adds the
+accuracy against true no-change.
+
 
 - **Path.** CPI total 3.1% in 2026Q3 falling to 2.6% from 2027Q4 (BCPI-level
   model: 4.9%); the July MPR path sits inside the 68% band. Policy rate flat
