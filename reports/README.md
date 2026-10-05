@@ -8,7 +8,7 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
 - `sbvar/results_log.csv` — the lag-ablation rows from `notebooks/2026-09-24_sbvar.ipynb`.
 - `ablation/results_log.csv` — the model-by-lag rows from `notebooks/2026-09-24_model_ablation.ipynb`.
 - `alternatives/results_log.csv` — the variable-swap rows from `notebooks/2026-09-26_variable_ablation.ipynb`.
-- `final_ablation/` — `notebooks/2026-10-05_sbvar_final_ablation.ipynb`: the
+- `ordering_ablation/` — `notebooks/2026-10-05_sbvar_ordering_ablation.ipynb`: the
   ordering-by-expectations backtest rows in `results_log.csv`, plus the
   impulse-response summary, forecasts and figures.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or

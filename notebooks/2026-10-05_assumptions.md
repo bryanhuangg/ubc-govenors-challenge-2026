@@ -1,6 +1,6 @@
 # Assumptions behind the October 2026 final SBVAR ablation
 
-Covers `2026-10-05_sbvar_final_ablation.ipynb` only. Everything not listed
+Covers `2026-10-05_sbvar_ordering_ablation.ipynb` only. Everything not listed
 here is as in `2026-09-26_assumptions.md` (latest vintages, quarterly
 averages, the two splices, bsvars with its hierarchical Minnesota prior,
 in-window standardisation, posterior-median forecasts, fixed seeds, the
@@ -8,7 +8,7 @@ in-window standardisation, posterior-median forecasts, fixed seeds, the
 
 | Notebook | Question | Model | Sample | Folds |
 |---|---|---|---|---|
-| `2026-10-05_sbvar_final_ablation.ipynb` | Order 1 vs order 2, and order 1 with consensus inflation expectations added | bsvars, 4 lags | 1996Q2-2026Q2 | 74 |
+| `2026-10-05_sbvar_ordering_ablation.ipynb` | Order 1 vs order 2, and order 1 with consensus inflation expectations added | bsvars, 4 lags | 1996Q2-2026Q2 | 74 |
 
 ## What changed from September
 
