@@ -13,6 +13,8 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   impulse-response summary, forecasts and figures.
 - `lag_ablation/` — `notebooks/2026-10-05_sbvar_lag_ablation.ipynb`: backtest rows by lag
   length, forecasts, impulse responses and the comparison against the MPR.
+- `covid_dummies/` — `notebooks/2026-10-05_sbvar_covid_dummies.ipynb`: the same outputs, with
+  and without pulse dummies for 2020Q2 and 2020Q3.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

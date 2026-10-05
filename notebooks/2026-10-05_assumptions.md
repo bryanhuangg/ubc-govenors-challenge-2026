@@ -1,6 +1,7 @@
 # Assumptions behind the October 2026 SBVAR ablations
 
-Covers `2026-10-05_sbvar_ordering_ablation.ipynb` and `2026-10-05_sbvar_lag_ablation.ipynb`. Everything not listed
+Covers `2026-10-05_sbvar_ordering_ablation.ipynb`, `2026-10-05_sbvar_lag_ablation.ipynb` and
+`2026-10-05_sbvar_covid_dummies.ipynb`. Everything not listed
 here is as in `2026-09-26_assumptions.md` (latest vintages, quarterly
 averages, the two splices, bsvars with its hierarchical Minnesota prior,
 in-window standardisation, posterior-median forecasts, fixed seeds, the
@@ -10,6 +11,7 @@ in-window standardisation, posterior-median forecasts, fixed seeds, the
 |---|---|---|---|---|
 | `2026-10-05_sbvar_ordering_ablation.ipynb` | Order 1 vs order 2, and order 1 with consensus inflation expectations added | bsvars, 4 lags | 1996Q2-2026Q2 | 74 |
 | `2026-10-05_sbvar_lag_ablation.ipynb` | Order 2 at 1, 2, 3, 4, 6 and 8 lags: forecast path, shock responses, backtest, and against the MPR | bsvars | 1996Q2-2026Q2 | 74 |
+| `2026-10-05_sbvar_covid_dummies.ipynb` | Order 2, 4 lags, with and without pulse dummies for 2020Q2 and 2020Q3 | bsvars | 1996Q2-2026Q2 | 74 |
 
 ## What changed from September
 
@@ -102,3 +104,32 @@ the lag length changes. Two additions:
   Four lags does not minimise RMSE on this model.
 - **Against the Bank** six and eight lags halve the gap from 3 quarters out,
   but the Bank is better at every horizon.
+
+## The pandemic dummies
+
+- **Which quarters.** 2020Q2 and 2020Q3 only, chosen on the data before any
+  result was seen: real GDP growth of -37% and +42% annualised, more than 15
+  standard deviations from its spread outside 2020 (2.5 pp), with
+  unemployment jumping to 13.5%. 2020Q1 (-7.6%) and 2020Q4 (+7.7%) are within
+  about three and stay in. Not tested: other sets of quarters.
+- **How.** One pulse dummy per quarter, passed to bsvars as an exogenous
+  variable (`bsvars.fit(..., dummies=...)`) and set to zero in the forecast.
+  The dummies get bsvars' default prior for exogenous terms; they are not
+  standardised. A dummy outside the window, or among its first `lags` rows,
+  is dropped. Lenza and Primiceri (2022) instead scale the residual variance
+  in the pandemic quarters; dummies are the simpler version of the same idea
+  and were not compared with it.
+- **Where it bites.** Only windows containing 2020Q2: 16 of the 74 backtest
+  folds, every one of the 12 MPR comparisons, and the full-sample fit.
+
+### Findings
+
+- **Not adopted.** The dummies bring the 2028Q4 forecast to 2.0% (4.2%
+  without) but move the next five quarters further from the Bank, and make
+  the backtest 3-22% worse from four quarters out (5.18 against 4.23 pp at
+  eight), driven by the 16 folds that forecast the 2021-23 surge.
+  **(matters)**
+- **The story is robust to them.** +100 bp lowers CPI total 0.55 pp at peak
+  (0.47 without); the CAD strengthens 3.8% on impact (3.9%).
+- **Against the Bank** they help only five or more quarters out (1.37 against
+  1.62 pp); the Bank stays better at every horizon.

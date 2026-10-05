@@ -2,7 +2,7 @@
 # optionally impulse responses) to CSV. Called by bsvars.py; not meant to be
 # run by hand, but you can:
 #
-#   Rscript bsvars_fit.R <panel.csv> <out_dir> <p> <S> <burn> <horizon> <irf_horizon> <seed> <stationary> <standardize> <shrink> <hyper_s_AA>
+#   Rscript bsvars_fit.R <panel.csv> <out_dir> <p> <S> <burn> <horizon> <irf_horizon> <seed> <stationary> <standardize> <shrink> <hyper_s_AA> <dummy_rows>
 #
 # panel.csv      one column per variable in structural order (first = ordered
 #                first, lower-triangular identification), no date column
@@ -19,19 +19,22 @@
 # hyper_s_AA     scale of the third-level hyperprior on the overall shrinkage of the
 #                autoregressive coefficients; bsvars default 10, smaller = tighter
 # irf_horizon    0 skips the impulse responses
+# dummy_rows     comma-separated 1-based rows of panel.csv that each get a pulse
+#                dummy (an exogenous 0/1 column, zero in the forecast), or "none"
 #
 # Writes forecast.csv (variable, horizon, mean, median, q05, q16, q84, q95)
 # and, if asked, irf.csv (variable, shock, horizon, median, q16, q84), all in
 # data units.
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 12) stop("expected 12 arguments, got ", length(args))
+if (length(args) != 13) stop("expected 13 arguments, got ", length(args))
 panel_csv <- args[1]; out_dir <- args[2]
 p <- as.integer(args[3]); S <- as.integer(args[4]); burn <- as.integer(args[5])
 horizon <- as.integer(args[6]); irf_horizon <- as.integer(args[7]); seed <- as.integer(args[8])
 stationary <- as.logical(as.integer(strsplit(args[9], ",")[[1]]))
 standardize <- as.integer(args[10]) == 1L
 shrink <- as.numeric(args[11]); hyper_s_AA <- as.numeric(args[12])
+dummy_rows <- if (args[13] == "none") integer(0) else as.integer(strsplit(args[13], ",")[[1]])
 
 suppressMessages(library(bsvars))
 y <- as.matrix(read.csv(panel_csv, check.names = FALSE))
@@ -41,9 +44,14 @@ if (length(stationary) != N) stop("stationary flags do not match the number of c
 mu <- if (standardize) colMeans(y) else rep(0, N)
 sdv <- if (standardize) apply(y, 2, sd) else rep(1, N)
 z <- sweep(sweep(y, 2, mu, "-"), 2, sdv, "/")
+exog <- NULL
+if (length(dummy_rows) > 0) {
+  exog <- matrix(0, nrow(y), length(dummy_rows))
+  exog[cbind(dummy_rows, seq_along(dummy_rows))] <- 1
+}
 
 set.seed(seed)
-spec <- specify_bsvar$new(data = z, p = p, stationary = stationary)
+spec <- specify_bsvar$new(data = z, p = p, stationary = stationary, exogenous = exog)
 if (shrink != 1) spec$prior$A_V_inv <- spec$prior$A_V_inv * shrink
 if (hyper_s_AA != 10) spec$prior$hyper_s_AA <- hyper_s_AA
 post <- estimate(spec, S = burn, show_progress = FALSE)
@@ -53,7 +61,8 @@ q <- function(x) c(mean = mean(x), median = median(x), q05 = quantile(x, .05, na
                    q16 = quantile(x, .16, names = FALSE), q84 = quantile(x, .84, names = FALSE),
                    q95 = quantile(x, .95, names = FALSE))
 
-fc <- forecast(post, horizon = horizon)$forecasts  # N x horizon x S, standardised units
+exog_fc <- if (is.null(exog)) NULL else matrix(0, horizon, ncol(exog))
+fc <- forecast(post, horizon = horizon, exogenous_forecast = exog_fc)$forecasts  # N x horizon x S, standardised units
 rows <- list()
 for (i in seq_len(N)) for (h in seq_len(horizon))
   rows[[length(rows) + 1]] <- data.frame(variable = vars[i], horizon = h, t(q(fc[i, h, ] * sdv[i] + mu[i])))
