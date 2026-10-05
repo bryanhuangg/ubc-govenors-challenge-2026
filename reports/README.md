@@ -11,6 +11,8 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
 - `ordering_ablation/` — `notebooks/2026-10-05_sbvar_ordering_ablation.ipynb`: the
   ordering-by-expectations backtest rows in `results_log.csv`, plus the
   impulse-response summary, forecasts and figures.
+- `lag_ablation/` — `notebooks/2026-10-05_sbvar_lag_ablation.ipynb`: backtest rows by lag
+  length, forecasts, impulse responses and the comparison against the MPR.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

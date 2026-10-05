@@ -1,6 +1,6 @@
-# Assumptions behind the October 2026 final SBVAR ablation
+# Assumptions behind the October 2026 SBVAR ablations
 
-Covers `2026-10-05_sbvar_ordering_ablation.ipynb` only. Everything not listed
+Covers `2026-10-05_sbvar_ordering_ablation.ipynb` and `2026-10-05_sbvar_lag_ablation.ipynb`. Everything not listed
 here is as in `2026-09-26_assumptions.md` (latest vintages, quarterly
 averages, the two splices, bsvars with its hierarchical Minnesota prior,
 in-window standardisation, posterior-median forecasts, fixed seeds, the
@@ -9,6 +9,7 @@ in-window standardisation, posterior-median forecasts, fixed seeds, the
 | Notebook | Question | Model | Sample | Folds |
 |---|---|---|---|---|
 | `2026-10-05_sbvar_ordering_ablation.ipynb` | Order 1 vs order 2, and order 1 with consensus inflation expectations added | bsvars, 4 lags | 1996Q2-2026Q2 | 74 |
+| `2026-10-05_sbvar_lag_ablation.ipynb` | Order 2 at 1, 2, 3, 4, 6 and 8 lags: forecast path, shock responses, backtest, and against the MPR | bsvars | 1996Q2-2026Q2 | 74 |
 
 ## What changed from September
 
@@ -68,3 +69,36 @@ in-window standardisation, posterior-median forecasts, fixed seeds, the
   0.02, except the consensus variant at 3 quarters, 0.12). The no-change
   benchmark is the seasonal random walk, which flatters every model at 1
   quarter.
+
+## The lag ablation
+
+Same model as the ordering notebook's pick (order 2, no expectations); only
+the lag length changes. Two additions:
+
+- **The July 2026 MPR path** (Valet `MPR_2026M07_SQP_CAN_CPI_YOY`) is drawn
+  next to each forecast. It is the Bank's projection, conditioned on its own
+  policy path and judgment; ours is unconditional.
+- **Comparison against the Bank at its own dates.** For each of the 12 MPRs
+  since July 2023 with a quarterly CPI table (April 2025 has none), each lag
+  length is refitted on the 40 quarters up to the last complete quarter
+  before publication. Both are scored on the quarters the Bank projected that
+  have since been observed. The Bank publishes mid-quarter with one or two
+  months of the current quarter's CPI, so the current-quarter row favours it.
+  Latest-vintage CPI is used as the outturn; CPI is barely revised. 25 pairs
+  from 2023-26, overlapping, so no test is run.
+
+### Findings
+
+- **No lag length gives a moderate path.** All start at 3.3-3.5% in 2026Q3
+  (Bank 2.5%) and peak at 4.1-5.0%. The gap is in the starting point and the
+  missing anchor, not the dynamics. Four lags is the most extreme path; six
+  and eight end 2028 at 3.4% and 3.0%. **(matters)**
+- **The story is robust to the lag length.** For 2 to 8 lags a +100 bp shock
+  lowers CPI total 0.41-0.49 pp at peak and strengthens the CAD 3.1-5.9% on
+  impact. One lag gives 0.25 pp and 2.2%.
+- **Near versus far horizons.** 1 to 4 lags tie at 1 to 3 quarters and all
+  beat no-change significantly; 6 and 8 lags are 7-12% worse there. From 6
+  quarters out 8 lags is best and 4 lags worst (2.50 against 4.23 pp at 8).
+  Four lags does not minimise RMSE on this model.
+- **Against the Bank** six and eight lags halve the gap from 3 quarters out,
+  but the Bank is better at every horizon.
