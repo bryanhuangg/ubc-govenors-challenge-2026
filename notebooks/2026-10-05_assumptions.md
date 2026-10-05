@@ -135,41 +135,44 @@ the lag length changes. Two additions:
 - **Against the Bank** they help only five or more quarters out (1.37 against
   1.62 pp); the Bank stays better at every horizon.
 
-## The final model: BCPI as a growth rate
+## The final model: BCPI as a growth rate, eight lags
 
 - **The change.** BCPI enters as `BCPI_GROWTH`, the annualised
   quarter-on-quarter percent change of its quarterly average (the `saar`
-  transform, as for GDP growth), with an own-lag prior mean of zero.
-  Everything else is the ordering notebook's pick: order 2, four lags, no
-  expectations, no dummies. This settles the September levels-versus-
-  differences question for BCPI. **(matters)**
-- **Why, stated before the backtest.** BCPI rose about 23% in the year to
-  2026Q2. In levels, with CPI entering as a y/y rate, the model read a high
+  transform, as for GDP growth), with an own-lag prior mean of zero, and the
+  model has eight lags. Everything else is the ordering notebook's pick:
+  order 2, no expectations, no dummies. The notebook also shows BCPI growth
+  at four lags and the previous model (BCPI level, four lags) so each change
+  can be read separately. **(matters)**
+- **Why growth, stated before the backtest.** BCPI rose about 23% in the year
+  to 2026Q2. In levels, with CPI entering as a y/y rate, the model read a high
   commodity price as inflationary for as long as it stayed high: holding BCPI
   flat at its 2026Q2 level still kept the CPI forecast above 4% in a scratch
   conditional forecast. Commodity-price growth is the natural match for an
-  inflation rate.
+  inflation rate. This settles the September levels-versus-differences
+  question for BCPI.
+- **Why eight lags.** Chosen by the team after the level model's lag ablation
+  showed eight lags best five to eight quarters out and against the Bank's
+  longer projections. With eight lags each equation has 49 coefficients on
+  32 usable observations per backtest window, so it leans on the prior.
 - **USD/CAD stays in levels.** Entering it as growth too gave a policy-rate
   path falling to 0.5% by 2028 in a scratch run; not taken further.
-- **Commodity shock sizing.** In the growth model the shock is scaled so that
-  the BCPI level rises 10% on impact, using level change ~ annualised growth
-  / 4, and the level response is the cumulated growth response.
+- **Commodity shock sizing.** In the growth models the shock is scaled so that
+  the BCPI level rises 10% on impact (an annualised growth shock of 40), and
+  the level response is the cumulated growth response divided by four.
 
 ### Findings
 
-- **Adopted for the forecast and the policy story.** CPI total 3.1% in
-  2026Q3 falling to 2.7% from 2027Q4 (level model: 4.9%); the July MPR path
-  sits inside the 68% band. The policy-rate path still drifts to 4.7% by
-  2028Q4; quote only its first year.
-- **Backtest.** 2-8% worse one to three quarters out (still beats no-change,
-  DM p <= 0.04), 3-16% better from four quarters (3.56 against 4.23 pp at
-  eight).
-- **Against the Bank.** Worse and too low over the next two quarters (0.58
-  and 1.24 pp against 0.49 and 1.00), much better from three quarters (0.54
-  against 1.00, Bank 0.42).
-- **Policy story robust:** -0.41 pp peak, CAD +3.8% on impact.
-- **Commodity transmission is weak.** A shock raising the BCPI level 10%
-  lowers CPI 0.35 pp on impact and leaves it 0.14 pp higher after eight
-  quarters (level model: +0.66 at six). Not used for commodity scenarios;
-  the oil-shock notebook (energy index in levels) stays the scenario tool.
-  The impact dip in both models is unexplained. **(matters)**
+- **Path.** CPI total 3.1% in 2026Q3 falling to 2.6% from 2027Q4 (previous
+  model: 4.9%); the July MPR path sits inside the 68% band. Policy rate flat
+  at 2.3-2.4% (previous: 5.4% by 2028Q4).
+- **Backtest.** 8-19% worse than the previous model one to three quarters
+  out, losing significance against no-change at three (DM p 0.28); 16-53%
+  better from five quarters (2.00 against 4.23 pp at eight), the only version
+  below no-change there (not significantly).
+- **Against the Bank.** Matches it three to four quarters out (0.41 against
+  0.42 pp); 0.54 against 0.21 at five or more; no better than the previous
+  model nearer in.
+- **Story.** +100 bp lowers CPI total 0.37 pp at peak, CAD +4.9% on impact.
+  A 10% commodity-price level shock raises CPI up to 0.33 pp after three
+  quarters. The impact dip (-0.31 pp) remains unexplained.
