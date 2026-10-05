@@ -1,7 +1,7 @@
 # Assumptions behind the October 2026 SBVAR ablations
 
 Covers `2026-10-05_sbvar_ordering_ablation.ipynb`, `2026-10-05_sbvar_lag_ablation.ipynb` and
-`2026-10-05_sbvar_covid_dummies.ipynb`. Everything not listed
+`2026-10-05_sbvar_covid_dummies.ipynb` and `2026-10-05_sbvar_final_model.ipynb`. Everything not listed
 here is as in `2026-09-26_assumptions.md` (latest vintages, quarterly
 averages, the two splices, bsvars with its hierarchical Minnesota prior,
 in-window standardisation, posterior-median forecasts, fixed seeds, the
@@ -12,6 +12,7 @@ in-window standardisation, posterior-median forecasts, fixed seeds, the
 | `2026-10-05_sbvar_ordering_ablation.ipynb` | Order 1 vs order 2, and order 1 with consensus inflation expectations added | bsvars, 4 lags | 1996Q2-2026Q2 | 74 |
 | `2026-10-05_sbvar_lag_ablation.ipynb` | Order 2 at 1, 2, 3, 4, 6 and 8 lags: forecast path, shock responses, backtest, and against the MPR | bsvars | 1996Q2-2026Q2 | 74 |
 | `2026-10-05_sbvar_covid_dummies.ipynb` | Order 2, 4 lags, with and without pulse dummies for 2020Q2 and 2020Q3 | bsvars | 1996Q2-2026Q2 | 74 |
+| `2026-10-05_sbvar_final_model.ipynb` | The final model: order 2, 4 lags, BCPI as a growth rate, against the BCPI-level version | bsvars | 1996Q2-2026Q2 | 74 |
 
 ## What changed from September
 
@@ -133,3 +134,42 @@ the lag length changes. Two additions:
   (0.47 without); the CAD strengthens 3.8% on impact (3.9%).
 - **Against the Bank** they help only five or more quarters out (1.37 against
   1.62 pp); the Bank stays better at every horizon.
+
+## The final model: BCPI as a growth rate
+
+- **The change.** BCPI enters as `BCPI_GROWTH`, the annualised
+  quarter-on-quarter percent change of its quarterly average (the `saar`
+  transform, as for GDP growth), with an own-lag prior mean of zero.
+  Everything else is the ordering notebook's pick: order 2, four lags, no
+  expectations, no dummies. This settles the September levels-versus-
+  differences question for BCPI. **(matters)**
+- **Why, stated before the backtest.** BCPI rose about 23% in the year to
+  2026Q2. In levels, with CPI entering as a y/y rate, the model read a high
+  commodity price as inflationary for as long as it stayed high: holding BCPI
+  flat at its 2026Q2 level still kept the CPI forecast above 4% in a scratch
+  conditional forecast. Commodity-price growth is the natural match for an
+  inflation rate.
+- **USD/CAD stays in levels.** Entering it as growth too gave a policy-rate
+  path falling to 0.5% by 2028 in a scratch run; not taken further.
+- **Commodity shock sizing.** In the growth model the shock is scaled so that
+  the BCPI level rises 10% on impact, using level change ~ annualised growth
+  / 4, and the level response is the cumulated growth response.
+
+### Findings
+
+- **Adopted for the forecast and the policy story.** CPI total 3.1% in
+  2026Q3 falling to 2.7% from 2027Q4 (level model: 4.9%); the July MPR path
+  sits inside the 68% band. The policy-rate path still drifts to 4.7% by
+  2028Q4; quote only its first year.
+- **Backtest.** 2-8% worse one to three quarters out (still beats no-change,
+  DM p <= 0.04), 3-16% better from four quarters (3.56 against 4.23 pp at
+  eight).
+- **Against the Bank.** Worse and too low over the next two quarters (0.58
+  and 1.24 pp against 0.49 and 1.00), much better from three quarters (0.54
+  against 1.00, Bank 0.42).
+- **Policy story robust:** -0.41 pp peak, CAD +3.8% on impact.
+- **Commodity transmission is weak.** A shock raising the BCPI level 10%
+  lowers CPI 0.35 pp on impact and leaves it 0.14 pp higher after eight
+  quarters (level model: +0.66 at six). Not used for commodity scenarios;
+  the oil-shock notebook (energy index in levels) stays the scenario tool.
+  The impact dip in both models is unexplained. **(matters)**

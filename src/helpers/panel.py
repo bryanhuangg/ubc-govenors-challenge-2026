@@ -81,6 +81,8 @@ SERIES: dict[str, SeriesDef] = {
         # commodity prices
         SeriesDef("BCPI", "Bank of Canada commodity price index, total", "Valet M.BCPI", _valet("M.BCPI"),
                   "log100", units="100*ln(index)", notes="Monthly, 1972 onward, USD terms."),
+        SeriesDef("BCPI_GROWTH", "BCPI growth, q/q annualised %", "Valet M.BCPI", _valet("M.BCPI"),
+                  "saar", units="percent", notes="The same index as BCPI, as a growth rate of its quarterly average."),
         SeriesDef("BCPI_ENERGY", "BCPI energy sub-index", "Valet M.ENER", _valet("M.ENER"),
                   "log100", units="100*ln(index)", notes="The oil-price option; crude dominates the weights."),
         # inflation
