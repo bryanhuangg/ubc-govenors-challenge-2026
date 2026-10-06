@@ -9,13 +9,13 @@ seeds, the 40-quarter walk-forward). This file records only what differs.
 | Notebook | Role | Sample | Folds |
 |---|---|---|---|
 | `2026-10-06_sbvar_final_model.ipynb` | **The model**: forecast, shock responses, accuracy against no-change, AR(4) and the Bank | 1996Q2-2026Q2 | 74 |
-| `2026-10-05_sbvar_bcpi_growth.ipynb` | Supports BCPI as a growth rate (against BCPI growth at four lags and BCPI in levels) | 1996Q2-2026Q2 | 74 |
+| `2026-10-05_sbvar_bcpi_growth.ipynb` | Supports BCPI as a growth rate (against BCPI in levels, both at eight lags) | 1996Q2-2026Q2 | 74 |
 | `2026-10-05_sbvar_ordering_ablation.ipynb` | Supports order 2 and leaving expectations out | 1996Q2-2026Q2 | 74 |
 | `2026-10-05_sbvar_lag_ablation.ipynb` | Supports eight lags (1, 2, 3, 4, 6, 8) | 1996Q2-2026Q2 | 74 |
 | `2026-10-05_sbvar_covid_dummies.ipynb` | Supports keeping 2020 in the sample | 1996Q2-2026Q2 | 74 |
 
-The supporting notebooks vary one choice of the final model and hold the rest
-fixed, except `bcpi_growth`, which also shows the four-lag versions.
+Each supporting notebook varies one choice of the final model and holds the
+rest fixed.
 
 ## The final model
 
@@ -83,23 +83,26 @@ fixed, except `bcpi_growth`, which also shows the four-lag versions.
   5-11% better from five. The DM p-values in the notebooks are against the
   seasonal benchmark. **(matters)**
 
-## Findings, final model
+## Findings, final model and BCPI growth
 
-From the `bcpi_growth` notebook; the final model's own notebook adds the
-accuracy against true no-change.
+The final model's own notebook gives the accuracy against true no-change; the
+`bcpi_growth` notebook compares it with BCPI in levels at eight lags.
 
-
-- **Path.** CPI total 3.1% in 2026Q3 falling to 2.6% from 2027Q4 (BCPI-level
-  model: 4.9%); the July MPR path sits inside the 68% band. Policy rate flat
-  at 2.3-2.4% (BCPI level: 5.4% by 2028Q4).
-- **Backtest.** 8-19% worse than the BCPI-level model one to three quarters
-  out; 16-53% better from five quarters (2.00 against 4.23 pp at eight).
+- **Path.** CPI total 3.1% in 2026Q3 falling to 2.6% from 2027Q4; the July MPR
+  path sits inside the 68% band. Policy rate flat at 2.3-2.4%. With BCPI in
+  levels CPI total peaks at 4.4% in 2027Q2 and the policy rate rises to 4.3%
+  by 2028Q4; its band misses the Bank's 2.0% for 2027Q4.
+- **Backtest against BCPI in levels.** Tie one quarter out, 2-6% worse at two
+  and three, 2-20% better from four (2.00 against 2.50 pp at eight).
 - **Against the Bank.** Matches it three to four quarters out (0.41 against
-  0.42 pp); 0.54 against 0.21 at five or more; worse nearer in (0.56 and 0.99
-  against 0.25 and 0.38).
+  0.42 pp; levels 0.63); 0.54 against 0.21 at five or more (levels 0.69);
+  levels is closer over the next two quarters (0.46 and 0.95 against 0.56 and
+  0.99).
 - **Story.** +100 bp lowers CPI total 0.37 pp at peak after seven quarters;
   the CAD strengthens 4.9% on impact. A 10% commodity-price shock raises CPI
-  up to 0.33 pp after three quarters.
+  up to 0.33 pp after three quarters. BCPI in levels gives larger responses
+  (0.49 pp, 5.9%, and 0.66 pp after eight quarters for commodities): the
+  persistent commodity effect that also drives its forecast overshoot.
 
 ## Findings, ordering and expectations
 
