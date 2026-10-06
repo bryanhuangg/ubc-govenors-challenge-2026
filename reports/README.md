@@ -11,6 +11,14 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
 - `ordering_ablation/` — `notebooks/2026-10-05_sbvar_ordering_ablation.ipynb`: the
   ordering-by-expectations backtest rows in `results_log.csv`, plus the
   impulse-response summary, forecasts and figures.
+- `lag_ablation/` — `notebooks/2026-10-05_sbvar_lag_ablation.ipynb`: backtest rows by lag
+  length, forecasts, impulse responses and the comparison against the MPR.
+- `covid_dummies/` — `notebooks/2026-10-05_sbvar_covid_dummies.ipynb`: the same outputs, with
+  and without pulse dummies for 2020Q2 and 2020Q3.
+- `final_model/` — `notebooks/2026-10-06_sbvar_final_model.ipynb`: the forecast, impulse
+  responses, per-fold backtest errors and the comparison against the MPR for the final model.
+- `bcpi_growth/` — `notebooks/2026-10-05_sbvar_bcpi_growth.ipynb`: BCPI growth against BCPI
+  in levels.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

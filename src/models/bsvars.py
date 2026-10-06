@@ -24,7 +24,11 @@ back, because bsvars' prior precision is the same for every coefficient
 whatever the regressor's scale. ``shrink`` multiplies the prior precision
 on the autoregressive coefficients (1 = bsvars default), and ``hyper_s_AA``
 is the scale of the hyperprior on the estimated overall shrinkage (bsvars
-default 10; smaller = tighter).
+default 10; smaller = tighter). ``dummies`` names quarters (e.g. the 2020Q2
+and 2020Q3 pandemic swings) that each get a pulse dummy, an exogenous 0/1
+column set to zero in the forecast, so those observations do not drive the
+estimated dynamics; dates outside the window or among its first ``lags``
+rows are skipped.
 
 Needs R with ``bsvars`` installed (``install.packages("bsvars")``). A fit on
 a 40-quarter, six-variable window with 1000 draws takes one to two seconds
@@ -58,6 +62,7 @@ def fit(
     standardize: bool = True,
     shrink: float = 1.0,
     hyper_s_AA: float = 10.0,
+    dummies: Sequence[str] = (),
 ) -> RFitResult:
     """Estimate with bsvars on ``data`` (columns in structural order) and
     return forecasts and, if ``irf_horizon > 0``, impulse responses, in data
@@ -65,7 +70,7 @@ def fit(
     be zero. See the module docstring for ``standardize`` and ``shrink``.
     """
     args = [lags, draws, burn, horizon, irf_horizon, seed, flags(data, stationary),
-            1 if standardize else 0, f"{shrink:g}", f"{hyper_s_AA:g}"]
+            1 if standardize else 0, f"{shrink:g}", f"{hyper_s_AA:g}", _dummy_rows(data, dummies, lags)]
     return run_r_fit(R_SCRIPT, data, args)
 
 
@@ -81,6 +86,7 @@ def make_fit(
     standardize: bool = True,
     shrink: float = 1.0,
     hyper_s_AA: float = 10.0,
+    dummies: Sequence[str] = (),
     stat: str = "median",
 ):
     """Build the backtester's ``fit(train_df)`` callable. ``train_df``'s first
@@ -92,7 +98,14 @@ def make_fit(
 
     def _fit(train: pd.DataFrame) -> FittedR:
         res = fit(train[ordering], lags, stationary=stationary, horizon=horizon, draws=draws, burn=burn,
-                  seed=seed, standardize=standardize, shrink=shrink, hyper_s_AA=hyper_s_AA)
+                  seed=seed, standardize=standardize, shrink=shrink, hyper_s_AA=hyper_s_AA, dummies=dummies)
         return FittedR(res, train.columns[0], stat)
 
     return _fit
+
+
+def _dummy_rows(data: pd.DataFrame, dummies: Sequence[str], lags: int) -> str:
+    """1-based rows of ``data`` for the pulse dummies, as the R script wants them."""
+    rows = [data.index.get_loc(pd.Timestamp(d)) + 1 for d in dummies if pd.Timestamp(d) in data.index]
+    rows = [r for r in rows if r > lags]  # a dummy among the presample rows has nothing to absorb
+    return ",".join(map(str, rows)) if rows else "none"
