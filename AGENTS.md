@@ -23,6 +23,7 @@ notebooks/            worked runs, one dated file per run, committed WITH output
 data/raw/             downloaded inputs (StatCan cache); created on demand and NOT gitignored, so commit only what you mean to
 data/processed/       reserved for cleaned data; holds only a .gitkeep today and nothing reads from it
 references/           papers and the data-source inventory
+slides/               presentation (own README): style files, graph and slide builders, style guide; its output/ is committed on purpose so the deck can be read on GitHub
 ```
 
 Rules that came out of deliberate decisions, so do not undo them casually:

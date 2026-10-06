@@ -1,0 +1,48 @@
+# FONTS. One family for slides and graphs. Sizes are in points (pt).
+# Change a number here and rebuild: every slide and graph follows.
+
+[family]
+name = "DejaVu Sans"
+# Used when the deck is rebuilt by hand in PowerPoint: DejaVu Sans if installed, otherwise Verdana
+# (near-identical proportions).
+powerpoint_fallback = "Verdana"
+# Leave these empty to find the installed font automatically. To force a font file, give its path.
+regular = ""
+bold = ""
+italic = ""
+bold_italic = ""
+
+# Text on slides.
+[slides]
+title = 28               # headline, bold; at most 2 lines
+title_leading = 33
+subtitle = 13            # chart descriptor under the headline, italic
+text = 15                # the text box under a chart
+bullets = 14.5           # bullet lists
+source = 10              # "Source: ..." line, italic
+notes = 9                # notes under the source
+progress = 8.5           # section names in the progress bar
+page = 10                # page number
+table = 14               # table body
+table_header = 14
+big_number = 50          # key-number cards
+card_label = 15
+card_detail = 12.5
+section_title = 44       # divider slides
+deck_title = 46          # title slide
+deck_subtitle = 20
+minimum = 8.5            # nothing on a slide is smaller than this
+
+# Text inside graphs (standalone size; slide-mode graphs are multiplied by slide_scale).
+[graphs]
+title = 14               # bold
+subtitle = 9.5           # italic
+label = 10               # axis titles
+tick = 10
+legend = 10
+source = 9.5             # italic
+notes = 8.5
+annotation = 10          # text inside the plot, band labels
+event = 9.5              # bold labels over event lines
+value = 9                # value labels on bars
+slide_scale = 1.2        # slide-mode graphs: 10 pt becomes 12 pt on screen

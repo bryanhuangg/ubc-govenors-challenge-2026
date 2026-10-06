@@ -1,0 +1,97 @@
+# Governor's Challenge slides
+
+The presentation, its graphs and its style guide, all generated from a few small files.
+Change a style file or the deck text, run one command (or push to GitHub), get a fresh deck.
+
+![Deck preview](output/preview_contact_sheet.png)
+
+| Read this | What it is |
+|---|---|
+| [`output/BoC_Style_Guide.pdf`](output/BoC_Style_Guide.pdf) | **For people.** Colours, fonts, layout and blocking, progress bar, graph style, how to edit |
+| [`output/BoC_Presentation.pdf`](output/BoC_Presentation.pdf) | The deck |
+| [`output/preview/`](output/preview) | One PNG per slide |
+
+Style: **Layout B** (headline, progress bar of sections, plain text box), **Vintage Hues** palette, **DejaVu Sans**.
+
+## Run it
+
+Nothing to install as a package: `build.py` finds `src/` itself, and this folder does not touch the repo's `pyproject.toml`.
+
+```
+pip install -r requirements.txt        # Python 3.10+ (on Windows use `py -3.12` if `python` is the Store stub)
+python build.py                        # check + deck + style guide + previews -> output/
+python build.py charts                 # every graph on its own -> output/charts/
+python build.py check                  # validate the style files and deck content only
+python build.py deck --palette fiery_ocean     # try another palette without editing any file
+```
+
+## Which file do I edit?
+
+| I want to change | Edit | |
+|---|---|---|
+| Colours | `style/palette.toml` | `palette_library.toml` holds every palette tried |
+| Font, any text size | `style/fonts.toml` | |
+| Line thickness, grid, axes, bars, legend, graph size | `style/graphs.toml` | **the one file for graph format** |
+| Where a block sits on a slide, the progress bar | `style/layout.toml` | zones in inches, `[x, y, width, height]` |
+| Slide order, headlines, text, sections | `content/deck.toml` | |
+| A graph, or add one | `charts/<topic>.py` | copy `charts/_template.py` |
+| A number quoted in slide text | `charts/facts.py` | |
+
+Everything else reads those files, so one edit restyles every slide and graph, and the style guide.
+
+## Add a graph and put it on a slide
+
+1. Put the data in `data/`.
+2. Copy `charts/_template.py` to `charts/<topic>.py`, rename the function and `@chart("name")`.
+3. Add to `content/deck.toml`:
+
+```toml
+[[slide]]
+type = "chart"
+section = 2
+chart = "name"
+text = "One or two sentences saying what the chart cannot."
+```
+
+4. `python build.py charts name` previews the graph alone; `python build.py` rebuilds the deck.
+
+Slide types: `title agenda divider chart chart_full two_charts numbers table text closing` (described at the top of `content/deck.toml`).
+A graph takes its headline, descriptor and source from its own function, so they are written once.
+
+## Layout of the repo
+
+```
+style/        palette.toml  fonts.toml  graphs.toml  layout.toml  palette_library.toml     <- the look
+content/      deck.toml                                                                    <- the story
+charts/       one .py per topic (graphs, tables, facts)                                    <- the analysis
+data/         CSV files behind the graphs
+src/boc_deck/ the engine: style.py graphs.py slides.py layout_b.py deck.py guide.py (reads the style, hard-codes nothing)
+build.py      command line
+output/       generated PDFs and previews (written by CI; do not edit by hand)
+docs/archive/ the three layout options and the palette comparison considered before choosing B and Vintage Hues
+ci/slides.yml the GitHub Actions workflow (lives at .github/workflows/slides.yml in the team repo)
+```
+
+## On GitHub
+
+The **Build slides** workflow runs on every push or pull request that touches `slides/`, and from the Actions tab
+(*Run workflow*). It checks the files, builds the deck and guide, and attaches them to the run as **slides-output**
+(download from the run page). On `main` it also commits the refreshed PDFs and previews to `slides/output/`, which GitHub
+displays in the browser. Don't commit `output/` by hand; local builds differ slightly from CI in font rendering.
+
+## When a build stops
+
+The build stops with a message instead of producing a bad slide.
+
+- `text overflows its ... box`: shorten the text, or enlarge the zone in `style/layout.toml`.
+- `event labels overlap`: shorten the labels or change `align` on one of them.
+- `style problems`: a colour is not `#RRGGBB`, a zone runs off the slide, or a size is under the minimum.
+- `chart '...' is not defined`: the name in `deck.toml` does not match any `@chart("...")`.
+
+## Notes
+
+- Sample charts use project data copied into `data/` (EIA, Statistics Canada, FRED). Deck subtitle, section 4 and closing
+  are placeholders; chart wording is draft.
+- Fonts: slides and graphs use the installed family named in `fonts.toml` (DejaVu Sans ships with matplotlib).
+  For hand-building in PowerPoint use DejaVu Sans, or Verdana if it is not installed.
+- No Bank of Canada logo is used.
