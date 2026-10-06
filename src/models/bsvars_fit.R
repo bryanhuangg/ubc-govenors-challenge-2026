@@ -62,7 +62,20 @@ q <- function(x) c(mean = mean(x), median = median(x), q05 = quantile(x, .05, na
                    q95 = quantile(x, .95, names = FALSE))
 
 exog_fc <- if (is.null(exog)) NULL else matrix(0, horizon, ncol(exog))
-fc <- forecast(post, horizon = horizon, exogenous_forecast = exog_fc)$forecasts  # N x horizon x S, standardised units
+# bsvars::forecast() does not shift lags 2..p forward between horizons (it keeps them at the
+# last observed values), so forecasts beyond one step are wrong whenever p > 1. Simulate here.
+stopifnot(post$last_draw$get_normal())   # homoskedastic Gaussian shocks with unit variance
+A_draws <- post$posterior$A; B_draws <- post$posterior$B; S_draws <- dim(A_draws)[3]
+lag_x <- as.vector(t(z[nrow(z):(nrow(z) - p + 1), , drop = FALSE]))   # lag 1 block first
+fc <- array(NA_real_, c(N, horizon, S_draws))   # N x horizon x S, standardised units
+for (s in seq_len(S_draws)) {
+  B_inv <- solve(B_draws[, , s]); x_lag <- lag_x
+  for (h in seq_len(horizon)) {
+    x_full <- c(x_lag, 1, if (is.null(exog_fc)) NULL else exog_fc[h, ])
+    fc[, h, s] <- A_draws[, , s] %*% x_full + B_inv %*% rnorm(N)
+    x_lag <- c(fc[, h, s], x_lag[seq_len(N * (p - 1))])
+  }
+}
 rows <- list()
 for (i in seq_len(N)) for (h in seq_len(horizon))
   rows[[length(rows) + 1]] <- data.frame(variable = vars[i], horizon = h, t(q(fc[i, h, ] * sdv[i] + mu[i])))
