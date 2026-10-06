@@ -24,6 +24,7 @@ class LayoutB:
         self.fs = deck.fs
         self.muted = self.pal.neutrals.muted
         self.grid = self.pal.neutrals.grid
+        self.last_title = ""
 
     # ------------------------------------------------------------------------------------------ helpers
     def Z(self, group, name):
@@ -89,6 +90,7 @@ class LayoutB:
 
     def frame(self, title, section, frac, subtitle=None):
         d, pal = self.d, self.pal
+        self.last_title = title
         d.new_page()
         x, y, w, h = self.Z("common", "edge_bar")
         d.rect(x, y, w, h, fill=pal.primary)
@@ -121,6 +123,7 @@ class LayoutB:
         d, pal, fs, ctx = self.d, self.pal, self.fs, self.ctx
         self._dark_base()
         ml = self.S.layout.full_bleed.margin_left
+        self.last_title = ctx.info["title"]
         d.text("BANK OF CANADA GOVERNOR'S CHALLENGE", ml, 1.5, 11, size=13, color=self.accent_on_dark, bold=True)
         d.text(ctx.info["title"], ml, 2.1, 10.8, size=fs.deck_title, color=WHITE, bold=True,
                leading=fs.deck_title * 1.17, max_lines=3)
@@ -135,6 +138,7 @@ class LayoutB:
         n = s["section"]
         sec = self.ctx.sections[n - 1]
         self._dark_base()
+        self.last_title = sec["name"]
         self.progress(n, s.get("frac", 0.0), dark=True)
         ml = self.S.layout.full_bleed.margin_left
         d.text(f"SECTION {n}", ml, 2.55, 6, size=13, color=self.accent_on_dark, bold=True)
@@ -147,6 +151,7 @@ class LayoutB:
     def closing(self, s):
         d, pal, ctx = self.d, self.pal, self.ctx
         self._dark_base()
+        self.last_title = s.get("title", "Thank you")
         ml = self.S.layout.full_bleed.margin_left
         d.text(s.get("title", "Thank you"), ml, 2.7, 11, size=52, color=WHITE, bold=True, leading=60, max_lines=1)
         d.line(ml, 4.0, ml + 2.5, 4.0, self.accent_on_dark, 2.5)
@@ -182,6 +187,23 @@ class LayoutB:
         if s.get("text"):
             self.text_box(s["text"], self.Z("chart", "text"))
         self.source_block([meta], s.get("source"), s.get("notes"))
+
+    def placeholder(self, s):
+        """Marked empty chart slide for a graph that is not built yet. Replace it with a real chart slide."""
+        d, pal = self.d, self.pal
+        sub = self.ctx.fmt(s.get("subtitle", "Working title: replace it with the finding once the chart exists."))
+        self.frame(self.ctx.fmt(s["title"]), s["section"], s["frac"], sub)
+        x, y, w, h = self.Z("chart", "chart")
+        d.rect(x, y, w, h, fill=pal.band, stroke=self.muted, lw=1.0, dash=(5, 4))
+        owner = s.get("owner", "")
+        d.text("CHART TO COME", x + 0.4, y + 0.35, w - 0.8, size=11, color=pal.primary, bold=True)
+        d.text(self.ctx.fmt(s.get("note", "Describe the chart that goes here.")), x + 0.4, y + 0.75, w - 0.8,
+               size=self.fs.text, color=pal.ink, leading=self.fs.text * 1.35, h=h - 1.6)
+        if owner:
+            d.text(f"Owner: {owner}", x + 0.4, y + h - 0.6, w - 0.8, size=12, color=self.muted, italic=True)
+        if s.get("text"):
+            self.text_box(s["text"], self.Z("chart", "text"))
+        self.source_block([], s.get("source", "Source: [to be added]"), s.get("notes"))
 
     def chart_full(self, s):
         zone = self.Z("chart_full", "chart")

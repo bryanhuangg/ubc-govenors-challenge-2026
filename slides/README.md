@@ -8,7 +8,8 @@ Change a style file or the deck text, run one command (or push to GitHub), get a
 | Read this | What it is |
 |---|---|
 | [`output/BoC_Style_Guide.pdf`](output/BoC_Style_Guide.pdf) | **For people.** Colours, fonts, layout and blocking, progress bar, graph style, how to edit |
-| [`output/BoC_Presentation.pdf`](output/BoC_Presentation.pdf) | The deck |
+| [`output/BoC_Presentation.pdf`](output/BoC_Presentation.pdf) | The whole deck (25 slides) |
+| [`output/slide_plan.md`](output/slide_plan.md) | Every slide, its section, working title, owner and status |
 | [`output/preview/`](output/preview) | One PNG per slide |
 
 Style: **Layout B** (headline, progress bar of sections, plain text box), **Vintage Hues** palette, **DejaVu Sans**.
@@ -19,11 +20,21 @@ Nothing to install as a package: `build.py` finds `src/` itself, and this folder
 
 ```
 pip install -r requirements.txt        # Python 3.10+ (on Windows use `py -3.12` if `python` is the Store stub)
-python build.py                        # check + deck + style guide + previews -> output/
-python build.py charts                 # every graph on its own -> output/charts/
-python build.py check                  # validate the style files and deck content only
-python build.py deck --palette fiery_ocean     # try another palette without editing any file
+python build.py                        # the whole deck -> output/BoC_Presentation.pdf, preview/, slide_plan.md
+python build.py --palette fiery_ocean  # try another palette without editing any file
+python build_guide.py                  # the style guide -> output/BoC_Style_Guide.pdf
+python build_guide.py --charts         # every graph on its own -> output/charts/
 ```
+
+`build.py` does one thing: it rebuilds the entire deck from `content/deck.toml`.
+
+## The deck
+
+`content/deck.toml` is the outline: 25 slides in 6 sections (Overview, Global, Domestic, VAR forecast, Risks, Conclusion),
+each with an owner. The sections are the progress bar at the top of every slide. Where a graph is not built yet the slide is a
+marked **placeholder** (dashed box, what goes there, who owns it). `output/slide_plan.md` lists all 25 with their status
+(built, needs text, placeholder). To turn a placeholder into a real slide, write the graph (below) and replace
+`type = "placeholder"` + `note = ...` with `type = "chart"` + `chart = "name"`.
 
 ## Which file do I edit?
 
@@ -33,7 +44,7 @@ python build.py deck --palette fiery_ocean     # try another palette without edi
 | Font, any text size | `style/fonts.toml` | |
 | Line thickness, grid, axes, bars, legend, graph size | `style/graphs.toml` | **the one file for graph format** |
 | Where a block sits on a slide, the progress bar | `style/layout.toml` | zones in inches, `[x, y, width, height]` |
-| Slide order, headlines, text, sections | `content/deck.toml` | |
+| Slide order, headlines, text, sections, owners | `content/deck.toml` | one of each slide type: `content/examples.toml` |
 | A graph, or add one | `charts/<topic>.py` | copy `charts/_template.py` |
 | A number quoted in slide text | `charts/facts.py` | |
 
@@ -53,20 +64,20 @@ chart = "name"
 text = "One or two sentences saying what the chart cannot."
 ```
 
-4. `python build.py charts name` previews the graph alone; `python build.py` rebuilds the deck.
+4. `python build_guide.py --charts name` previews the graph alone; `python build.py` rebuilds the deck.
 
-Slide types: `title agenda divider chart chart_full two_charts numbers table text closing` (described at the top of `content/deck.toml`).
+Slide types: `title divider chart chart_full two_charts numbers table text placeholder closing` (and `agenda`), described at the top of `content/deck.toml`; one of each is in `content/examples.toml`.
 A graph takes its headline, descriptor and source from its own function, so they are written once.
 
 ## Layout of the repo
 
 ```
 style/        palette.toml  fonts.toml  graphs.toml  layout.toml  palette_library.toml     <- the look
-content/      deck.toml                                                                    <- the story
+content/      deck.toml (the 25-slide outline)  examples.toml (one of each slide type)      <- the story
 charts/       one .py per topic (graphs, tables, facts)                                    <- the analysis
 data/         CSV files behind the graphs
 src/boc_deck/ the engine: style.py graphs.py slides.py layout_b.py deck.py guide.py (reads the style, hard-codes nothing)
-build.py      command line
+build.py      builds the whole deck       build_guide.py  builds the style guide, or previews graphs
 output/       generated PDFs and previews (written by CI; do not edit by hand)
 docs/archive/ the three layout options and the palette comparison considered before choosing B and Vintage Hues
 ci/slides.yml the GitHub Actions workflow (lives at .github/workflows/slides.yml in the team repo)
@@ -75,7 +86,7 @@ ci/slides.yml the GitHub Actions workflow (lives at .github/workflows/slides.yml
 ## On GitHub
 
 The **Build slides** workflow runs on every push or pull request that touches `slides/`, and from the Actions tab
-(*Run workflow*). It checks the files, builds the deck and guide, and attaches them to the run as **slides-output**
+(*Run workflow*). It builds the deck and the style guide, and attaches them to the run as **slides-output**
 (download from the run page). On `main` it also commits the refreshed PDFs and previews to `slides/output/`, which GitHub
 displays in the browser. Don't commit `output/` by hand; local builds differ slightly from CI in font rendering.
 
@@ -87,6 +98,7 @@ The build stops with a message instead of producing a bad slide.
 - `event labels overlap`: shorten the labels or change `align` on one of them.
 - `style problems`: a colour is not `#RRGGBB`, a zone runs off the slide, or a size is under the minimum.
 - `chart '...' is not defined`: the name in `deck.toml` does not match any `@chart("...")`.
+- `'section' must be a number from 1 to 6`: the slide's section is not one of the `[[section]]` entries.
 
 ## Notes
 

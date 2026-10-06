@@ -70,7 +70,7 @@ class Deck:
     def _xy(self, x, y, h=0):
         return x * PT, (self.H - y - h) * PT
 
-    def rect(self, x, y, w, h, fill=None, stroke=None, lw=0.75, radius=0):
+    def rect(self, x, y, w, h, fill=None, stroke=None, lw=0.75, radius=0, dash=None):
         c = self.c
         c.saveState()
         if fill:
@@ -78,6 +78,8 @@ class Deck:
         if stroke:
             c.setStrokeColor(_c(stroke))
             c.setLineWidth(lw)
+            if dash:
+                c.setDash(*dash)
         px, py = self._xy(x, y, h)
         if radius:
             c.roundRect(px, py, w * PT, h * PT, radius * PT, fill=1 if fill else 0, stroke=1 if stroke else 0)

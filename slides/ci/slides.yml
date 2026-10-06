@@ -40,11 +40,11 @@ jobs:
       - name: Install
         run: pip install -r requirements.txt
 
-      - name: Check style files and deck content
-        run: python build.py check
+      - name: Build the whole deck (stops on any style or content problem)
+        run: python build.py --out build_output
 
-      - name: Build presentation, style guide and previews
-        run: python build.py all --out build_output
+      - name: Build the style guide
+        run: python build_guide.py --out build_output
 
       - name: Upload build (download it from the run page)
         uses: actions/upload-artifact@v4
@@ -58,7 +58,7 @@ jobs:
           {
             echo "### Slides built"
             echo ""
-            echo "Download **slides-output** below: \`BoC_Presentation.pdf\`, \`BoC_Style_Guide.pdf\`, \`preview/\`."
+            echo "Download **slides-output** below: \`BoC_Presentation.pdf\`, \`BoC_Style_Guide.pdf\`, \`slide_plan.md\`, \`preview/\`."
             echo ""
             echo "Slides: $(ls build_output/preview | grep -c '^slide_')"
           } >> "$GITHUB_STEP_SUMMARY"

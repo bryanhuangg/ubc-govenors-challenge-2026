@@ -103,10 +103,10 @@ class Guide:
                     ("charts/facts.py", "numbers quoted in the text"),
                     ("data/", "CSV files behind the graphs")]),
                 (9.2, "3  OUTPUT (generated)", [
-                    ("BoC_Presentation.pdf", "the deck, 16:9"),
-                    ("BoC_Style_Guide.pdf", "this guide"),
+                    ("BoC_Presentation.pdf", "the whole deck, 16:9"),
+                    ("slide_plan.md", "who owns which slide"),
                     ("preview/*.png", "one image per slide"),
-                    ("charts/*.png", "each graph on its own")])]
+                    ("BoC_Style_Guide.pdf", "this guide")])]
         for x, head, rows in cols:
             self.label(head, x, 1.6, 4)
             for i, (a, b) in enumerate(rows):
@@ -309,20 +309,21 @@ class Guide:
 
     def slide_types(self, thumbs):
         d, p = self.d, self.pal
-        self.page("Slide types", "Ten slide types cover the deck. Pick by what the slide has to do.")
+        self.page("Slide types", f"{len(thumbs)} slide types cover the deck. Pick by what the slide has to do. One of each is in content/examples.toml.")
         info = {"title": "Title: dark, once", "agenda": "Agenda: one card per section", "divider": "Divider: opens a section",
                 "chart": "Chart: headline, wide chart, text box", "chart_full": "Full chart: no text box",
                 "two_charts": "Two charts: a comparison", "numbers": "Numbers: 2 to 4 key figures",
-                "table": "Table: exact values", "text": "Text: bullets, no chart", "closing": "Closing: dark, once"}
-        w = 2.95
+                "table": "Table: exact values", "text": "Text: bullets, no chart", "closing": "Closing: dark, once",
+                "placeholder": "Placeholder: a graph still to come"}
+        w = 2.2
         h = w * d.H / d.W
         for i, (t, png) in enumerate(thumbs.items()):
-            x = 0.6 + (i % 4) * (w + 0.1)
-            y = 1.5 + (i // 4) * (h + 0.65)
+            x = 0.6 + (i % 5) * (w + 0.18)
+            y = 1.45 + (i // 5) * (h + 0.64)
             d.image(png, x, y, w, h)
             d.rect(x, y, w, h, stroke="#C9D1D6", lw=0.7)
-            d.text(info[t], x, y + h + 0.06, w, size=9.5, color=p.ink, bold=True)
-            d.text(t, x, y + h + 0.3, w, size=8, color=self.muted, italic=True)
+            d.text(info[t], x, y + h + 0.05, w, size=8.8, color=p.ink, bold=True, leading=10.5)
+            d.text(t, x, y + h + 0.43, w, size=7.5, color=self.muted, italic=True)
 
     def slide_rules(self):
         d, p, f = self.d, self.pal, self.fs
@@ -482,8 +483,8 @@ class Guide:
         d.table(0.6, 1.55, [4.7, 4.9, 2.5], rows, header_color=p.ink, size=10.5, row_h=0.36, rule=self.grid,
                 header_rule=p.ink, bold_first_col=True)
         self.label("Build locally", 0.6, 4.7)
-        lines = ["pip install -r requirements.txt", "python build.py            # deck + guide + previews",
-                 "python build.py charts     # every graph on its own", "python build.py check      # validate only"]
+        lines = ["pip install -r requirements.txt", "python build.py              # the whole deck + slide plan",
+                 "python build_guide.py        # this guide", "python build_guide.py --charts   # each graph alone"]
         d.rect(0.6, 5.0, 5.8, 1.3, fill="#F3F6F7")
         d.text(_code(lines) if self.mono else "<br/>".join(lines), 0.8, 5.12, 5.5, size=9.5, color=p.ink, markup=True,
                leading=15)
@@ -518,16 +519,17 @@ def build_guide(path) -> Path:
         raise _deck.ContentError("style problems:\n  " + "\n  ".join(problems))
     registry.load_user_modules(ROOT / "charts")
     content = _deck.load_content(ROOT / "content" / "deck.toml")
+    examples = _deck.load_content(ROOT / "content" / "examples.toml")
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         tmp = Path(tmp)
         # build the real deck once to take thumbnails of each slide type
         sample = tmp / "sample.pdf"
-        _deck.build_deck(ROOT / "content" / "deck.toml", sample)
+        _deck.build_deck(ROOT / "content" / "examples.toml", sample)
         import pypdfium2 as pdfium
         doc = pdfium.PdfDocument(str(sample))
-        slides = _deck.prepare_slides(content)
+        slides = _deck.prepare_slides(examples)
         thumbs = {}
         for i, s in enumerate(slides):
             if s["type"] not in thumbs:
@@ -535,7 +537,8 @@ def build_guide(path) -> Path:
                 doc[i].render(scale=0.9).to_pil().convert("RGB").save(png)
                 thumbs[s["type"]] = png
         doc.close()
-        order = ["title", "agenda", "divider", "chart", "chart_full", "two_charts", "numbers", "table", "text", "closing"]
+        order = ["title", "agenda", "divider", "chart", "chart_full", "two_charts", "numbers", "table", "text", "placeholder",
+                 "closing"]
         thumbs = {k: thumbs[k] for k in order if k in thumbs}
         ctx = _deck.Context(content, tmp)
         g = Guide(path)

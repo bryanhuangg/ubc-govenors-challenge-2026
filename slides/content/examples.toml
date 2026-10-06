@@ -1,0 +1,129 @@
+# EXAMPLES of every slide type, with the same keys you use in deck.toml. Copy a block into content/deck.toml and edit.
+# The style guide takes its slide thumbnails from this file. It is not part of the presentation:
+#   python build.py --content content/examples.toml     builds it as a deck, if you want to look at it.
+# Text can quote numbers computed in charts/facts.py:  "Brent peaked at ${brent_peak:.0f} on {brent_peak_date}."
+
+[deck]
+title = "Oil Shocks and the Canadian Economy"
+subtitle = "How a Middle East supply shock reaches Canadian prices, and what it means for monetary policy"
+author = "Luke Chan"
+institute = "Vancouver School of Economics"
+date = "October 2026"
+short_title = "Bank of Canada Governor's Challenge"
+
+# The sections drive the progress bar at the top of every slide. Keep names short (they sit above a small bar).
+[[section]]
+name = "Global oil shocks"
+description = "Prices, supply and demand, and Canada's trade in oil and gas"
+
+[[section]]
+name = "Global supply chains"
+description = "Chokepoints, freight costs and refining"
+
+[[section]]
+name = "Inflation pass-through"
+description = "From crude oil to consumer and producer prices"
+
+[[section]]
+name = "Inflation expectations"
+description = "What markets, firms and households expect"
+
+# ------------------------------------------------------------------------------------------------ slides
+
+[[slide]]
+type = "title"
+
+[[slide]]
+type = "agenda"
+
+# ---- 1 Global oil shocks
+[[slide]]
+type = "divider"
+section = 1
+
+[[slide]]
+type = "chart"
+section = 1
+chart = "crude_prices"
+text = "Brent rose from ${brent_pre:.0f} on {brent_pre_date} to a peak of ${brent_peak:.0f} on {brent_peak_date}, then fell back to ${brent_low:.0f} by {brent_low_date} before the ceasefire collapsed. It closed at ${brent_last:.0f} on {brent_last_date}, {brent_vs_pre_last:.0%} above its pre-war level."
+
+[[slide]]
+type = "numbers"
+section = 1
+title = "Three numbers that frame the shock"
+subtitle = "Latest values in the project data."
+source = "Source: EIA; U.S. Bureau of Labor Statistics via FRED; Statistics Canada, Tables 18-10-0004-01 and 18-10-0007-01; team calculations."
+cards = [
+  { value = "${brent_peak:.0f}", label = "Brent peak, {brent_peak_date}", detail = "Up {brent_vs_pre_peak:.0%} from ${brent_pre:.0f} on {brent_pre_date}, the last trading day before the war." },
+  { value = "+{diesel_yoy:.0f}%", label = "Diesel price, year over year, {fuel_date}", detail = "Jet fuel is up {jet_yoy:.0f}%; trucking producer prices are up {trucking_yoy:.0f}% ({trucking_date})." },
+  { value = "{cpi_headline:.1f}%", label = "CPI inflation, {cpi_date_short}", detail = "High oil-sensitivity goods contribute {cpi_high:.1f} percentage points of the total." },
+]
+
+[[slide]]
+type = "two_charts"
+section = 1
+title = "Energy exports rose and diesel outpaced crude"
+charts = ["energy_exports", "diesel_vs_brent"]
+
+# ---- 2 Global supply chains
+[[slide]]
+type = "divider"
+section = 2
+
+[[slide]]
+type = "chart_full"
+section = 2
+chart = "fuel_prices"
+
+# ---- 3 Inflation pass-through
+[[slide]]
+type = "divider"
+section = 3
+
+[[slide]]
+type = "chart"
+section = 3
+chart = "cpi_contributions"
+text = "High oil-sensitivity goods added {cpi_high:.1f} percentage points to year-over-year CPI inflation in {cpi_date}, so the shock is already in consumer prices."
+
+[[slide]]
+type = "chart_full"
+section = 3
+chart = "passthrough_ranking"
+
+[[slide]]
+type = "table"
+section = 3
+title = "Pass-through is strongest in a handful of industries"
+subtitle = "Measured pass-through ratio, 2026 versus 2025."
+table = "passthrough_top"
+align = ["left", "right", "left"]
+source = "Source: Statistics Canada IPPI and CSBC; team calculations."
+
+# ---- 4 Inflation expectations
+[[slide]]
+type = "divider"
+section = 4
+
+[[slide]]
+type = "text"
+section = 4
+title = "[Placeholder] State the finding on expectations in one line"
+subtitle = "Replace this slide with expectations charts; this one shows the text-only layout."
+bullets = [
+  "Bullet one: a single claim, one line or two.",
+  "Bullet two: a number with its unit and date.",
+  "Bullet three: what it means for the policy rate.",
+]
+source = "Source: to be added."
+
+[[slide]]
+type = "placeholder"
+section = 4
+owner = "Name"
+title = "Working title for a graph that is not built yet"
+note = "Describe the chart that goes here: what is plotted, over what period."
+text = "[Optional text box under the placeholder.]"
+
+[[slide]]
+type = "closing"
