@@ -1,0 +1,119 @@
+# Palette library: every palette tried. Copy a block (without its [key] line) over style/palette.toml to switch.
+# Names come from https://coolors.co/palettes/popular/navy ; "derived" colours are tints or shades of published ones.
+
+[reference]
+name = "Reference (team graphs)"
+raw = ["#0B3C49", "#C8553D", "#2A5C9F", "#18877A", "#E0992D", "#7A4B9C", "#C1474C", "#4A5568"]
+ink = "#0B3C49"
+primary = "#0B3C49"
+accent = "#C8553D"
+panel = "#EEF2F4"
+band = "#E4EAED"
+series = ["#0B3C49", "#C8553D", "#18877A", "#2A5C9F", "#E0992D", "#7A4B9C", "#C1474C", "#4A5568"]
+events = ["#7A4B9C", "#8D593B", "#4A5568"]
+derived = []
+note = "Sampled from the two reference graphs. Dark teal and terracotta lead; best palette for multi-series charts."
+
+[fiery_ocean]
+name = "Fiery Ocean"
+raw = ["#780000", "#C1121F", "#FDF0D5", "#003049", "#669BBC"]
+ink = "#003049"
+primary = "#003049"
+accent = "#C1121F"
+panel = "#FDF0D5"
+band = "#DDE9F0"
+series = ["#003049", "#C1121F", "#669BBC", "#780000", "#8A949B"]
+events = ["#4A5568", "#7D0C14", "#33596D"]
+derived = ["band", "series[4] (grey)"]
+note = "Navy and red on cream. Strong contrast, good for charts."
+
+[midnight_sky_a]
+name = "Midnight Sky (A)"
+raw = ["#00296B", "#003F88", "#00509D", "#FDC500", "#FFD500"]
+ink = "#00296B"
+primary = "#003F88"
+accent = "#FDC500"
+panel = "#EBF1F7"
+band = "#E0EAF3"
+series = ["#003F88", "#6FA3E0", "#FDC500", "#8A949B", "#00296B"]
+events = ["#4A5568", "#A48000", "#335489"]
+derived = ["panel", "band", "series[1]", "series[3] (grey)"]
+note = "Royal blues with yellow. Yellow is for fills and rules only; it is too light for text on white."
+
+[midnight_sky_b]
+name = "Midnight Sky (B)"
+raw = ["#27187E", "#758BFD", "#AEB8FE", "#F1F2F6", "#FF8600"]
+ink = "#27187E"
+primary = "#27187E"
+accent = "#FF8600"
+panel = "#F1F2F6"
+band = "#E6EAFF"
+series = ["#27187E", "#FF8600", "#758BFD", "#5B5F7A", "#AEB8FE"]
+events = ["#4A5568", "#A65700", "#524698"]
+derived = ["band", "series[3]"]
+note = "Indigo and periwinkle with an orange accent. A second palette on Coolors shares this name."
+
+[underwater_dream]
+name = "Underwater Dream"
+raw = ["#4F6D7A", "#C0D6DF", "#DBE9EE", "#4A6FA5", "#166088"]
+ink = "#0C354B"
+primary = "#166088"
+accent = "#4A6FA5"
+panel = "#DBE9EE"
+band = "#DBE9EE"
+series = ["#166088", "#8FB3C7", "#4A6FA5", "#C0D6DF", "#4F6D7A"]
+events = ["#4A5568", "#30486B", "#3D5D6F"]
+derived = ["ink", "series[1]"]
+note = "Muted blue-greys. Calm, but series are close in hue; use direct labels or markers."
+
+[pastel_skies]
+name = "Pastel Skies"
+raw = ["#E5D9F2", "#F5EFFF", "#CDC1FF", "#A594F9", "#7371FC"]
+ink = "#252451"
+primary = "#7371FC"
+accent = "#A594F9"
+panel = "#F5EFFF"
+band = "#E5D9F2"
+series = ["#3F3E8B", "#7371FC", "#A594F9", "#8A949B", "#CDC1FF"]
+events = ["#4A5568", "#6B60A2", "#515074"]
+derived = ["ink", "series[0]", "series[3] (grey)"]
+note = "Soft lilac. Lightest option; needs a darkened ink for text and has low contrast between series."
+
+[summer_splash_a]
+name = "Summer Splash (A)"
+raw = ["#133C55", "#386FA4", "#59A5D8", "#84D2F6", "#91E5F6"]
+ink = "#133C55"
+primary = "#386FA4"
+accent = "#59A5D8"
+panel = "#E6F6FD"
+band = "#DAF2FC"
+series = ["#133C55", "#59A5D8", "#8A949B", "#91E5F6", "#386FA4"]
+events = ["#4A5568", "#3A6B8C", "#426377"]
+derived = ["panel", "band", "series[2] (grey)"]
+note = "Single-hue blues from navy to aqua. Clean, but no warm contrast colour. A second palette shares this name."
+
+[summer_splash_b]
+name = "Summer Splash (B)"
+raw = ["#086788", "#07A0C3", "#F0C808", "#FFF1D0", "#DD1C1A"]
+ink = "#043444"
+primary = "#086788"
+accent = "#DD1C1A"
+panel = "#FFF1D0"
+band = "#DAF1F6"
+series = ["#086788", "#DD1C1A", "#F0C808", "#07A0C3", "#8A949B"]
+events = ["#4A5568", "#901211", "#365D69"]
+derived = ["ink", "band", "series[4] (grey)"]
+note = "Teal, sun-yellow and red on cream. Lively; keep to one accent per slide."
+
+[vintage_hues]
+name = "Vintage Hues"
+raw = ["#2D728F", "#3B8EA5", "#F5EE9E", "#F49E4C", "#AB3428"]
+ink = "#143340"
+primary = "#2D728F"
+accent = "#F49E4C"
+panel = "#FAF7D3"
+band = "#E2EEF2"
+series = ["#2D728F", "#F49E4C", "#AB3428", "#8A949B", "#3B8EA5"]
+events = ["#4A5568", "#9F6731", "#435C66"]
+derived = ["ink", "panel", "band", "series[3] (grey)"]
+note = "Teal with orange and brick red. Warm, retro; the orange is a fill colour, not a text colour."

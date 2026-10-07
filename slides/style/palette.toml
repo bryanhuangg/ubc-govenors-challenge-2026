@@ -1,0 +1,39 @@
+# COLOURS. Edit here and every graph, slide and the style guide PDF recolour on the next build.
+# Active palette: Vintage Hues, from https://coolors.co/palettes/popular/navy
+# To try another palette, copy a block from palette_library.toml over the values below.
+#
+# Rules of thumb
+#   * ink is the dark colour for titles and body text (must be readable on white: contrast 4.5 or more).
+#   * accent (orange) is a FILL colour: bars, rules, markers. It is too light for text on white (contrast 2.1).
+#   * series is the order chart colours are used in. Keep neighbours visibly different.
+
+name = "Vintage Hues"
+source = "https://coolors.co/palettes/popular/navy"
+note = "Teal with orange and brick red. Warm, retro; the orange is a fill colour, not a text colour."
+
+# The five colours exactly as published on Coolors.
+raw = ["#2D728F", "#3B8EA5", "#F5EE9E", "#F49E4C", "#AB3428"]
+
+# Roles used by the slides and graphs.
+ink = "#143340"          # titles, body text, title-slide background  (derived: 2D728F darkened 55%)
+primary = "#2D728F"      # main series, edge bar, progress bar, table headers
+accent = "#F49E4C"       # highlights, second series, markers, rules
+panel = "#FAF7D3"        # callout and card background  (derived: F5EE9E lightened 55%)
+band = "#E2EEF2"        # shaded periods in graphs, progress-bar track  (derived: 3B8EA5 lightened 85%)
+
+# Chart series, in order (first four should be clearly distinguishable).
+series = ["#2D728F", "#F49E4C", "#AB3428", "#8A949B", "#3B8EA5"]
+
+# Colours for dated event lines and their labels (kept apart from the series colours).
+events = ["#4A5568", "#9F6731", "#435C66"]
+
+derived = ["ink", "panel", "band", "series[3] (grey)"]
+
+# Neutrals shared by every graph and slide.
+[neutrals]
+text = "#222222"         # body text in graphs
+axis = "#444444"         # axis lines and tick marks
+muted = "#5B6B75"        # subtitles, sources, notes, footers
+grid = "#E6EBEE"         # gridlines and hairline rules
+zero_line = "#777777"    # line at zero
+white = "#FFFFFF"

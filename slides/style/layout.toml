@@ -1,0 +1,65 @@
+# SLIDE LAYOUT (Layout B: headline + progress bar). All positions are in inches from the TOP-LEFT of a
+# 16:9 PowerPoint slide (13.333 x 7.5 in). A zone is [x, y, width, height].
+# Graphs are drawn at exactly the size of their zone, so changing a zone re-sizes the graph on the next build.
+
+[slide]
+width = 13.333
+height = 7.5
+
+# Progress bar: one small segment per section, with section names above. Sections are defined in content/deck.toml.
+[progress]
+zone = [0.6, 0.27, 12.13, 0.36]
+show_numbers = true      # "1  Global oil shocks"
+track_height = 0.045     # thickness of the bar (in)
+gap = 0.14               # gap between section segments (in)
+marker = true            # small accent tick at the current position
+marker_height = 0.12
+fill_within_section = true   # partly fill the current section by how far through it you are
+
+# Zones shared by every content slide.
+[common]
+edge_bar = [0.0, 0.0, 0.16, 7.5]       # full-height bar on the left edge, primary colour
+title = [0.6, 0.82, 12.13, 1.0]        # headline: states the finding, max 2 lines, sits at the bottom of this zone
+subtitle = [0.6, 1.88, 12.13, 0.3]     # what the chart shows (from the chart)
+source = [0.6, 6.7, 10.9, 0.55]        # "Source:" line and notes
+page = [11.6, 6.96, 1.13, 0.25]        # page number
+
+# Chart slide: headline, one wide chart, a plain text box below it.
+[chart]
+chart = [0.6, 2.28, 12.13, 3.4]
+text = [0.6, 5.82, 12.13, 0.8]
+
+# Two charts side by side, each with a bold heading and an italic descriptor above it.
+[two_charts]
+caption_l = [0.6, 2.22, 5.95, 0.62]
+caption_r = [6.78, 2.22, 5.95, 0.62]
+chart_l = [0.6, 2.88, 5.95, 3.62]
+chart_r = [6.78, 2.88, 5.95, 3.62]
+
+# One chart, as large as possible, no text box.
+[chart_full]
+chart = [0.6, 2.28, 12.13, 4.25]
+
+# Three key-number cards.
+[numbers]
+cards = [0.6, 2.3, 12.13, 3.9]
+gap = 0.23
+
+# Table.
+[table]
+table = [0.6, 2.3, 12.13, 4.0]
+column_shares = [0.53, 0.21, 0.26]     # share of the table width per column
+row_height = 0.5
+
+# Headline plus bullets (no chart).
+[text]
+body = [0.6, 2.3, 12.13, 4.2]
+
+# Outline: a card per section.
+[agenda]
+cards = [0.6, 2.1, 12.13, 4.3]
+gap = 0.23
+
+# Full-bleed slides (title, divider, closing) use the ink colour as background.
+[full_bleed]
+margin_left = 0.9

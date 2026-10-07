@@ -40,6 +40,7 @@ notebooks/            worked runs, one dated file per run, committed with output
 data/raw/             downloaded inputs, created on demand
 references/           papers and the data-source inventory (references/data_sources.md)
 reports/              generated output, gitignored except its README
+slides/               presentation: graph and slide style, deck builder, style guide; see slides/README.md
 ```
 
 ## Where to start

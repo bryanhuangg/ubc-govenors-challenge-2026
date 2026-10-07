@@ -1,0 +1,242 @@
+# THE DECK. This file is the presentation outline: one [[slide]] per slide, in order. `python build.py` turns it into
+# output/BoC_Presentation.pdf (and output/slide_plan.md, who owns which slide).
+# Look and feel is not set here (see style/*.toml). Graphs are defined in charts/*.py.
+#
+# Slide types
+#   title        dark title slide
+#   divider      dark section opener                            section = N
+#   chart        headline + wide chart + plain text box         chart = "name"   text = "..." (or a list of bullets)
+#   chart_full   headline + one large chart, no text box        chart = "name"
+#   two_charts   headline + two charts side by side             charts = ["a", "b"]   captions = ["...", "..."] (optional)
+#   numbers      headline + key-number cards                    cards = [{value, label, detail}, ...]
+#   table        headline + table                               table = "name" (a @table in charts/)
+#   text         headline + bullets                             bullets = ["...", "..."]   (or text = "...")
+#   placeholder  marked empty chart slide, for a graph not built yet     note = "what goes here"
+#   closing      dark closing slide
+# (agenda is also available: type = "agenda". See content/examples.toml for one of each.)
+#
+# Every content slide has:  section = N (1 to 6, from the [[section]] list)   owner = "Name"  (shown in the slide plan)
+# Optional: title, subtitle, source, notes (a chart supplies these if you leave them out).
+# To turn a placeholder into a real slide: write the graph in charts/<topic>.py, then replace
+#   type = "placeholder" + note = "..."   with   type = "chart" (or "chart_full") + chart = "name".
+# Text can quote numbers computed in charts/facts.py:  "Brent peaked at ${brent_peak:.0f} on {brent_peak_date}."
+
+[deck]
+title = "Oil Shocks and the Canadian Economy"
+subtitle = "How a Middle East supply shock reaches Canadian prices, and what it means for monetary policy"
+author = "Luke Chan"
+institute = "Vancouver School of Economics"
+date = "October 2026"
+short_title = "Bank of Canada Governor's Challenge"
+
+# Sections drive the progress bar at the top of every slide. Keep names short: six bars share one line.
+[[section]]
+name = "Overview"
+description = "Recommendation, comparison with other central banks, and the transmission mechanism"
+
+[[section]]
+name = "Global"
+description = "Oil, the exchange rate, tariffs and supply chains"
+
+[[section]]
+name = "Domestic"
+description = "Growth, housing, firms, the labour market and fiscal policy"
+
+[[section]]
+name = "VAR forecast"
+description = "Forecasts and the policy response"
+
+[[section]]
+name = "Risks"
+description = "Oil and tariff scenarios, upside and downside risks"
+
+[[section]]
+name = "Conclusion"
+description = "Recommendation and conclusion"
+
+# ------------------------------------------------------------------------------------------------ slides
+
+# 1  Title
+[[slide]]
+type = "title"
+
+# 2  Recommendation + CPI inflation (show the policy response)
+[[slide]]
+type = "placeholder"
+section = 1
+owner = "Daniel"
+title = "Recommendation and CPI inflation"
+note = "The recommended policy rate path next to CPI inflation (total and trim). Show the policy response first, then the inflation it responds to."
+text = "[Recommendation in one sentence: hold, cut or hike, and by how much.]"
+
+# 3  Bank of Canada vs central bank comparison
+[[slide]]
+type = "placeholder"
+section = 1
+owner = "Karen"
+title = "The Bank of Canada compared with other central banks"
+note = "Policy rate, inflation and stance of the Bank of Canada against other central banks (table or small multiples)."
+
+# 4  Transmission mechanism + story
+[[slide]]
+type = "placeholder"
+section = 1
+owner = "Karen + Yash"
+title = "Transmission mechanism and the story"
+note = "The story in one picture: how the oil shock reaches prices, the exchange rate, firms, jobs and expectations. A diagram rather than a chart."
+
+# 5  Global (title)
+[[slide]]
+type = "divider"
+section = 2
+
+# 6  Oil shock, oil prices, oil inventories (margins)
+[[slide]]
+type = "chart"
+section = 2
+owner = "Luke"
+chart = "crude_prices"
+text = "Brent rose from ${brent_pre:.0f} on {brent_pre_date} to a peak of ${brent_peak:.0f} on {brent_peak_date}, then fell back to ${brent_low:.0f} by {brent_low_date} before the ceasefire collapsed. It closed at ${brent_last:.0f} on {brent_last_date}, {brent_vs_pre_last:.0%} above its pre-war level. [Oil inventories and margins to be added.]"
+
+# 7  Foreign exchange, yield differential
+[[slide]]
+type = "placeholder"
+section = 2
+owner = "Karen"
+title = "Exchange rate and the yield differential"
+note = "USD/CAD against the US-Canada 2-year yield gap, with oil for comparison (weekly)."
+
+# 8  Tariffs, trade uncertainty
+[[slide]]
+type = "placeholder"
+section = 2
+owner = "Irissie"
+title = "Tariffs and trade uncertainty"
+note = "Dated US tariff announcements and a trade-uncertainty measure, with Canadian exports (markers show timing, not causal effects)."
+
+# 9  Global supply chain, inputs and pass-through
+[[slide]]
+type = "chart_full"
+section = 2
+owner = "Luke / Daniel"
+chart = "fuel_prices"
+
+# 10  Domestic (title)
+[[slide]]
+type = "divider"
+section = 3
+
+# 11  Growth, consumption and expectations (CPI), breadth: core / total
+[[slide]]
+type = "chart"
+section = 3
+owner = "Leland"
+chart = "cpi_contributions"
+text = "High oil-sensitivity goods added {cpi_high:.1f} percentage points to year-over-year CPI inflation in {cpi_date}. [Growth, consumption and expectations, and core versus total CPI (breadth), to be added.]"
+
+# 12  Housing investment, financial tightness (bond yields)
+[[slide]]
+type = "placeholder"
+section = 3
+owner = "Leland"
+title = "Housing investment and financial tightness"
+note = "Housing investment, bond yields and mortgage rates: how tight are financial conditions?"
+
+# 13  Firm expectations and decisions, uncertainty (PPI)
+[[slide]]
+type = "chart_full"
+section = 3
+owner = "Luke"
+chart = "passthrough_ranking"
+
+# 14  Unemployment, tight labour market, job-fire
+[[slide]]
+type = "placeholder"
+section = 3
+owner = "Yash"
+title = "Unemployment and a tight labour market"
+note = "Unemployment, labour-market tightness and job flows (job-fire, as in the outline)."
+
+# 15  Slack, productivity
+[[slide]]
+type = "placeholder"
+section = 3
+owner = "Yash"
+title = "Slack and productivity"
+note = "Output gap or other slack measures, and productivity growth."
+
+# 16  Fiscal policy
+[[slide]]
+type = "placeholder"
+section = 3
+owner = "Daniel"
+title = "Fiscal policy"
+note = "Fiscal stance and its effect on demand and inflation."
+
+# 17  VAR forecast (title)
+[[slide]]
+type = "divider"
+section = 4
+
+# 18  VAR forecasts (CPI total and CPI trim)
+[[slide]]
+type = "placeholder"
+section = 4
+owner = "Bryan"
+title = "VAR forecasts: CPI total and CPI trim"
+note = "Forecast paths with uncertainty bands for CPI total and CPI trim."
+
+# 19  VAR policy response (hold then hike vs hike then hike)
+[[slide]]
+type = "placeholder"
+section = 4
+owner = "Bryan"
+title = "VAR policy response: hold then hike versus hike then hike"
+note = "Inflation paths under each policy path. The outline marks these two paths with a question mark: confirm the scenarios."
+
+# 20  Risks (title)
+[[slide]]
+type = "divider"
+section = 5
+
+# 21  Oil shock scenarios
+[[slide]]
+type = "placeholder"
+section = 5
+owner = "Luke / Daniel"
+title = "Oil shock scenarios"
+note = "Inflation and policy-rate paths under alternative oil price paths."
+
+# 22  Tariff shock scenarios
+[[slide]]
+type = "placeholder"
+section = 5
+owner = "Irissie / Daniel"
+title = "Tariff shock scenarios"
+note = "Inflation and policy-rate paths under alternative tariff outcomes."
+
+# 23  Upside and downside risk (inflation risk premium, LMG)
+[[slide]]
+type = "placeholder"
+section = 5
+owner = "Daniel"
+title = "Upside and downside risks to inflation"
+note = "Inflation risk premium and LMG (abbreviation as in the outline: spell it out when this slide is built)."
+
+# 24  Recommendation + conclusion
+[[slide]]
+type = "text"
+section = 6
+owner = "Leland"
+title = "Recommendation and conclusion"
+subtitle = "[Placeholder] Replace with the final recommendation."
+bullets = [
+  "[Recommendation: the policy rate decision and its size.]",
+  "[Why: the inflation outlook and the main risk.]",
+  "[What would change it: the signal to watch.]",
+]
+source = "Source: [to be added]"
+
+# 25  Ending and thank you
+[[slide]]
+type = "closing"

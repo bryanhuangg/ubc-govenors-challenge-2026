@@ -1,0 +1,48 @@
+# GRAPH FORMAT. Every graph detail that is a number or a switch lives in this one file.
+# Colours are in palette.toml; font sizes are in fonts.toml.
+
+[lines]
+width = 2.5              # line width (pt) in standalone graphs. Was 3.2; thinner for a lighter look.
+width_slide = 2.8        # line width (pt) in slide-mode graphs
+event_width = 2.0        # dashed event lines
+event_dashes = ["3,2", "6,3", "1,1.5", "7,3"]   # dash patterns, in turn (on,off in line widths)
+round_caps = true
+marker_size = 60         # scatter dots (pt^2)
+
+[bars]
+group_width = 0.72       # width of a group of bars (1 = bars fill the category)
+stacked_width = 0.62
+stacked_edge = "#FFFFFF" # thin edge between stacked segments
+stacked_edge_width = 0.8
+error_color = "#222222"
+error_width = 1.6
+error_cap = 4
+
+[axes]
+line_width = 1.0
+tick_length = 4
+show_top = false         # frame: left and bottom axis lines only
+show_right = false
+
+[grid]
+show = true
+width = 1.0
+bars_value_axis_only = true   # bar charts: grid on the value axis only
+
+[legend]
+position = "below"       # "below" (centred under the axis) or "inside" (top left)
+frame = false
+handle_width = 4.0       # thickness of the line sample in the legend
+
+[band]                   # shaded period of interest
+label_italic = true
+
+[size]                   # figure sizes in inches
+standalone = [10.0, 5.6]
+slide_default = [8.5, 4.6]   # normally set by the slide layout; this is the fallback
+dpi = 200
+
+[text]
+title_bold = true
+subtitle_italic = true
+source_italic = true
