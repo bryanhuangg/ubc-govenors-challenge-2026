@@ -9,6 +9,15 @@ gets its own dated file like this one.
 | `2026-09-24_model_ablation.ipynb` | SBVAR vs reduced-form BVAR vs least-squares SVAR at 1, 2, 4, 8 lags | bsvars, BVAR, vars | 1996Q2-2026Q1 | 73 |
 | `2026-09-26_variable_ablation.ipynb` | Headline CPI instead of CPI-trim, and the other one-at-a-time variable swaps | bsvars | 2001Q1-2026Q1 | 54 |
 
+**Rerun on 2026-10-06.** `bsvars::forecast()` left lags 2 to p at their last
+observed values beyond the first forecast quarter (bsvars issue #159), so every
+bsvars forecast here with two or more lags was wrong from two quarters out.
+`src/models/bsvars_fit.R` now simulates the forecasts itself and the four
+September notebooks were rerun. BVAR and least-squares results are identical;
+the SBVAR backtests improved at long horizons, the variable ablation's
+conclusions changed (see its reading), and the BVAR-for-forecasts reading of
+the model ablation stands. Impulse responses were not affected.
+
 ## The assumptions
 
 Everything below is a choice, not a fact. The ones marked **(matters)** were
