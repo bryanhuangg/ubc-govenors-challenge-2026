@@ -138,7 +138,10 @@ The estimators run in R: `bsvars` (SBVAR), `BVAR` (reduced-form BVAR) and
 need R and `install.packages(c("bsvars", "BVAR", "vars"))`; Rscript is found
 from `RSCRIPT`, the PATH, or `C:/Program Files/R/R-*/bin`. Keep each R
 script to one job: estimate, forecast, write `forecast.csv` (and `irf.csv`);
-everything else stays in Python so the backtester and notebooks do not change. On this Windows setup running
+everything else stays in Python so the backtester and notebooks do not change.
+`bsvars_fit.R` simulates forecasts itself instead of calling `bsvars::forecast()`,
+which in bsvars 4.0 freezes lags 2 to p at their last observed values (bsvars
+issue #159); do not switch back until that is fixed upstream. On this Windows setup running
 Rscript from Git Bash segfaults on load; from PowerShell or a Python
 subprocess it is fine.
 

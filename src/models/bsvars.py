@@ -9,7 +9,12 @@ to zero instead of the random walk; use it for inflation rates, gaps and the
 unemployment rate.
 
 ``bsvars_fit.R`` (next to this file) does the work; see ``_r.py`` for the
-plumbing shared with the other R-backed estimators. Two entry points:
+plumbing shared with the other R-backed estimators. It simulates forecasts
+itself instead of calling ``bsvars::forecast()``: that routine (bsvars 4.0)
+replaces the lag-1 block between horizons but leaves lags 2 to p at their
+last observed values, so its forecasts are wrong beyond one quarter whenever
+``lags > 1``. Impulse responses use a separate, correct routine. Two entry
+points:
 
 - :func:`fit` returns forecast quantiles for every variable and, if asked,
   impulse responses, in data units.
