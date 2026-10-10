@@ -75,6 +75,7 @@ ID per series); the IDs below were resolved against the APIs that day.
 | Expectations | Bond-implied inflation expectations (1991); Consensus 2-3 year CPI forecast (1993) | Valet | `INDINF_INFEXP_BOND_Q`, `INDINF_EXPECTTWOTHREE_Q` |
 | Supply | Global Supply Chain Pressure Index (monthly, 1998) | NY Fed Excel, cached as `data/raw/gscpi.csv` | `helpers.data.gscpi()` |
 | Oil | Brent spot, monthly average (1987) | EIA Excel, cached as `data/raw/brent_monthly.csv` | `helpers.data.brent()` |
+| Fuel | Retail pump prices, regular gasoline and diesel at self-service stations, cents per litre (monthly, 1990): mean of 13 cities, since table 18-10-0001-01 has no national diesel price and a national gasoline price only from 2006 | StatCan | `helpers.data.pump_price("gasoline" \| "diesel")` |
 
 ## International / external
 

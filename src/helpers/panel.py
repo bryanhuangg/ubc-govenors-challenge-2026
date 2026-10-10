@@ -16,7 +16,8 @@ Conventions
   series that are already quarterly are taken as is.
 - ``log100`` is 100*ln(x), so a one-unit move is about one percent; ``yoy``
   is the percent change over four quarters; ``saar`` the annualised
-  quarter-on-quarter percent change. Valet's CPI series are already y/y
+  quarter-on-quarter percent change and ``qoq`` the same change not
+  annualised. Valet's CPI series are already y/y
   rates and stay as levels (see ``references/data_sources.md``).
 - A partial current quarter (monthly data not yet covering all three months)
   is dropped, so a two-month average never poses as a full quarter.
@@ -49,7 +50,7 @@ class SeriesDef:
     label: str
     source: str
     fetch: Callable[[], pd.Series]
-    transform: str = "level"  # level | log100 | yoy | saar
+    transform: str = "level"  # level | log100 | yoy | saar | qoq
     agg: str = "mean"  # mean | last
     units: str = ""
     notes: str = ""
@@ -85,6 +86,25 @@ SERIES: dict[str, SeriesDef] = {
                   "saar", units="percent", notes="The same index as BCPI, as a growth rate of its quarterly average."),
         SeriesDef("BCPI_ENERGY", "BCPI energy sub-index", "Valet M.ENER", _valet("M.ENER"),
                   "log100", units="100*ln(index)", notes="The oil-price option; crude dominates the weights."),
+        SeriesDef("BRENT", "Brent crude oil price, USD per barrel", "EIA RBRTEm (data/raw/brent_monthly.csv)",
+                  lambda: data.brent().astype(float).dropna(), units="USD per barrel",
+                  notes="Monthly average, 1987 onward. In levels, as the exogenous variable in oil-price scenarios."),
+        SeriesDef("BRENT_GROWTH", "Brent crude oil price growth, q/q %", "EIA RBRTEm (data/raw/brent_monthly.csv)",
+                  lambda: data.brent().astype(float).dropna(), "qoq", units="percent",
+                  notes="The same price as BRENT, as the growth rate of its quarterly average, not annualised."),
+        # retail fuel prices
+        SeriesDef("GASOLINE", "Regular gasoline pump price, cents per litre", "StatCan 18-10-0001-01, mean of 13 cities",
+                  lambda: data.pump_price("gasoline"), units="cents per litre",
+                  notes="Self-service, monthly average, 1990 onward; see helpers.data.pump_price."),
+        SeriesDef("GASOLINE_GROWTH", "Regular gasoline pump price growth, q/q %", "StatCan 18-10-0001-01, mean of 13 cities",
+                  lambda: data.pump_price("gasoline"), "qoq", units="percent",
+                  notes="The same price as GASOLINE, as the growth rate of its quarterly average, not annualised."),
+        SeriesDef("DIESEL", "Diesel pump price, cents per litre", "StatCan 18-10-0001-01, mean of 13 cities",
+                  lambda: data.pump_price("diesel"), units="cents per litre",
+                  notes="Self-service, monthly average, 1990 onward; see helpers.data.pump_price."),
+        SeriesDef("DIESEL_GROWTH", "Diesel pump price growth, q/q %", "StatCan 18-10-0001-01, mean of 13 cities",
+                  lambda: data.pump_price("diesel"), "qoq", units="percent",
+                  notes="The same price as DIESEL, as the growth rate of its quarterly average, not annualised."),
         # inflation
         SeriesDef("CPI_TRIM", "CPI-trim, y/y %", "Valet CPI_TRIM", _valet("CPI_TRIM"),
                   units="percent", notes="Already a y/y rate. The Bank's preferred core measure."),
@@ -131,6 +151,8 @@ def apply_transform(s: pd.Series, kind: str) -> pd.Series:
         return 100.0 * (s / s.shift(4) - 1.0)
     if kind == "saar":
         return 100.0 * ((s / s.shift(1)) ** 4 - 1.0)
+    if kind == "qoq":
+        return 100.0 * (s / s.shift(1) - 1.0)
     raise ValueError(f"unknown transform {kind!r}")
 
 
