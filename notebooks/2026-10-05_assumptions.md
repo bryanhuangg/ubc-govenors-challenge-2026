@@ -1,7 +1,7 @@
 # Assumptions behind the October 2026 SBVAR notebooks
 
-Covers the final model, the four notebooks that support its choices, and the CPI-trim
-comparison.
+Covers the final model, the four notebooks that support its choices, the CPI-trim
+comparison and the policy-path scenarios.
 Everything not listed here is as in `2026-09-26_assumptions.md` (latest
 vintages, quarterly averages, the two splices, bsvars with its hierarchical
 Minnesota prior, in-window standardisation, posterior-median forecasts, fixed
@@ -15,6 +15,7 @@ seeds, the 40-quarter walk-forward). This file records only what differs.
 | `2026-10-05_sbvar_lag_ablation.ipynb` | Supports eight lags (1, 2, 3, 4, 6, 8) | 1996Q2-2026Q2 | 74 |
 | `2026-10-05_sbvar_covid_dummies.ipynb` | Supports keeping 2020 in the sample | 1996Q2-2026Q2 | 74 |
 | `2026-10-06_sbvar_cpi_trim.ipynb` | CPI-trim in place of CPI total: core inflation's path and the policy rate it implies | 1996Q2-2026Q2 | 74 |
+| `2026-10-11_sbvar_policy_paths.ipynb` | Hold, hike now, or hold and hike one or two quarters later, imposed on the final model and the CPI-trim model | 1996Q2-2026Q2 | none |
 
 Each supporting notebook varies one choice of the final model and holds the
 rest fixed.
@@ -219,6 +220,22 @@ path and to the best accuracy beyond a year (see the lag findings). **(matters)*
 - **Accuracy.** 21-34% worse than CPI-trim's own no-change at every horizon
   (not significant), so its forecast beyond the near term carries little
   weight. **(matters for how the trim path is presented)**
+
+## Findings, policy paths
+
+- **Method.** Conditional forecasts built from monetary-policy shocks only
+  (Waggoner and Zha 1999; Leeper and Zha 2003): each quarter's policy shock is
+  solved so the policy rate sits exactly on the chosen path, and the shocks'
+  median responses are added to the median baseline. No bands. Paths: hold at
+  2.25% (the 2026Q2 rate), +25 bp in 2026Q3, 2026Q4 or 2027Q1, each held to 2028Q4.
+- **Cost of waiting.** Hiking one quarter later leaves CPI total at most
+  0.015 pp higher, two quarters later 0.028 pp; holding throughout 0.06 pp
+  (2.73 against 2.68% in 2027Q4). CPI-trim paths are within 0.03 pp of each other.
+- **Growth and jobs.** Unemployment within 0.01 pp across paths; GDP growth a
+  few hundredths higher after a hike (an insignificant positive response).
+- **Modest interventions.** Largest shock needed is 1.35 standard deviations of
+  the policy shock; most are under 0.5. **(matters: the scenarios are within
+  the range where the estimated model can be trusted)**
 
 ## How the specification was reached
 
