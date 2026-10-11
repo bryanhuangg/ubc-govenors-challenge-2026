@@ -102,6 +102,9 @@ The build stops with a message instead of producing a bad slide.
 
 ## Notes
 
+- The VAR forecast slides (18 and 19, `charts/var.py`) read `data/var_forecast.csv` and `data/var_policy_paths.csv`,
+  which `notebooks/2026-10-06_sbvar_cpi_trim.ipynb` and `notebooks/2026-10-11_sbvar_policy_paths.ipynb` write on every
+  run. Rerun those notebooks to update them; do not edit the CSVs by hand.
 - Sample charts use project data copied into `data/` (EIA, Statistics Canada, FRED). Deck subtitle, section 4 and closing
   are placeholders; chart wording is draft.
 - Fonts: slides and graphs use the installed family named in `fonts.toml` (DejaVu Sans ships with matplotlib).
