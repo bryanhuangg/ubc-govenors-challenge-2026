@@ -31,6 +31,7 @@ note, not an error.
 
 ```
 src/helpers/          data fetchers (Valet, StatCan, FRED), policy targets, panel.py (series registry -> quarterly panel)
+                      okun.py (Okun's law slack checks against the Bank's output gap)
 src/models/           estimators, each a Python bridge + R script: bsvars (SBVAR), bvar (BVAR), svar (vars)
 tests/                everything we run to evaluate things. Not unit tests.
   backtesting/        candidates vs benchmarks; see tests/backtesting/README.md
