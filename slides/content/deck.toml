@@ -178,13 +178,13 @@ note = "Fiscal stance and its effect on demand and inflation."
 type = "divider"
 section = 4
 
-# 18  VAR forecasts (CPI total and CPI trim)
+# 18  VAR forecasts (inflation and GDP growth)
 [[slide]]
 type = "two_charts"
 section = 4
 owner = "Bryan"
-title = "Headline inflation eases slowly; core is at target and the model sees a hold"
-charts = ["var_inflation", "var_policy_rate"]
+title = "Headline inflation eases slowly while core sits at target and growth stays near 2%"
+charts = ["var_inflation", "var_gdp"]
 source = "Source: Statistics Canada; Bank of Canada; team SBVAR (bsvars, 8 lags, data to 2026Q2)."
 
 # 19  VAR policy response (hike now versus hold then hike)

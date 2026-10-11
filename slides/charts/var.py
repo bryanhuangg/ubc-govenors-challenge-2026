@@ -1,7 +1,7 @@
 """VAR forecast section (slides 18 and 19): the final SBVAR's forecasts and the policy-path scenarios.
 
 Data come from the model notebooks, which write them here on every run:
-    data/var_forecast.csv       notebooks/2026-10-06_sbvar_cpi_trim.ipynb     (CPI total, CPI-trim, policy rate)
+    data/var_forecast.csv       notebooks/2026-10-06_sbvar_cpi_trim.ipynb     (CPI total, CPI-trim, policy rate, GDP growth, unemployment)
     data/var_policy_paths.csv   notebooks/2026-10-11_sbvar_policy_paths.ipynb (hold, hike now, hold then hike)
 """
 from pathlib import Path
@@ -71,26 +71,26 @@ def var_inflation(mode="slide", figsize=None):
     return bg.finish(cv, handles, labels)
 
 
-@chart("var_policy_rate")
-def var_policy_rate(mode="slide", figsize=None):
+@chart("var_gdp")
+def var_gdp(mode="slide", figsize=None):
     d = _forecast()
     d = d[d.date >= "2023-07-01"]
     P = bg.P
     cv = bg.make_canvas(
-        title="The model expects the Bank to hold", mode=mode, figsize=figsize,
-        subtitle="Policy rate, %, quarterly average. Dashed: SBVAR forecast (median).",
-        source=SOURCE, notes="The rate follows the Bank's estimated past behaviour.",
-        legend_labels=["Policy rate", "68% band"])
+        title="Growth settles near 2%, with wide uncertainty", mode=mode, figsize=figsize,
+        subtitle="Real GDP growth, q/q annualised %. Dashed: SBVAR forecast (median).",
+        source=SOURCE, notes="Bands: 68% posterior interval.", legend_labels=["GDP growth", "68% band"])
     ax = cv.axes[0]
     lw = bg.line_width(mode)
     _forecast_region(ax, d)
-    _history_and_forecast(ax, d, "policy_rate", P["primary"], lw)
-    ax.yaxis.set_major_formatter(bg.fmt("{x:.1f}%"))
-    ax.set_ylim(0, 5.5)
+    _history_and_forecast(ax, d, "gdp_growth", P["primary"], lw)
+    ax.axhline(0, color=bg.N("zero_line"), linewidth=1.1, zorder=1.5)
+    ax.yaxis.set_major_formatter(bg.fmt("{x:.0f}%"))
+    ax.set_ylim(-5, 9)
     bg.style_axes(ax, "y")
     bg.date_ticks(ax, d.date, 12)
     return bg.finish(cv, [_line(P["primary"]), Patch(color=P["primary"], alpha=0.18, linewidth=0)],
-                     ["Policy rate", "68% band"])
+                     ["GDP growth", "68% band"])
 
 
 @chart("var_policy_paths")
@@ -146,6 +146,8 @@ def var_numbers():
         var_cpi_2027q4=f.loc[q("2027-10-01"), "cpi_total"],
         var_trim_now=d[d.forecast == 0].cpi_trim.iloc[-1], var_trim_lo=trim_h1.min(), var_trim_hi=trim_h1.max(),
         var_rate_lo=f.policy_rate.min(), var_rate_hi=f.policy_rate.max(),
+        var_gdp_2026q4=f.loc[q("2026-10-01"), "gdp_growth"], var_gdp_2027avg=f.loc[q("2027-01-01"):q("2027-10-01"), "gdp_growth"].mean(),
+        var_gdp_lo=f.gdp_growth.min(), var_gdp_hi=f.gdp_growth.max(), var_unemp_2027q4=f.loc[q("2027-10-01"), "unemp"],
         var_rate_now=rate["history"].dropna().iloc[-1],
         var_path_now_2027q4=cpi.loc[q("2027-10-01"), "hike now"], var_path_q4_2027q4=cpi.loc[q("2027-10-01"), "hold, hike in 2026Q4"],
         var_path_q1_2027q4=cpi.loc[q("2027-10-01"), "hold, hike in 2027Q1"], var_path_hold_2027q4=cpi.loc[q("2027-10-01"), "hold"],
