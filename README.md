@@ -31,6 +31,7 @@ note, not an error.
 
 ```
 src/helpers/          data fetchers (Valet, StatCan, FRED), policy targets, panel.py (series registry -> quarterly panel)
+                      tariffs.py (tariff-scenario inputs), scenarios.py (conditional forecasts and their checks)
 src/models/           estimators, each a Python bridge + R script: bsvars (SBVAR), bvar (BVAR), svar (vars)
 tests/                everything we run to evaluate things. Not unit tests.
   backtesting/        candidates vs benchmarks; see tests/backtesting/README.md

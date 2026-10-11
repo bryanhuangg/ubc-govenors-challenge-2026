@@ -75,6 +75,9 @@ ID per series); the IDs below were resolved against the APIs that day.
 | Expectations | Bond-implied inflation expectations (1991); Consensus 2-3 year CPI forecast (1993) | Valet | `INDINF_INFEXP_BOND_Q`, `INDINF_EXPECTTWOTHREE_Q` |
 | Supply | Global Supply Chain Pressure Index (monthly, 1998) | NY Fed Excel, cached as `data/raw/gscpi.csv` | `helpers.data.gscpi()` |
 | Oil | Brent spot, monthly average (1987) | EIA Excel, cached as `data/raw/brent_monthly.csv` | `helpers.data.brent()` |
+| Trade | Trade policy uncertainty, Caldara et al. (monthly, 1960) | `matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx`, saved as `data/raw/tpu_monthly.csv` (refresh by hand) | read in the tariff notebook |
+| Trade | Realised US effective tariff rate on Canadian goods, duties / imports (quarterly, 2015Q1) | US Census IMDB, the tariff workstream's calculation, saved as `data/raw/etr_realised_quarterly.csv` | read in the tariff notebook |
+| Trade | Bank of Canada US effective tariff rate on Canadian goods, one value per MPR (2025 onward) | BoC MPR tariff assumptions, saved as `data/raw/boc_etr_vintages.csv` | read in the tariff notebook |
 
 ## International / external
 
