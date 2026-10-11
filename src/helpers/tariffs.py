@@ -1,18 +1,18 @@
 """Tariff inputs for the scenario notebooks.
 
-Two measures of the US effective tariff rate (ETR) on Canadian goods, trade policy
-uncertainty (TPU), the scenario paths built from them, and the Bank of Canada's July 2025
-escalation scenario, which calibrates the level channel.
+Two measures of the US effective tariff rate (ETR) on Canadian goods, the scenario paths for
+them and for trade policy uncertainty (TPU), and the Bank of Canada's July 2025 escalation
+scenario, which calibrates the level channel. TPU itself is a registered panel series
+(``panel.SERIES["TPU"]``, fetched by ``data.tpu()``).
 
     from helpers import tariffs
     measures = tariffs.etr_measures(df.index)          # Bank of Canada and realised, now / low / high
     tariffs.scenario_path(m.now, m.low, m.high, "escalation, 24 months", horizon=10, start=1)
     tariffs.boc_escalation_deviation()                 # the Bank's escalation minus its current-tariff path
 
-The data are committed under ``data/raw/`` and refreshed by hand (see
+The ETR data are committed under ``data/raw/`` and refreshed by hand (see
 ``references/data_sources.md``):
 
-- ``tpu_monthly.csv``: Caldara, Iacoviello, Molligo, Prestipino and Raffo TPU, monthly from 1960.
 - ``etr_realised_quarterly.csv``: US calculated duties on imports from Canada over those
   imports, 2015Q1 onward (the tariff workstream's calculation from Census files).
 - ``boc_etr_vintages.csv``: the Bank's US ETR on Canadian goods, one value per MPR.
@@ -45,13 +45,6 @@ BOC_JULY_2025 = {
 
 
 # --- data --------------------------------------------------------------------------------------
-
-def tpu_quarterly() -> pd.Series:
-    """TPU index, quarterly mean of complete quarters, in index points."""
-    monthly = pd.read_csv(RAW / "tpu_monthly.csv", parse_dates=["date"], index_col="date")["tpu"]
-    complete = monthly.resample("QS").count() == 3
-    return monthly.resample("QS").mean()[complete].rename("TPU")
-
 
 def _realised_table() -> pd.DataFrame:
     t = pd.read_csv(RAW / "etr_realised_quarterly.csv")

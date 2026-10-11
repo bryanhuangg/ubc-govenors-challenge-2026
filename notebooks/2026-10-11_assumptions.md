@@ -13,19 +13,21 @@ team notes.
 
 ## Code
 
-Inputs (ETR measures, TPU, scenario paths, the Bank's July 2025 deviation) are in
-`src/helpers/tariffs.py`; the conditional-forecast method, deviations, red-flag checks and scenario
+TPU is a registered panel series (`data.tpu()`, `panel.SERIES["TPU"]`). The ETR measures, the
+scenario paths and the Bank's July 2025 deviation are in `src/helpers/tariffs.py`; the conditional-forecast method, deviations, red-flag checks and scenario
 weights are in `src/helpers/scenarios.py`, which works on any bsvars result and imports no model. The
 notebook only sets parameters, runs the four fits in parallel and draws the charts (about five minutes).
 
 ## Data added for this notebook
 
 - **`data/raw/tpu_monthly.csv`**: the Caldara, Iacoviello, Molligo, Prestipino and Raffo trade policy
-  uncertainty index, monthly from 1960, from `matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx`
-  (downloaded 2026-10-11, through September 2026). It is the series in the tariff deck (its 2026Q1 and
-  2026Q2 quarterly means match the deck's to the third decimal), although the deck links to
-  policyuncertainty.com, whose categorical trade index is a different series. Quarterly mean of
-  complete quarters, entered as 100 x ln.
+  uncertainty index, monthly from 1960, cached by `helpers.data.tpu()` from
+  `matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx` (downloaded 2026-10-11, through September
+  2026). It is the series in the tariff deck, although the deck links to policyuncertainty.com, whose
+  categorical trade index is a different series. The panel's `TPU` is the quarterly mean of the
+  monthly index (a partial latest quarter is dropped), entered as 100 x ln. The deck uses the
+  workbook's own quarterly series, so a quarter can differ slightly (2026Q1: 354.6 here, 354.5 in the
+  deck; 2026Q2 is identical at 194.9).
 - **`data/raw/etr_realised_quarterly.csv`**: realised ETR, US calculated duties on imports for
   consumption from Canada over those imports, 2015Q1-2026Q2, copied from the table in Irissie's
   research companion (Census IMDB monthly files; her calculation, not re-derived here).

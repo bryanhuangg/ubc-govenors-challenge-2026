@@ -118,6 +118,10 @@ SERIES: dict[str, SeriesDef] = {
                   "log100", units="100*ln(CAD per USD)", notes="Up = CAD weaker. 1950 onward."),
         SeriesDef("CEER", "Nominal Canadian effective exchange rate", "Valet CEER_BROADNM", _valet("CEER_BROADNM"),
                   "log100", units="100*ln(index)", notes="Up = CAD stronger (opposite sign to USDCAD). 1999 onward."),
+        # trade
+        SeriesDef("TPU", "Trade policy uncertainty (Caldara et al.)", "matteoiacoviello.com, cached data/raw/tpu_monthly.csv",
+                  data.tpu, "log100", units="100*ln(index)",
+                  notes="Monthly, 1960 onward. US news-based; spikes in 2018-19 and 2025. Delete the cache to refresh."),
     ]
 }
 

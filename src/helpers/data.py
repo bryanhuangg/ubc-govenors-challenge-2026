@@ -151,6 +151,7 @@ def valet_meta(series_id: str) -> dict:
 
 GSCPI_URL = "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx"
 EIA_BRENT_URL = "https://www.eia.gov/dnav/pet/hist_xls/RBRTEm.xls"
+TPU_URL = "https://www.matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx"
 _BROWSER = {"User-Agent": "Mozilla/5.0"}
 
 
@@ -200,3 +201,19 @@ def brent(cache: bool = True) -> pd.Series:
         df = pd.read_excel(io.BytesIO(r.content), sheet_name="Data 1", skiprows=2, engine="xlrd")
         return _month_start(pd.Series(pd.to_numeric(df.iloc[:, 1]).values, index=pd.to_datetime(df.iloc[:, 0])))
     return _external_series("brent_monthly", download, cache)
+
+
+def tpu(cache: bool = True) -> pd.Series:
+    """Trade policy uncertainty index (Caldara, Iacoviello, Molligo, Prestipino and Raffo), monthly
+    from 1960: the share of newspaper articles on trade-policy uncertainty, scaled so 100 = one
+    article in a hundred.
+
+    Cached as ``data/raw/tpu_monthly.csv``; delete it to refresh. Downloading needs ``openpyxl``.
+    """
+    def download() -> pd.Series:
+        r = requests.get(TPU_URL, headers=_BROWSER, timeout=60)
+        r.raise_for_status()
+        df = pd.read_excel(io.BytesIO(r.content), sheet_name="TPU_MONTHLY", engine="openpyxl")
+        df = df[["DATE", "TPU"]].dropna()
+        return _month_start(pd.Series(pd.to_numeric(df["TPU"]).values, index=pd.to_datetime(df["DATE"])))
+    return _external_series("tpu_monthly", download, cache)

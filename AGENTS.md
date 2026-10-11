@@ -125,9 +125,10 @@ See `references/data_sources.md` for the inventory. The ones that bite:
   or from a gitignored `.env` at the repo root; without it they are skipped
   with a note, not an error. FRED's keyless CSV endpoint times out from some
   networks; the API with a key works.
-- GSCPI (NY Fed) and Brent (EIA) have no API. `helpers/data.py` downloads
-  their Excel files once (needs `xlrd`, in the dev extras) and caches
-  `data/raw/gscpi.csv` and `data/raw/brent_monthly.csv`, which are committed.
+- GSCPI (NY Fed), Brent (EIA) and TPU (Caldara et al.) have no API. `helpers/data.py`
+  downloads their Excel files once (needs `xlrd`, and `openpyxl` for TPU, both in the
+  dev extras) and caches `data/raw/gscpi.csv`, `data/raw/brent_monthly.csv` and
+  `data/raw/tpu_monthly.csv`, which are committed. Delete a cache file to refresh it.
 - `data/raw/boc_mpr_forecasts.csv` does not exist yet, so the MPR benchmark
   logs `DATA_UNAVAILABLE`. That is expected, not a bug.
 
