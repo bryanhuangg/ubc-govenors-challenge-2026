@@ -52,7 +52,7 @@ def var_inflation(mode="slide", figsize=None):
     d = _forecast()
     d = d[d.date >= "2023-07-01"]   # three years of history leaves room for the forecast
     P = bg.P
-    labels = ["CPI total", "CPI-trim", "BoC July MPR", "68% band"]
+    labels = ["CPI total", "CPI-trim", "68% band"]
     cv = bg.make_canvas(
         title="Headline stays above target; core is already at 2%", mode=mode, figsize=figsize,
         subtitle="Year-over-year %, quarterly. Dashed: SBVAR forecast (median).",
@@ -62,18 +62,12 @@ def var_inflation(mode="slide", figsize=None):
     _forecast_region(ax, d)
     _history_and_forecast(ax, d, "cpi_total", P["primary"], lw)
     _history_and_forecast(ax, d, "cpi_trim", P["accent"], lw)
-    m = d.dropna(subset=["boc_mpr_cpi_total"])
-    m = m[m.forecast == 1]
-    ax.plot(m.date, m.boc_mpr_cpi_total, color=P["series"][2], linewidth=lw * 0.8, linestyle=(0, (1, 1.5)), marker="o",
-            markersize=4 * cv.scale, zorder=3)
     ax.axhline(2, color=bg.N("zero_line"), linewidth=1.1, linestyle=(0, (4, 3)), zorder=1.5)
     ax.yaxis.set_major_formatter(bg.fmt("{x:.1f}%"))
     ax.set_ylim(1.0, 4.5)
     bg.style_axes(ax, "y")
     bg.date_ticks(ax, d.date, 12)
-    handles = [_line(P["primary"]), _line(P["accent"]),
-               Line2D([0], [0], color=P["series"][2], linewidth=2, linestyle=(0, (1, 1.5)), marker="o", markersize=5),
-               Patch(color=P["primary"], alpha=0.18, linewidth=0)]
+    handles = [_line(P["primary"]), _line(P["accent"]), Patch(color=P["primary"], alpha=0.18, linewidth=0)]
     return bg.finish(cv, handles, labels)
 
 
@@ -149,7 +143,7 @@ def var_numbers():
     trim_h1 = f.loc[:q("2027-04-01"), "cpi_trim"]
     return dict(
         var_cpi_2026q4=f.loc[q("2026-10-01"), "cpi_total"], var_cpi_2027q2=f.loc[q("2027-04-01"), "cpi_total"],
-        var_cpi_2027q4=f.loc[q("2027-10-01"), "cpi_total"], var_mpr_2027q4=f.loc[q("2027-10-01"), "boc_mpr_cpi_total"],
+        var_cpi_2027q4=f.loc[q("2027-10-01"), "cpi_total"],
         var_trim_now=d[d.forecast == 0].cpi_trim.iloc[-1], var_trim_lo=trim_h1.min(), var_trim_hi=trim_h1.max(),
         var_rate_lo=f.policy_rate.min(), var_rate_hi=f.policy_rate.max(),
         var_rate_now=rate["history"].dropna().iloc[-1],
