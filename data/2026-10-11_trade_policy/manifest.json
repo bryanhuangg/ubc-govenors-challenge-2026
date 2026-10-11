@@ -1,0 +1,71 @@
+{
+  "analysis_date": "2026-10-11",
+  "macro_sample": "1996Q2-2026Q2",
+  "macro_rows": 121,
+  "vintage": "Official endpoints retrieved 2026-10-11; not the exact frozen vintage of the team's original notebook.",
+  "macro_series": {
+    "BCPI_GROWTH": {
+      "source": "Valet M.BCPI",
+      "transform": "saar",
+      "units": "percent"
+    },
+    "USDCAD": {
+      "source": "StatCan v37426 + Valet FXMUSDCAD from 2017",
+      "transform": "log100",
+      "units": "100*ln(CAD per USD)"
+    },
+    "GDP_GROWTH": {
+      "source": "StatCan v62305752",
+      "transform": "saar",
+      "units": "percent"
+    },
+    "UNEMP": {
+      "source": "StatCan v2062815",
+      "transform": "level",
+      "units": "percent"
+    },
+    "CPI_TOTAL": {
+      "source": "Valet STATIC_TOTALCPICHANGE",
+      "transform": "level",
+      "units": "percent"
+    },
+    "POLICY_RATE": {
+      "source": "Valet V39079 + StatCan v122530 - 0.25 before 2009",
+      "transform": "level",
+      "units": "percent"
+    },
+    "CPI_TRIM": {
+      "source": "Valet CPI_TRIM",
+      "transform": "level",
+      "units": "percent"
+    }
+  },
+  "anchors": "Four complete Q3 quarterly aggregates. GDP/CPI absent; no partial-quarter means substituted.",
+  "census": {
+    "country_code": "1220",
+    "basis": "US imports for consumption from Canada",
+    "currency": "USD",
+    "seasonal_adjustment": "none",
+    "etr": "100 * calculated duties / same-basis imports",
+    "quarter_method": "Quarter-end YTD less previous quarter-end YTD; Q1 equals March YTD.",
+    "partial_method": "July monthly + August monthly; reconciled chapter by chapter to August YTD minus June YTD.",
+    "partial_period": "2026 Jul-Aug, NOT a complete Q3",
+    "groups": "HS27 energy; HS72-73 iron/steel; HS76 aluminium; HS87 vehicles; HS44 wood; all other chapters.",
+    "detail_record": "IMP_DETL.TXT, 688-byte records; Canada at [10:14]; monthly imports/duties [73:88]/[103:118], YTD [403:418]/[433:448].",
+    "sources": [
+      "https://www.census.gov/trade/downloads/2025/Merch/im_m/IMDB2503.ZIP",
+      "https://www.census.gov/trade/downloads/2025/Merch/im_m/IMDB2506.ZIP",
+      "https://www.census.gov/trade/downloads/2025/Merch/im_m/IMDB2509.ZIP",
+      "https://www.census.gov/trade/downloads/2025/Merch/im_m/IMDB2512.ZIP",
+      "https://www.census.gov/trade/downloads/2026/Merch/im_m/IMDB2603.ZIP",
+      "https://www.census.gov/trade/downloads/2026/Merch/im_m/IMDB2606.ZIP",
+      "https://www.census.gov/trade/downloads/2026/Merch/im_m/IMDB2607.ZIP",
+      "https://www.census.gov/trade/downloads/2026/Merch/im_m/IMDB2608.ZIP"
+    ]
+  },
+  "sha256": {
+    "census_hs2_periods.csv": "ae5de5396d860033560cf756a58ab23143ebdf66ba83e3e5ce221be8915a4e7d",
+    "macro_panel.csv": "51b7d9fc483f6ccbf60a7633fd47efb46d883e361ba6d85f2341b54bc3dd111a",
+    "Q3_observed_anchors.csv": "15cd0c03a0060101116ae199972f1ad81fe3f4d8d880d36448b99bb3236324a3"
+  }
+}
