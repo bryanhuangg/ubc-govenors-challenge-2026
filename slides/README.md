@@ -11,6 +11,7 @@ Change a style file or the deck text, run one command (or push to GitHub), get a
 | [`output/BoC_Presentation.pdf`](output/BoC_Presentation.pdf) | The whole deck (25 slides) |
 | [`output/slide_plan.md`](output/slide_plan.md) | Every slide, its section, working title, owner and status |
 | [`output/preview/`](output/preview) | One PNG per slide |
+| [`output/charts/`](output/charts) | Every graph on its own, PNG and PDF, standalone titles |
 
 Style: **Layout B** (headline, progress bar of sections, plain text box), **Vintage Hues** palette, **DejaVu Sans**.
 
