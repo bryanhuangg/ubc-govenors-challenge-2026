@@ -1,0 +1,7 @@
+vintage,assigned_quarter,us_etr_on_canada_pct,canada_etr_on_us_pct,source
+before 2025,2024Q4,0.1,0.0,Bank of Canada MPR tariff assumptions (goods only)
+July 2025 MPR,2025Q2,4.4,2.6,Bank of Canada MPR (value as later revised to fixed 2024 weights)
+October 2025 MPR,2025Q3,5.9,1.0,https://www.bankofcanada.ca/publications/mpr/mpr-2025-10-29/section-8/
+January 2026 MPR,2025Q4,5.8,1.2,Bank of Canada MPR January 2026 tariff assumptions
+April 2026 MPR,2026Q1,5.1,1.5,Bank of Canada MPR April 2026 tariff assumptions
+July 2026 MPR,2026Q2,5.0,1.5,https://www.bankofcanada.ca/publications/mpr/mpr-2026-07-15/tariff-assumptions/

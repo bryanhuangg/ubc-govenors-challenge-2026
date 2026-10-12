@@ -25,6 +25,9 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   and hike later, imposed on both models: paths, the policy shocks needed and the cost of waiting.
 - `okun/` — `notebooks/2026-10-11_okun_slack_check.ipynb`: the slack checks against the Bank's
   output gap (`slack_checks.csv`, the slide 15 data), the window and drifting-u* tables and figures.
+- `tariff_shock/` — `notebooks/2026-10-11_sbvar_tariff_scenarios.ipynb`: de-escalation, current
+  regime and escalation of US tariffs through TPU, the Bank's July 2025 scenario and the ETR in the
+  SBVAR, on both ETR measures: inputs, deviations, shocks needed, red-flag checks and scenario weights.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

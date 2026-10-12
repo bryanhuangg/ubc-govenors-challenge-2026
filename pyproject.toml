@@ -20,6 +20,7 @@ dependencies = [
 dev = [
     "jupyter",
     "xlrd",  # reads the NY Fed GSCPI and EIA Brent Excel files in helpers.data
+    "openpyxl",  # reads the trade policy uncertainty (TPU) Excel file in helpers.data
 ]
 
 [tool.setuptools]
