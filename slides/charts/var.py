@@ -42,11 +42,6 @@ def _history_and_forecast(ax, d, col, color, lw, band=True):
         ax.fill_between(f.date, f[col + "_q16"], f[col + "_q84"], color=color, alpha=0.18, linewidth=0, zorder=2)
 
 
-def _forecast_region(ax, d):
-    f = d[d.forecast == 1].date
-    bg.add_band(ax, f.min() - pd.Timedelta(days=45), f.max() + pd.Timedelta(days=45), "Forecast")
-
-
 @chart("var_inflation")
 def var_inflation(mode="slide", figsize=None):
     d = _forecast()
@@ -59,7 +54,6 @@ def var_inflation(mode="slide", figsize=None):
         source=SOURCE, notes="Bands: 68% posterior interval.", legend_labels=labels)
     ax = cv.axes[0]
     lw = bg.line_width(mode)
-    _forecast_region(ax, d)
     _history_and_forecast(ax, d, "cpi_total", P["primary"], lw)
     _history_and_forecast(ax, d, "cpi_trim", P["accent"], lw)
     ax.axhline(2, color=bg.N("zero_line"), linewidth=1.1, linestyle=(0, (4, 3)), zorder=1.5)
@@ -82,7 +76,6 @@ def var_gdp(mode="slide", figsize=None):
         source=SOURCE, notes="Bands: 68% posterior interval.", legend_labels=["GDP growth", "68% band"])
     ax = cv.axes[0]
     lw = bg.line_width(mode)
-    _forecast_region(ax, d)
     _history_and_forecast(ax, d, "gdp_growth", P["primary"], lw)
     ax.axhline(0, color=bg.N("zero_line"), linewidth=1.1, zorder=1.5)
     ax.yaxis.set_major_formatter(bg.fmt("{x:.0f}%"))
