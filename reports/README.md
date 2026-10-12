@@ -32,6 +32,12 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   a folder per candidate in `tests/eda/candidates.csv` plus `ranking.csv`
   and `ranking.md`. The 2026-10-03 batch is committed (force-added, without
   figures) so the team can read it on GitHub.
+- `trade_policy_exposure/` — `notebooks/2026-10-11_tariff_exposure.ipynb`:
+  sector effective tariff rates, duty concentration, fixed-weight
+  comparisons and aggregate-rate accounting decomposition.
+- `policy_paths_robustness/` — `notebooks/2026-10-11_sbvar_policy_paths_robustness.ipynb`:
+  policy-timing differences, parameter intervals and sensitivity checks.
+  These are not identified tariff-shock forecasts.
 
 To keep a report the team should see, add it deliberately:
 
