@@ -2,5 +2,4 @@ __pycache__/
 *.pyc
 .venv/
 build_output/
-output/charts/
 .DS_Store

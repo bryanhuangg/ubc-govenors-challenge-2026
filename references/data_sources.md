@@ -60,6 +60,8 @@ ID per series); the IDs below were resolved against the APIs that day.
 | Labour | BOS labour shortages (% firms, 1997Q3) and intensity (balance, 2001) | Valet | `INDINF_SLSALLSEC_Q`, `INDINF_BOS_LSI_Q` |
 | Labour | BOS future employment, double-weighted balance (2017 onward only; the long national series is on the BOS data page, not Valet) | Valet | `BOS_EMPLOYMENT_MAGNITUDE` |
 | Labour | LFS: participation rate, prime-age employment rate, labour force level; Ontario and Quebec unemployment (SA) | StatCan 14-10-0287-01 | `v2062816`, `v2062952`, `v2062810`; `v2063949`, `v2063760` |
+| Labour | LFS by age (SA): labour force 15-24, 25-54, 55+; unemployment rate 15-24, 25-54, 55+; population 15+ | StatCan 14-10-0287-01 | `v2062837`, `v2062945`, `v2062972`; `v2062842`, `v2062950`, `v2062977`; `v2062809` (used by `helpers.okun`) |
+| Labour | BOS capacity pressures, some and significant (% firms) and labour shortages (% firms), quarterly | Valet | `CAPACITYSOME`, `CAPACITYSIGNIF`, `LABSHORTYES` (used by `helpers.okun`) |
 | Labour | Average hourly wage, all employees (NSA, 1997) | StatCan 14-10-0063-01 | `v2132579` |
 | Labour | SEPH average weekly earnings, industrial aggregate (SA, 2001) | StatCan 14-10-0223-01 | `v1544290282` |
 | Labour | Unit labour cost, business sector (index, SA, 1981) | StatCan 36-10-0206-01 | `v1409159` |

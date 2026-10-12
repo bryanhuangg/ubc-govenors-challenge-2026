@@ -21,6 +21,10 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   in levels.
 - `cpi_trim/` — `notebooks/2026-10-06_sbvar_cpi_trim.ipynb`: the final model with CPI-trim in
   place of CPI total: both forecasts and policy-rate paths, responses and backtests.
+- `policy_paths/` — `notebooks/2026-10-11_sbvar_policy_paths.ipynb`: hold, hike now, or hold
+  and hike later, imposed on both models: paths, the policy shocks needed and the cost of waiting.
+- `okun/` — `notebooks/2026-10-11_okun_slack_check.ipynb`: the slack checks against the Bank's
+  output gap (`slack_checks.csv`, the slide 15 data), the window and drifting-u* tables and figures.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

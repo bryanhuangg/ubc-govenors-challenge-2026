@@ -11,6 +11,7 @@ Change a style file or the deck text, run one command (or push to GitHub), get a
 | [`output/BoC_Presentation.pdf`](output/BoC_Presentation.pdf) | The whole deck (25 slides) |
 | [`output/slide_plan.md`](output/slide_plan.md) | Every slide, its section, working title, owner and status |
 | [`output/preview/`](output/preview) | One PNG per slide |
+| [`output/charts/`](output/charts) | Every graph on its own, PNG and PDF, standalone titles |
 
 Style: **Layout B** (headline, progress bar of sections, plain text box), **Vintage Hues** palette, **DejaVu Sans**.
 
@@ -102,6 +103,9 @@ The build stops with a message instead of producing a bad slide.
 
 ## Notes
 
+- The VAR forecast slides (18 and 19, `charts/var.py`) read `data/var_forecast.csv` and `data/var_policy_paths.csv`,
+  which `notebooks/2026-10-06_sbvar_cpi_trim.ipynb` and `notebooks/2026-10-11_sbvar_policy_paths.ipynb` write on every
+  run. Rerun those notebooks to update them; do not edit the CSVs by hand.
 - Sample charts use project data copied into `data/` (EIA, Statistics Canada, FRED). Deck subtitle, section 4 and closing
   are placeholders; chart wording is draft.
 - Fonts: slides and graphs use the installed family named in `fonts.toml` (DejaVu Sans ships with matplotlib).
