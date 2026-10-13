@@ -1,0 +1,215 @@
+{
+  "policy_vintage": "2026-10-13",
+  "scenario_definitions_approved_by_user": true,
+  "scope": "Custom tariff components, not official BoC escalation/de-escalation forecasts",
+  "program_code_verification": {
+    "verified": true,
+    "sources": [
+      "https://www.census.gov/foreign-trade/reference/codes/csc.html",
+      "https://www.census.gov/foreign-trade/reference/codes/rp.html"
+    ],
+    "USMCA": [
+      "S",
+      "S+"
+    ],
+    "free_rate_provisions": [
+      "10",
+      "18",
+      "19"
+    ],
+    "requires_zero_calculated_duties": true
+  },
+  "legal_sources": [
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/09/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset-canadian-discrimination-against-the-united-states-with-respect-to-motor-vehicles/",
+      "file": "policy_e0047d57b0fa.html",
+      "sha256": "b8a4b9a14db250b9788483324946853b92be474f6f0de6c16226ddc1bb314861",
+      "downloaded_utc": "2026-10-13T19:03:35.713931+00:00"
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/09/excluding-certain-canadian-alcoholic-beverages-from-importation-into-the-united-states-in-response-to-continued-discrimination-against-the-commerce-of-the-united-states-with-respect-to-alcoholic-bever/",
+      "file": "policy_1e811c095842.html",
+      "sha256": "a773539ce4727926e17e8e38f928468e06c341927c37dfcf4a9d2a3a368bd5ba",
+      "downloaded_utc": "2026-10-13T19:03:37.706013+00:00"
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/09/excluding-certain-canadian-products-from-importation-into-the-united-states-in-response-to-continued-discrimination-against-the-commerce-of-the-united-states-with-respect-to-dairy/",
+      "file": "policy_d65b6eb7c7fa.html",
+      "sha256": "7d3ea3b28f18291d5af099fc6a2f1c7f432655aaab122adeaca4fcf256775de3",
+      "downloaded_utc": "2026-10-13T19:03:39.788558+00:00"
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/07/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-motor-vehicles/",
+      "file": "policy_3db5b93d8554.html",
+      "sha256": "6bd1f43023fbe1bc4e468dfeef37033a149ac347df951d5b04f45f8170fed821",
+      "downloaded_utc": "2026-10-13T19:03:42.125847+00:00"
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/07/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-alcoholic-beverages/",
+      "file": "policy_89c9e010a163.html",
+      "sha256": "2358f1fb5973b04e799d43ea004f489663cf38453d7401c912c39547520ac920",
+      "downloaded_utc": "2026-10-13T19:03:44.547827+00:00"
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/09/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset-canadian-discrimination-against-the-united-states-with-respect-to-motor-vehicles/#wp--skip-link--target",
+      "file": "policy_821c9903307b.html",
+      "sha256": "a377ea95cad9caa0fa0d0c1c2a5a976c498004b602f5b5f718516d8a48deae97",
+      "downloaded_utc": "2026-10-13T19:03:47.005881+00:00"
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/09/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-alcoholic-beverages/",
+      "file": "policy_b92aec7c8f71.html",
+      "sha256": "ebb502491735810280d90da8d6a6092482e5a6f396acfc5ea1b430567e7125e1",
+      "downloaded_utc": "2026-10-13T19:03:49.346685+00:00"
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/09/excluding-certain-canadian-products-from-importation-into-the-united-states-in-response-to-continued-discrimination-against-the-commerce-of-the-united-states-with-respect-to-motor-vehicles/",
+      "file": "policy_904fe83079d8.html",
+      "sha256": "cf908c33ed26effa7868bc4d7334bc87b56f276c320031963588f325fbf0d626",
+      "downloaded_utc": "2026-10-13T19:03:52.172664+00:00"
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/07/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-dairy/",
+      "file": "policy_61c477406f7f.html",
+      "sha256": "afadd0bdb0b4d2cf124cad698b68e3bd76ac8a02f23f47be4aee4bffa1375cfb",
+      "downloaded_utc": "2026-10-13T19:03:55.033858+00:00"
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/09/excluding-certain-canadian-alcoholic-beverages-from-importation-into-the-united-states-in-response-to-continued-discrimination-against-the-commerce-of-the-united-states-with-respect-to-alcoholic-bever/#wp--skip-link--target",
+      "file": "policy_5d4a44e10372.html",
+      "sha256": "a773539ce4727926e17e8e38f928468e06c341927c37dfcf4a9d2a3a368bd5ba",
+      "downloaded_utc": "2026-10-13T19:03:58.005726+00:00"
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/09/excluding-certain-canadian-products-from-importation-into-the-united-states-in-response-to-continued-discrimination-against-the-commerce-of-the-united-states-with-respect-to-dairy/#wp--skip-link--target",
+      "file": "policy_884710ae9df2.html",
+      "sha256": "7d3ea3b28f18291d5af099fc6a2f1c7f432655aaab122adeaca4fcf256775de3",
+      "downloaded_utc": "2026-10-13T19:04:00.306565+00:00"
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/07/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-motor-vehicles/#wp--skip-link--target",
+      "file": "policy_b29ec374a8b0.html",
+      "sha256": "6bd1f43023fbe1bc4e468dfeef37033a149ac347df951d5b04f45f8170fed821",
+      "downloaded_utc": "2026-10-13T19:04:03.219464+00:00"
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/07/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-alcoholic-beverages/#wp--skip-link--target",
+      "file": "policy_f931ecd67629.html",
+      "sha256": "2358f1fb5973b04e799d43ea004f489663cf38453d7401c912c39547520ac920",
+      "downloaded_utc": "2026-10-13T19:04:05.570054+00:00"
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/09/ANNEX-I-AUTO.pdf",
+      "file": "01_ANNEX-I-AUTO.pdf",
+      "sha256": "1db80c418a73075e3c26340b998ac491c08f470ee2b050a8acb71f62bad962a4",
+      "downloaded_utc": "2026-10-13T19:04:08.653959+00:00",
+      "annex_title": "ANNEX I",
+      "parent": "https://www.whitehouse.gov/presidential-actions/2026/09/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset-canadian-discrimination-against-the-united-states-with-respect-to-motor-vehicles/#wp--skip-link--target"
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/09/ANNEX-II-AUTO.pdf",
+      "file": "02_ANNEX-II-AUTO.pdf",
+      "sha256": "12af1698a894001ceff9615ea9bd68add56dc8ac6635ff3e707e4f44ba7aa7bf",
+      "downloaded_utc": "2026-10-13T19:04:10.966630+00:00",
+      "annex_title": "ANNEX II",
+      "parent": "https://www.whitehouse.gov/presidential-actions/2026/09/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset-canadian-discrimination-against-the-united-states-with-respect-to-motor-vehicles/#wp--skip-link--target"
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/09/ANNEX-I-ALCOHOL.pdf",
+      "file": "03_ANNEX-I-ALCOHOL.pdf",
+      "sha256": "6e503577e5efe29eebc19068ac53a25446db1cb9cd31db41c574e9f46208f64b",
+      "downloaded_utc": "2026-10-13T19:04:13.336655+00:00",
+      "annex_title": "ANNEX",
+      "parent": "https://www.whitehouse.gov/presidential-actions/2026/09/excluding-certain-canadian-alcoholic-beverages-from-importation-into-the-united-states-in-response-to-continued-discrimination-against-the-commerce-of-the-united-states-with-respect-to-alcoholic-bever/#wp--skip-link--target"
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/09/ANNEX-I-DAIRY.pdf",
+      "file": "04_ANNEX-I-DAIRY.pdf",
+      "sha256": "6df69657f7f92d875e680c8855c42b8e6d873170aa020b0625a0d4d718f7a12c",
+      "downloaded_utc": "2026-10-13T19:04:15.554745+00:00",
+      "annex_title": "ANNEX",
+      "parent": "https://www.whitehouse.gov/presidential-actions/2026/09/excluding-certain-canadian-products-from-importation-into-the-united-states-in-response-to-continued-discrimination-against-the-commerce-of-the-united-states-with-respect-to-dairy/#wp--skip-link--target"
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/07/ANNEX-I-3.pdf",
+      "file": "05_ANNEX-I-3.pdf",
+      "sha256": "4adb59bafb85a0a5c13ec3d7ee56c251fa6a5b2f7d6901de11ad01bf4d8f5da2",
+      "downloaded_utc": "2026-10-13T19:04:17.699550+00:00",
+      "annex_title": "ANNEX I",
+      "parent": "https://www.whitehouse.gov/presidential-actions/2026/07/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-motor-vehicles/#wp--skip-link--target"
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/07/Annex-II-2.pdf",
+      "file": "06_Annex-II-2.pdf",
+      "sha256": "799a5e58a920ee614e7a685e21cb11ec4592518f6f9acc418424e8281e62f818",
+      "downloaded_utc": "2026-10-13T19:04:19.803306+00:00",
+      "annex_title": "ANNEX II",
+      "parent": "https://www.whitehouse.gov/presidential-actions/2026/07/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-motor-vehicles/#wp--skip-link--target"
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/07/ANNEX-I-2.pdf",
+      "file": "07_ANNEX-I-2.pdf",
+      "sha256": "055f714425c51050f7c180c14a73f4596f74ee3dd76bb2c26a986421747e917f",
+      "downloaded_utc": "2026-10-13T19:04:21.879657+00:00",
+      "annex_title": "ANNEX I",
+      "parent": "https://www.whitehouse.gov/presidential-actions/2026/07/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-alcoholic-beverages/#wp--skip-link--target"
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/07/Annex-II-1.pdf",
+      "file": "08_Annex-II-1.pdf",
+      "sha256": "2b9237b2dcaf7dbe42ebfa408e1fa81247a1bc9b18196d48f283ac261200d24b",
+      "downloaded_utc": "2026-10-13T19:04:24.066987+00:00",
+      "annex_title": "ANNEX II",
+      "parent": "https://www.whitehouse.gov/presidential-actions/2026/07/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-alcoholic-beverages/#wp--skip-link--target"
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/09/Alcohol-Scope-Modification-Annex-I.pdf",
+      "file": "09_Alcohol-Scope-Modification-Annex-I.pdf",
+      "sha256": "0b225eccfeb454be5c438e1c2430c32268bb104b62e1241affc55c9bbf4a14c9",
+      "downloaded_utc": "2026-10-13T19:04:26.362133+00:00",
+      "annex_title": "ANNEX-1",
+      "parent": "https://www.whitehouse.gov/presidential-actions/2026/09/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-alcoholic-beverages/"
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/09/Alcohol-Scope-Modification-Annex-II.pdf",
+      "file": "10_Alcohol-Scope-Modification-Annex-II.pdf",
+      "sha256": "53cbd5a8eb06530889a55b7e74857f6e377475409722ab439127c14a5e5df089",
+      "downloaded_utc": "2026-10-13T19:04:29.000316+00:00",
+      "annex_title": "ANNEX-2",
+      "parent": "https://www.whitehouse.gov/presidential-actions/2026/09/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-alcoholic-beverages/"
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/09/ANNEX-I-MOTOR-VEHICLES.pdf",
+      "file": "11_ANNEX-I-MOTOR-VEHICLES.pdf",
+      "sha256": "6135b001a8ed0db2fb4a7c84b7cc1d746011fce79e8fd7030c1a949dadf4e7f3",
+      "downloaded_utc": "2026-10-13T19:04:31.930140+00:00",
+      "annex_title": "ANNEX",
+      "parent": "https://www.whitehouse.gov/presidential-actions/2026/09/excluding-certain-canadian-products-from-importation-into-the-united-states-in-response-to-continued-discrimination-against-the-commerce-of-the-united-states-with-respect-to-motor-vehicles/"
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/07/ANNEX-I-1.pdf",
+      "file": "12_ANNEX-I-1.pdf",
+      "sha256": "fbe8bb74a7e4ee2a46168b8e5d18f23dddfc5180f84e1394cbc7cb196e5ad758",
+      "downloaded_utc": "2026-10-13T19:04:34.859231+00:00",
+      "annex_title": "ANNEX I",
+      "parent": "https://www.whitehouse.gov/presidential-actions/2026/07/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-dairy/"
+    },
+    {
+      "url": "https://www.whitehouse.gov/wp-content/uploads/2026/07/Annex-II.pdf",
+      "file": "13_Annex-II.pdf",
+      "sha256": "69dfbd01868412fd0a1a16a82b76bb3b8d83113683e2505c526cd079ae7a1d8d",
+      "downloaded_utc": "2026-10-13T19:04:37.298221+00:00",
+      "annex_title": "ANNEX II",
+      "parent": "https://www.whitehouse.gov/presidential-actions/2026/07/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united-states-with-respect-to-dairy/"
+    }
+  ],
+  "consolidated_HTS": {
+    "edition": "2026 Revision 21",
+    "url": "https://hts.usitc.gov/reststop/file?release=currentRelease&filename=Chapter%2099",
+    "sha256": "07911877d541dce23ddef3f89aa05503faa5acb03fd95715f4ee1ba9ea2a53ad"
+  },
+  "future_policy_freeze": "October 13 scope held constant. Announced later measures, including Dec 4 polysilicon rules, not projected. Not a complete current-policy forecast.",
+  "original_2025_ratio_proposal": "SUPERSEDED. No 2025 5/2/13 bridge used in this run.",
+  "extraction_flag_note": "The archived raw manifest says rate-provision meaning was not yet verified at extraction time; it was subsequently verified against the Census sources above.",
+  "new_code_author": "Irissie analysis, prepared with Codex assistance; no new estimator"
+}

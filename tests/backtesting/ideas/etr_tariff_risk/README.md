@@ -6,6 +6,8 @@ and [assumptions](../../../../notebooks/2026-10-13_tariff_risk_assumptions.md).
 The additional executed English notebooks include visible code provenance,
 data sources, diagnostic failures and all final results:
 
+- [Custom 2026 tariff-component risk comparison](../../../../notebooks/2026-10-13_2026_tariff_component_risk.ipynb)
+  and [policy/calibration assumptions](../../../../notebooks/2026-10-13_2026_tariff_component_assumptions.md)
 - [ETR innovation primary and prior check](../../../../notebooks/2026-10-13_ETR_innovation_responses.ipynb)
 - [Complete ETR ordering/lag sensitivity](../../../../notebooks/2026-10-13_ETR_full_sensitivity.ipynb)
 - [Daniel's conditional US-export-growth paths](../../../../notebooks/2026-10-13_Daniel_US_export_growth.ipynb)
@@ -35,8 +37,62 @@ the team's main forecast, a pure tariff-policy shock or validation of hold.
 
 This is a standalone evaluation idea, not an installed subpackage. The public
 entry points are `run.py` (ETR external paths) and `extensions.py` (ETR
-innovations and export paths); no setuptools package mapping changes are needed.
+innovations and export paths), plus `policy_components.py` (2026 tariff-component
+calibration and comparison); no setuptools package mapping changes are needed.
 Generated files go to `reports/` or an explicitly selected output directory.
+
+## Custom 2026 tariff components
+
+The new comparison translates the user-approved additional 10% tariff on
+currently CUSMA-free goods outside retained Section 232/338 measures, and
+withdrawal of Section 338 additional 50% duties, into two ETR measures. It
+does not use the superseded July 2025 5/2/13 ratio bridge. Current bans remain
+fixed and their volume losses are unquantified. October 13 policy coverage is
+frozen, rather than predicting announced subsequent or future policy changes.
+
+HTS10/program/rate-provision records reconcile with the frozen Q2 dollar totals.
+Entry-specific material/use/patent conditions remain unobserved. Both broad
+screening endpoints are disclosed, with no selected midpoint; they are not
+exact legal or probabilistic bounds. The reference input is computational,
+not observed October ETR or a complete current-policy forecast. Paired
+differences are reported, not absolute current-policy predictions.
+
+The p8 external paths start changing in 2026Q4; their unchanged ten-quarter
+forecast ends 2028Q4. P2 ETR innovations use the same calibrated initial
+change, followed by endogenous dynamics. They do not implement a permanent
+tariff path. All existing prior/order/lag checks remain. The main full-history
+six-variable p8 forecast is preserved.
+
+```powershell
+python tests/backtesting/ideas/etr_tariff_risk/policy_components.py --check
+python tests/backtesting/ideas/etr_tariff_risk/policy_components.py --read
+python tests/backtesting/ideas/etr_tariff_risk/policy_components.py --calibrate <fresh-calibration-directory>
+```
+
+Run All replays hash-checked saved CSV/JSON evidence and source code, writes its
+own ignored log, and performs no estimation or downloads. For an explicit raw
+rerun, `--estimate` requires `--calibration`, `--external-run`,
+`--aggregate-innovations`, `--weighted-innovations`, `--repo` and a fresh
+`--output`. The first is the directory produced by `--calibrate`; the next
+three are completed audited raw studies with retained draws. Configure
+`RSCRIPT` and the R library using the existing project mechanism. No raw draws
+are embedded in Git. The unchanged external R runs all cases directly; the
+unchanged innovation fits are reused because their historical inputs and
+estimation settings do not change. `--validated-direct-run` can instead
+recheck completed direct R runs and write analysis in a fresh directory; this
+never replaces their outputs or claims another new set of R fits.
+
+The recorded comparison verifies 48 original R runs and 12 seed1 export pairs.
+Posterior objects and ending RNG states remain identical. The aggregate prior
+comparison uses the existing stationary=True fit with byte-identical input
+to stationary=False. Native FX responses retain all finite 100-log draws;
+four optional exponentiated-FX tail means overflowed in the preliminary
+analysis and are disclosed rather than repaired by discarding unstable draws.
+
+GDP escalation medians are negative at the common endpoint, while CPI medians
+disagree across p8 paths and p2 innovations. Wide posterior intervals,
+substantial instability and large extrapolation keep these as appendix
+research. They do not validate hold or identify tariff causality.
 
 ## Read and check without fitting
 

@@ -34,6 +34,11 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   per-notebook `results_log.csv` files. Explicit fresh runs retain original R
   outputs, posterior exports and diagnostics in separate directories. See the
   same evaluation README for the `extensions.py` public entry point.
+- `etr_policy_components/` — `notebooks/2026-10-13_2026_tariff_component_risk.ipynb`:
+  hash-checked reading caches, comparison figures and its own `results_log.csv`.
+  Fresh raw runs and the preserved preliminary-analysis failures remain in the
+  explicitly selected external output directory. The public entry point is
+  `tests/backtesting/ideas/etr_tariff_risk/policy_components.py`.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

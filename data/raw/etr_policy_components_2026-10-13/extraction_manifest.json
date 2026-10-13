@@ -1,0 +1,406 @@
+[
+  {
+    "source": "https://www.census.gov/trade/downloads/2026/Merch/im_m/IMDB2603.ZIP",
+    "retrieved_utc": "2026-10-13T19:07:08.561756+00:00",
+    "archive_last_modified": "Tue, 06 Oct 2026 12:37:24 GMT",
+    "archive_bytes": 169228219,
+    "detail_crc32": "0c2294d4",
+    "detail_bytes": 1049409270,
+    "CRC_verified": true,
+    "layout_matches_frozen": true,
+    "all_HS2_and_country_dollars_match_frozen": true,
+    "canada_records": 70327,
+    "grouped_rows": 24100,
+    "csv_sha256": "2257c87be62846bdd201effc32741562e0f5033d30183ef2fd5d6507de62b331",
+    "previous_data_builder_sha256": "dbbcaa74848855fd5e67e9ded9f42fcba6acf9650be23b4da27c8f73c7d207ce",
+    "rate_provision_meaning_not_yet_verified": true,
+    "parsed_field_positions_zero_based": {
+      "COMMODITY": [
+        0,
+        10
+      ],
+      "CTY_CODE": [
+        10,
+        14
+      ],
+      "CTY_SUBCO": [
+        14,
+        16
+      ],
+      "DIST_ENTRY": [
+        16,
+        18
+      ],
+      "DIST_UNLAD": [
+        18,
+        20
+      ],
+      "RATE_PROV": [
+        20,
+        22
+      ],
+      "YEAR": [
+        22,
+        26
+      ],
+      "MONTH": [
+        26,
+        28
+      ],
+      "CARDS_MO": [
+        28,
+        43
+      ],
+      "CON_QY": [
+        388,
+        403
+      ],
+      "CON_VAL_MO": [
+        73,
+        88
+      ],
+      "DUT_VAL_MO": [
+        88,
+        103
+      ],
+      "CAL_DUT_MO": [
+        103,
+        118
+      ],
+      "CON_CHA_MO": [
+        118,
+        133
+      ],
+      "CON_CIF_MO": [
+        133,
+        148
+      ],
+      "GEN_QY": [
+        493,
+        508
+      ],
+      "GEN_VAL_MO": [
+        178,
+        193
+      ],
+      "GEN_CHA_MO": [
+        193,
+        208
+      ],
+      "GEN_CIF_MO": [
+        208,
+        223
+      ],
+      "AIR_VAL_MO": [
+        223,
+        238
+      ],
+      "AIR_WGT_MO": [
+        238,
+        253
+      ],
+      "AIR_CHA_MO": [
+        253,
+        268
+      ],
+      "VES_VAL_MO": [
+        268,
+        283
+      ],
+      "VES_WGT_MO": [
+        283,
+        298
+      ],
+      "VES_CHA_MO": [
+        298,
+        313
+      ],
+      "CNT_VAL_MO": [
+        313,
+        328
+      ],
+      "CNT_WGT_MO": [
+        328,
+        343
+      ],
+      "CNT_CHA_MO": [
+        343,
+        358
+      ],
+      "CARDS_YR": [
+        358,
+        373
+      ],
+      "CON_VAL_YR": [
+        403,
+        418
+      ],
+      "DUT_VAL_YR": [
+        418,
+        433
+      ],
+      "CAL_DUT_YR": [
+        433,
+        448
+      ],
+      "CON_CHA_YR": [
+        448,
+        463
+      ],
+      "CON_CIF_YR": [
+        463,
+        478
+      ],
+      "GEN_VAL_YR": [
+        508,
+        523
+      ],
+      "GEN_CHA_YR": [
+        523,
+        538
+      ],
+      "GEN_CIF_YR": [
+        538,
+        553
+      ],
+      "AIR_VAL_YR": [
+        553,
+        568
+      ],
+      "AIR_WGT_YR": [
+        568,
+        583
+      ],
+      "AIR_CHA_YR": [
+        583,
+        598
+      ],
+      "VES_VAL_YR": [
+        598,
+        613
+      ],
+      "VES_WGT_YR": [
+        613,
+        628
+      ],
+      "VES_CHA_YR": [
+        628,
+        643
+      ],
+      "CNT_VAL_YR": [
+        643,
+        658
+      ],
+      "CNT_WGT_YR": [
+        658,
+        673
+      ],
+      "CNT_CHA_YR": [
+        673,
+        688
+      ]
+    }
+  },
+  {
+    "source": "https://www.census.gov/trade/downloads/2026/Merch/im_m/IMDB2606.ZIP",
+    "retrieved_utc": "2026-10-13T19:07:42.659071+00:00",
+    "archive_last_modified": "Tue, 06 Oct 2026 12:37:40 GMT",
+    "archive_bytes": 204721869,
+    "detail_crc32": "a8111f8d",
+    "detail_bytes": 1513666110,
+    "CRC_verified": true,
+    "layout_matches_frozen": true,
+    "all_HS2_and_country_dollars_match_frozen": true,
+    "canada_records": 97559,
+    "grouped_rows": 30255,
+    "csv_sha256": "b7b204aeef17733d82f28c477ba927b53fb2bc4b2ca227e04df0d1a1f0ec66ec",
+    "previous_data_builder_sha256": "dbbcaa74848855fd5e67e9ded9f42fcba6acf9650be23b4da27c8f73c7d207ce",
+    "rate_provision_meaning_not_yet_verified": true,
+    "parsed_field_positions_zero_based": {
+      "COMMODITY": [
+        0,
+        10
+      ],
+      "CTY_CODE": [
+        10,
+        14
+      ],
+      "CTY_SUBCO": [
+        14,
+        16
+      ],
+      "DIST_ENTRY": [
+        16,
+        18
+      ],
+      "DIST_UNLAD": [
+        18,
+        20
+      ],
+      "RATE_PROV": [
+        20,
+        22
+      ],
+      "YEAR": [
+        22,
+        26
+      ],
+      "MONTH": [
+        26,
+        28
+      ],
+      "CARDS_MO": [
+        28,
+        43
+      ],
+      "CON_QY": [
+        388,
+        403
+      ],
+      "CON_VAL_MO": [
+        73,
+        88
+      ],
+      "DUT_VAL_MO": [
+        88,
+        103
+      ],
+      "CAL_DUT_MO": [
+        103,
+        118
+      ],
+      "CON_CHA_MO": [
+        118,
+        133
+      ],
+      "CON_CIF_MO": [
+        133,
+        148
+      ],
+      "GEN_QY": [
+        493,
+        508
+      ],
+      "GEN_VAL_MO": [
+        178,
+        193
+      ],
+      "GEN_CHA_MO": [
+        193,
+        208
+      ],
+      "GEN_CIF_MO": [
+        208,
+        223
+      ],
+      "AIR_VAL_MO": [
+        223,
+        238
+      ],
+      "AIR_WGT_MO": [
+        238,
+        253
+      ],
+      "AIR_CHA_MO": [
+        253,
+        268
+      ],
+      "VES_VAL_MO": [
+        268,
+        283
+      ],
+      "VES_WGT_MO": [
+        283,
+        298
+      ],
+      "VES_CHA_MO": [
+        298,
+        313
+      ],
+      "CNT_VAL_MO": [
+        313,
+        328
+      ],
+      "CNT_WGT_MO": [
+        328,
+        343
+      ],
+      "CNT_CHA_MO": [
+        343,
+        358
+      ],
+      "CARDS_YR": [
+        358,
+        373
+      ],
+      "CON_VAL_YR": [
+        403,
+        418
+      ],
+      "DUT_VAL_YR": [
+        418,
+        433
+      ],
+      "CAL_DUT_YR": [
+        433,
+        448
+      ],
+      "CON_CHA_YR": [
+        448,
+        463
+      ],
+      "CON_CIF_YR": [
+        463,
+        478
+      ],
+      "GEN_VAL_YR": [
+        508,
+        523
+      ],
+      "GEN_CHA_YR": [
+        523,
+        538
+      ],
+      "GEN_CIF_YR": [
+        538,
+        553
+      ],
+      "AIR_VAL_YR": [
+        553,
+        568
+      ],
+      "AIR_WGT_YR": [
+        568,
+        583
+      ],
+      "AIR_CHA_YR": [
+        583,
+        598
+      ],
+      "VES_VAL_YR": [
+        598,
+        613
+      ],
+      "VES_WGT_YR": [
+        613,
+        628
+      ],
+      "VES_CHA_YR": [
+        628,
+        643
+      ],
+      "CNT_VAL_YR": [
+        643,
+        658
+      ],
+      "CNT_WGT_YR": [
+        658,
+        673
+      ],
+      "CNT_CHA_YR": [
+        673,
+        688
+      ]
+    }
+  }
+]
