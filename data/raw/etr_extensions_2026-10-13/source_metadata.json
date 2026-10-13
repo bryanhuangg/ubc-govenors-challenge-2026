@@ -1,0 +1,37 @@
+{
+  "macro_vintage_utc": "2026-10-12T01:42:45.075975+00:00",
+  "macro_full_history": [
+    "1996Q2",
+    "2026Q2",
+    121
+  ],
+  "extension_sample": [
+    "2015Q1",
+    "2026Q2",
+    46
+  ],
+  "macro_input": "Reuse unchanged files in data/raw/etr_tariff_risk_2026-10-13. No source refresh.",
+  "weighted_definition": "fixed-2024 six-group weighted ETR; energy HS27, iron/steel HS72+73, aluminium HS76, vehicles HS87, wood HS44, other",
+  "weighted_supplied_zip_sha256": "28b56d759ef797c2853c3f0a87f569d930fb59efda8096f3ca47bab97adc591b",
+  "export_download": {
+    "url": "https://www150.statcan.gc.ca/n1/tbl/csv/12100127-eng.zip",
+    "download_utc": "2026-10-13T08:34:20.062224+00:00",
+    "sha256": "1542870f6adb816a3adda486db534adbe2571a917973d9028ec6c3577c7aab93"
+  },
+  "export_monthly_check": {
+    "source_url": "https://www150.statcan.gc.ca/n1/tbl/csv/12100011-eng.zip",
+    "zip_sha256": "4e6dd9a3d9ce65f4e27ba947f4b8196ed3fb2ee02b5ba0e42bc0fca0198dba37",
+    "quarters_checked": 118,
+    "max_abs_difference_CAD_millions": 0.10000000000582077,
+    "rounding_tolerance_CAD_millions": 0.151,
+    "passed": true
+  },
+  "incomplete_2026Q3_used": false,
+  "no_data_refresh": true,
+  "caveats": [
+    "ETR is US duties on imports from Canada, not Canadian import tariffs.",
+    "Fixed group weights do not remove within-group mix or identify policy shocks.",
+    "Exports are nominal merchandise exports in CAD, not real volumes or services.",
+    "Macro and export data have recorded, different retrieval vintages."
+  ]
+}

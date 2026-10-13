@@ -1,0 +1,13 @@
+{
+  "data_sources.csv": "58461392af81f401b97afd41cb50d5ddd89e04db8ad6295ada8a1089cc95a4bd",
+  "monthly_quarterly_reconciliation.csv": "0fb3307f002435e66723f4b4a074c0311e968f4eb07d026fb361183d7a6e3252",
+  "panel_etr_aggregate.csv": "2aed59d807e53cc7e34edc12aa5b098fe22aa42a0856c3411b73f493e3b940e6",
+  "panel_etr_weighted.csv": "4332a79b2b7a0452e703834b6eeb550799858e5996aba58b67c7fb82505bb2c4",
+  "panel_exports.csv": "4107ecff7c0e5c5206e9602e9153bb0429ee8abb1af5a59043e03227c3199c68",
+  "path_exports_persistent_minus1pp.csv": "c986a776d2edaadbfaf160ee04fdfda78d559b3527563c2a1cc98ebe88707ced",
+  "path_exports_reference.csv": "577bdabaa467c4c646c317974931f4f77a55445d6e6c997f1841bdb24f30a74f",
+  "path_exports_temporary_minus1pp.csv": "362fee42a41a90ca2c5f7bb98fce6812767078d96347db5b18f84a82ec034ff8",
+  "statcan_12100127_metadata.csv": "262383be8dd9a7af129ea1640f56a3c057203fc56b03dc3f44a8a346cf89c833",
+  "US_exports_quarterly_with_growth.csv": "bf99a4496a394853bad56ab44fb7046e1f4eb59b574349a7ff8b21fecb4c9bc2",
+  "source_metadata.json": "9a8d3027b97655b4cc45e11a6a0894feb3133e5d748e9c38e40566e890e7f05b"
+}

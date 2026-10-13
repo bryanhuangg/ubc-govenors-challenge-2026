@@ -29,6 +29,11 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   saved-evidence reading caches and `notebook/results_log.csv`; explicit fresh
   runs contain the pinned-source p8 controls, ETR paths, retained draws,
   validation and diagnostics. See `tests/backtesting/ideas/etr_tariff_risk/README.md`.
+- `etr_extensions/` — the 2026-10-13 ETR innovation, complete sensitivity and
+  Daniel US-export-growth notebooks: hash-checked saved-evidence caches and
+  per-notebook `results_log.csv` files. Explicit fresh runs retain original R
+  outputs, posterior exports and diagnostics in separate directories. See the
+  same evaluation README for the `extensions.py` public entry point.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

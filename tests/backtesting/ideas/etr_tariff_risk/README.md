@@ -1,7 +1,15 @@
-# Exploratory ETR-path risk analysis
+# Exploratory ETR and export-growth risk analysis
 
 [Read the executed notebook](../../../../notebooks/2026-10-13_tariff_risk_team_aligned_p8.ipynb)
 and [assumptions](../../../../notebooks/2026-10-13_tariff_risk_assumptions.md).
+
+The additional executed English notebooks include visible code provenance,
+data sources, diagnostic failures and all final results:
+
+- [ETR innovation primary and prior check](../../../../notebooks/2026-10-13_ETR_innovation_responses.ipynb)
+- [Complete ETR ordering/lag sensitivity](../../../../notebooks/2026-10-13_ETR_full_sensitivity.ipynb)
+- [Daniel's conditional US-export-growth paths](../../../../notebooks/2026-10-13_Daniel_US_export_growth.ipynb)
+- [Extension assumptions](../../../../notebooks/2026-10-13_ETR_extensions_assumptions.md)
 
 **Original team SBVAR estimator, with an additional posterior-export and
 scenario-analysis layer.** This is appendix research, not a replacement for
@@ -26,7 +34,8 @@ the team's main forecast, a pure tariff-policy shock or validation of hold.
   calls. No v8 bridge or proxy FX/GDP shock is used.
 
 This is a standalone evaluation idea, not an installed subpackage. The public
-entry point is `run.py`; no setuptools package mapping changes are needed.
+entry points are `run.py` (ETR external paths) and `extensions.py` (ETR
+innovations and export paths); no setuptools package mapping changes are needed.
 Generated files go to `reports/` or an explicitly selected output directory.
 
 ## Read and check without fitting
@@ -86,3 +95,62 @@ priors and 1,000/5,000 per-chain budget match the p8 comparison. Neither lag
 nor prior was selected by whether it supported a policy story. Event
 probabilities are not estimated, and these scenarios do not compare the
 welfare consequences of forced hold/hike/cut policies.
+
+## ETR innovations and Daniel's export paths
+
+Run All in the three extension notebooks reads hash-checked saved evidence,
+executes the displayed analysis/plotting code and appends its own ignored log
+under `reports/etr_extensions/`. Estimation is off by default. The primary
+notebook embeds the shared summary packet; it is committed with the other two.
+All three show the unchanged team R source verbatim, the new analysis functions,
+and a table separating direct team reuse, references and new Irissie/Codex code.
+
+The new public facade checks 26 frozen files across the two dated input folders:
+
+```powershell
+python tests/backtesting/ideas/etr_tariff_risk/extensions.py --check
+python tests/backtesting/ideas/etr_tariff_risk/extensions.py --verify-saved <raw-run-directory>
+python tests/backtesting/ideas/etr_tariff_risk/extensions.py --prepare-only --experiment exports --output <fresh-output-directory>
+```
+
+Explicit fresh estimation uses the recorded software versions above, the
+existing `RSCRIPT` lookup, the unchanged original R and pinned team external
+R. Every request starts with the original full-history p8/seed1 baseline
+and an original/export byte check. Extension-specific matched six-variable
+four-chain controls follow. No completed result is overwritten.
+
+```powershell
+python tests/backtesting/ideas/etr_tariff_risk/extensions.py --estimate --experiment innovations --measurement both --output <fresh-output-directory>
+python tests/backtesting/ideas/etr_tariff_risk/extensions.py --estimate --experiment exports --output <different-fresh-output-directory>
+```
+
+The innovation runner stops at the first failed numerical or MCMC gate. Only
+when explicitly adding `--fixed-budget-followup` does it permit the authorized
+single 5,000-burn/20,000-retained follow-up for a failed ETR configuration;
+controls never receive this follow-up. Initial failures remain on disk. Priors,
+lags, orders, seeds and thresholds are never selected by the response direction.
+Storage preflight can stop a run without deleting results. Allow several GB
+for raw draws; small summary evidence only is embedded in Git notebooks.
+
+ETR innovation research uses p2, p1/p4 sensitivities, three recursive orders
+and the p2 ETR-prior comparison on identical level data. Each draw is normalized
+to +1 pp ETR on impact; this is an innovation followed by model dynamics, not
+a permanently higher external ETR path. All ten final weighted configurations
+pass the fixed computational gate after four explicitly authorized follow-ups.
+Their unstable-draw fractions remain 45.105%–63.021%; no draw is dropped.
+
+The export study uses the team's p8 external-path interface and four chains.
+Reference annualized export growth is zero. Stress growth is -1 pp for ten
+quarters or only the first quarter. Exports are **nominal merchandise exports
+to the US in CAD**, from StatCan 12-10-0127-01, v1001838700. They are not real
+export volumes or services. Early GDP responses are negative, later intervals
+widen, and policy-rate intervals contain zero throughout. The unexpected
+appreciating USD/CAD response remains visible. The unstable-draw fraction is
+50.935%, with all draws retained.
+
+Data sources and retrieval vintages are in the notebooks and
+`data/raw/etr_extensions_2026-10-13/data_sources.csv` / `source_metadata.json`.
+Both ETR measures and the export experiment share 46 complete quarters through
+2026Q2 and identical six macro columns. No incomplete Q3 is used. None of these
+studies identifies pure tariff policy, estimates event probabilities, or
+independently establishes a hold/hike/cut recommendation.
