@@ -154,6 +154,10 @@ records the subsequent human selections: two escalation overlap variants,
 sector easing with 338 retained as primary, and 338 half/withdrawal checks.
 No numerical input is silently inferred from missing material, US-content or
 duty-component information. The omitted copper question is explicitly pending.
+The [copper expansion review](../../../../references/2026-10-13_copper_adaptation_review.md)
+now supplies proposed questions 7/8, current legal treatment and a disjoint
+frozen reporting-cell audit. Expanded commodity coverage and withdrawal of
+copper concessions remain choices for review, not approved numeric inputs.
 
 ## Interpretation
 

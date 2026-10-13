@@ -1,0 +1,83 @@
+{
+  "status": "COPPER_CHOICES_7_AND_8_PENDING",
+  "sources": [
+    {
+      "id": "boc_2025",
+      "url": "https://www.bankofcanada.ca/publications/mpr/mpr-2025-07-30/section-8/",
+      "file": "sources\\boc_2025.html",
+      "sha256": "544f56799428e4cf707afccc7b08293a2cf5165c004a7e3d74674933e10bd1b2",
+      "retrieved_utc": "2026-10-13T22:25:56.456276+00:00",
+      "classification": "official primary source"
+    },
+    {
+      "id": "copper_2025_proclamation",
+      "url": "https://www.whitehouse.gov/presidential-actions/2025/07/adjusting-imports-of-copper-into-the-united-states/",
+      "file": "sources\\copper_2025_proclamation.html",
+      "sha256": "9eb98eaeecda0ff7e4bf088a8e4ae5f73e7ce1a6087b14e416be125748e1e076",
+      "retrieved_utc": "2026-10-13T22:25:56.844348+00:00",
+      "classification": "official primary source"
+    },
+    {
+      "id": "metals_2026_april",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/04/strengthening-actions-taken-to-adjust-imports-of-aluminum-steel-and-copper-into-the-united-states/",
+      "file": "sources\\metals_2026_april.html",
+      "sha256": "8b53f7a028104a5d1fc3657875eee84e63c888625a12218b810d1c27321f5921",
+      "retrieved_utc": "2026-10-13T22:25:56.896889+00:00",
+      "classification": "official primary source"
+    },
+    {
+      "id": "metals_2026_june",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/06/further-adjusting-the-tariff-regimes-for-imports-of-aluminum-steel-and-copper-into-the-united-states/",
+      "file": "sources\\metals_2026_june.html",
+      "sha256": "983a9cd70375ab88341bb5b9cff6ba140229cf30763a7a7585a419174576b547",
+      "retrieved_utc": "2026-10-13T22:25:56.407011+00:00",
+      "classification": "official primary source"
+    },
+    {
+      "id": "cbp_2026_june",
+      "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/41aa83d",
+      "file": "sources\\cbp_2026_june.html",
+      "sha256": "32b12f0a70f7ffdc9a39d11c7d35063f704a11c7ba329e643349243b2af9bfdd",
+      "retrieved_utc": "2026-10-13T22:25:58.931434+00:00",
+      "classification": "official primary source"
+    },
+    {
+      "id": "current_chapter74",
+      "url": "https://hts.usitc.gov/reststop/file?release=currentRelease&filename=Chapter%2074",
+      "file": "sources\\current_chapter74.pdf",
+      "sha256": "521ae637036eaad3e9ae290e5331cdb652815b53a4f1fbb6bd5336da0d3913b2",
+      "retrieved_utc": "2026-10-13T22:25:59.377226+00:00",
+      "classification": "official primary source"
+    },
+    {
+      "id": "current_chapter26",
+      "url": "https://hts.usitc.gov/reststop/file?release=currentRelease&filename=Chapter%2026",
+      "file": "sources\\current_chapter26.pdf",
+      "sha256": "e26a5861c631f3e4ab5ecf9db8ed2ff6676905b6396e5a9387156f6b27819506",
+      "retrieved_utc": "2026-10-13T22:25:59.540999+00:00",
+      "classification": "official primary source"
+    },
+    {
+      "id": "current_chapter99",
+      "url": "https://hts.usitc.gov/reststop/file?release=currentRelease&filename=Chapter%2099",
+      "file": "D:\\Downloads\\CodexRuns\\current_policy_vintage_audit_20261013T184939Z\\sources\\USITC_current_chapter99.pdf",
+      "sha256": "07911877d541dce23ddef3f89aa05503faa5acb03fd95715f4ee1ba9ea2a53ad",
+      "classification": "previously frozen and reverified official primary source"
+    }
+  ],
+  "new_model_runs": 0,
+  "frozen_inputs_unchanged": true,
+  "questions": {
+    "7": [
+      "A expanded primary plus current-list sensitivity",
+      "B current list only",
+      "C current copper unchanged"
+    ],
+    "8": [
+      "A withdraw lower copper-specific rate/use concessions on confirmed selected normal entries",
+      "B preserve verified conditional concessions"
+    ]
+  },
+  "overlap_interpretation_is_proposed_not_confirmed": true,
+  "missing_material_or_use_fields_imputed": false
+}
