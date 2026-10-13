@@ -1,0 +1,178 @@
+{
+  "as_of": "2026-10-13",
+  "status": "review_only_no_new_model_run",
+  "sources": [
+    {
+      "id": "boc_latest_list",
+      "url": "https://www.bankofcanada.ca/publications/mpr/",
+      "classification": "official primary source",
+      "status": 200,
+      "retrieved_utc": "2026-10-13T20:52:26.747669+00:00",
+      "sha256": "b6c19ae5cb0738882245a52dae4bfa7451c01fddad5d76aa4ad6d3b4a77032df",
+      "file": "sources\\boc_latest_list.html",
+      "reused_successful_fetch": true
+    },
+    {
+      "id": "boc_2026_baseline",
+      "url": "https://www.bankofcanada.ca/publications/mpr/mpr-2026-07-15/tariff-assumptions/",
+      "classification": "official primary source",
+      "status": 200,
+      "retrieved_utc": "2026-10-13T20:52:26.677607+00:00",
+      "sha256": "0b52f07f441b279c3786aefc02db94112cf7fe754c2f62670fdd9fdd7742be97",
+      "file": "sources\\boc_2026_baseline.html",
+      "reused_successful_fetch": true
+    },
+    {
+      "id": "boc_2025_scenarios",
+      "url": "https://www.bankofcanada.ca/publications/mpr/mpr-2025-07-30/section-8/",
+      "classification": "official primary source",
+      "status": 200,
+      "retrieved_utc": "2026-10-13T20:52:26.806346+00:00",
+      "sha256": "544f56799428e4cf707afccc7b08293a2cf5165c004a7e3d74674933e10bd1b2",
+      "file": "sources\\boc_2025_scenarios.html",
+      "reused_successful_fetch": true
+    },
+    {
+      "id": "boc_chart13",
+      "url": "https://www.bankofcanada.ca/valet/observations/group/MPR_2025M07_US_TARIFF/json",
+      "classification": "official primary source",
+      "status": 200,
+      "retrieved_utc": "2026-10-13T20:52:27.071623+00:00",
+      "sha256": "625839c9f907f5689a5d8853de50cff3adbf761ebe62cb3e2a11fe40da6c0184",
+      "file": "sources\\boc_chart13.json",
+      "reused_successful_fetch": true
+    },
+    {
+      "id": "ustr_301_release",
+      "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-takes-action-forced-labor-section-301-investigations",
+      "classification": "official primary source",
+      "status": 200,
+      "retrieved_utc": "2026-10-13T20:52:29.073611+00:00",
+      "sha256": "528150001039dfa8dcf50a3cb566b682b526ae1ec8e315faa25cbd7d40bb6c59",
+      "file": "sources\\ustr_301_release.html",
+      "reused_successful_fetch": true
+    },
+    {
+      "id": "ustr_301_notice_index",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-failure-impose-and-effectively-enforce-prohibition-importation-goods-produced-forced",
+      "classification": "official primary source",
+      "status": 200,
+      "retrieved_utc": "2026-10-13T20:52:29.175725+00:00",
+      "sha256": "fe2e60d4454b7b1deb5534f6b156f32c5c40a53f83c466392077195229dd5411",
+      "file": "sources\\ustr_301_notice_index.html",
+      "reused_successful_fetch": true
+    },
+    {
+      "id": "canada_301_confirmation",
+      "url": "https://www.canada.ca/en/global-affairs/news/2026/07/statement-by-minister-leblanc-on-the-imposition-by-the-us-of-section-301-tariffs-related-to-forced-labour-practices.html",
+      "classification": "official primary source",
+      "status": 200,
+      "retrieved_utc": "2026-10-13T20:52:30.159260+00:00",
+      "sha256": "4c88941a6ceef456865ef6ca5f1e38246746439a1e39e7d501e48b1192eedcd4",
+      "file": "sources\\canada_301_confirmation.html",
+      "reused_successful_fetch": true
+    },
+    {
+      "id": "cbp_ieepa_end",
+      "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/40b11c9",
+      "classification": "official primary source",
+      "status": 200,
+      "retrieved_utc": "2026-10-13T20:52:29.741109+00:00",
+      "sha256": "449edabaee6e0375099ddd40e1e639cae3bfbf602f4dd780fa6766ed13f82f2b",
+      "file": "sources\\cbp_ieepa_end.html",
+      "reused_successful_fetch": true
+    },
+    {
+      "id": "whitehouse_september",
+      "url": "https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-responds-to-canadas-retaliation/",
+      "classification": "official primary source",
+      "status": 200,
+      "retrieved_utc": "2026-10-13T20:52:31.907915+00:00",
+      "sha256": "2ababdc01eca1399b83d415c346acbeb326e9a43f33b2ce977d119ac40351bce",
+      "file": "sources\\whitehouse_september.html",
+      "reused_successful_fetch": true
+    },
+    {
+      "id": "whitehouse_september_motor_legal",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/09/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset-canadian-discrimination-against-the-united-states-with-respect-to-motor-vehicles/",
+      "classification": "official primary source",
+      "status": 200,
+      "retrieved_utc": "2026-10-13T20:52:32.069790+00:00",
+      "sha256": "a377ea95cad9caa0fa0d0c1c2a5a976c498004b602f5b5f718516d8a48deae97",
+      "file": "sources\\whitehouse_september_motor_legal.html",
+      "reused_successful_fetch": true
+    },
+    {
+      "id": "whitehouse_polysilicon",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/08/adjusting-imports-of-polysilicon-and-its-derivatives-into-the-united-states/",
+      "classification": "official primary source",
+      "status": 200,
+      "retrieved_utc": "2026-10-13T20:52:32.132176+00:00",
+      "sha256": "90dba4e82d745a57bc5e166b92f8c65c8bf5f94f18de5f8a38161347159fff93",
+      "file": "sources\\whitehouse_polysilicon.html",
+      "reused_successful_fetch": true
+    },
+    {
+      "id": "whitehouse_aircraft",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/07/adjusting-imports-of-commercial-aircraft-jet-engines-and-aircraft-and-engine-parts-into-the-united-states/",
+      "classification": "official primary source",
+      "status": 200,
+      "retrieved_utc": "2026-10-13T20:52:33.174927+00:00",
+      "sha256": "f80377d3ed80216344a7c7de779079aefd867f831a1f26abd39c4ff669eabb82",
+      "file": "sources\\whitehouse_aircraft.html",
+      "reused_successful_fetch": true
+    },
+    {
+      "id": "census_program_codes",
+      "url": "https://www.census.gov/foreign-trade/reference/codes/csc.html",
+      "classification": "official primary source",
+      "status": 200,
+      "retrieved_utc": "2026-10-13T20:52:34.446355+00:00",
+      "sha256": "94fd0c06b8e13a3b84ab1ec39e6c546c3fd57015b062f00ad98d0cb7decc1189",
+      "file": "sources\\census_program_codes.html",
+      "reused_successful_fetch": true
+    },
+    {
+      "id": "census_rate_codes",
+      "url": "https://www.census.gov/foreign-trade/reference/codes/rp.html",
+      "classification": "official primary source",
+      "status": 200,
+      "retrieved_utc": "2026-10-13T20:52:34.644376+00:00",
+      "sha256": "f8b0633e2c9a9c1813c165d5eb9a9fbc9b2c889cd331db1208b05d0b2286423b",
+      "file": "sources\\census_rate_codes.html",
+      "reused_successful_fetch": true
+    },
+    {
+      "id": "oxford_external",
+      "url": "https://www.oxfordeconomics.com/resource/economic-impacts-of-us-canada-tariff-escalation-under-the-usmca/",
+      "classification": "external commercial research",
+      "status": 403,
+      "retrieved_utc": "2026-10-13T20:53:46.550811+00:00",
+      "file": null,
+      "sha256": null,
+      "web_reader_verified": true
+    },
+    {
+      "id": "hts_current",
+      "url": "https://hts.usitc.gov/reststop/file?release=currentRelease&filename=Chapter%2099",
+      "classification": "official primary source",
+      "retrieved_utc": "2026-10-13T20:53:49.996623+00:00",
+      "sha256": "07911877d541dce23ddef3f89aa05503faa5acb03fd95715f4ee1ba9ea2a53ad",
+      "file": "D:\\Downloads\\CodexRuns\\current_policy_vintage_audit_20261013T184939Z\\sources\\USITC_current_chapter99.pdf",
+      "matches_previous_2026_revision21": true
+    },
+    {
+      "id": "ustr_301_final_notice",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/html/2026-15181.htm",
+      "classification": "official primary legal source",
+      "sha256": "19addcaf235d695d06663dddc1dd27e637e9504b8020ae55514a011134004fc0",
+      "file": "sources/ustr_301_final_notice.html",
+      "publication_date": "2026-07-28",
+      "effective_date": "2026-07-24"
+    }
+  ],
+  "archive_directory": "D:\\Downloads\\CodexRuns\\official_scenario_translation_20261013T205224Z",
+  "hts_archive_is_external_to_git": true,
+  "model_inputs_not_calibrated": true,
+  "oxford_used_for_model_inputs": false
+}

@@ -137,6 +137,19 @@ budget or threshold adjustment is permitted. Raw retained draws stay in the
 new output directory. The committed notebook continues to describe its
 recorded experiment; a rerun does not silently replace its evidence.
 
+## Official-scenario provenance review (October 13, 2026)
+
+The [policy-conversion review](../../../../references/2026-10-13_tariff_scenario_translation.md)
+separates historical official BoC assumptions, current operative policy, and
+new calibration assumptions. Adapted official scenarios remain pending:
+no newly calibrated input or model result is supplied by that review.
+The saved +1pp exercises are unit responses; the October additions/338
+withdrawals are custom component stress tests, not official BoC easing or
+escalation. Neither the old 5/2/13 ratio bridge nor the custom component
+endpoints should be substituted for reviewed updated-policy inputs.
+The source ledger also records the current general Section 301 tariff and
+the end of old IEEPA collection. Recorded experiments remain unchanged.
+
 ## Interpretation
 
 The input window is 2015Q1–2026Q2: 46 quarters, or 38 regression observations
