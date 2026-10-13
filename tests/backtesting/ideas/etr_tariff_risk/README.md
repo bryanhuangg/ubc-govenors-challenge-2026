@@ -149,6 +149,11 @@ escalation. Neither the old 5/2/13 ratio bridge nor the custom component
 endpoints should be substituted for reviewed updated-policy inputs.
 The source ledger also records the current general Section 301 tariff and
 the end of old IEEPA collection. Recorded experiments remain unchanged.
+The [confirmed design and frozen-data sufficiency audit](../../../../references/2026-10-13_confirmed_tariff_design.md)
+records the subsequent human selections: two escalation overlap variants,
+sector easing with 338 retained as primary, and 338 half/withdrawal checks.
+No numerical input is silently inferred from missing material, US-content or
+duty-component information. The omitted copper question is explicitly pending.
 
 ## Interpretation
 

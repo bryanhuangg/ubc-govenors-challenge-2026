@@ -1,0 +1,94 @@
+{
+  "confirmed_utc": "2026-10-13T22:20:04.373418+00:00",
+  "human_choices": {
+    "Q1": "A",
+    "Q2": "A",
+    "Q3": "C",
+    "Q4": "A",
+    "Q5_primary": "A",
+    "Q5_additional_checks": [
+      "B",
+      "C"
+    ],
+    "Q6": "A"
+  },
+  "confirmation_evidence": "User: 1A,2A 3C 4A 5 recommendation A as narrow version; B/C additional easing checks; 6A.",
+  "status": "POLICY_CHOICES_RECORDED_CALIBRATION_NOT_COMPLETE",
+  "target_label": "Scenarios adapted from official BoC assumptions to the updated policy environment, with explicitly stated ETR calibration assumptions.",
+  "estimator_label": "Original team SBVAR estimator, with an additional posterior-export and scenario-analysis layer.",
+  "effective_quarter": "2026Q4",
+  "external_forecast_start": "2026Q3",
+  "external_horizon_quarters": 10,
+  "general_duty_interpretation": "CUSMA general exemption removed on specified covered goods; already-applicable general 10% is retained, not doubled. Normal base tariffs remain.",
+  "escalation_variants": [
+    {
+      "id": "E_extended_nonstacking",
+      "special_sector_rule": "Named historical steel/aluminum/autos/parts excluded; other current 232/338 coverage also excluded from broad 10%.",
+      "priority": "parallel_order_check"
+    },
+    {
+      "id": "E_historical_named_nonstacking",
+      "special_sector_rule": "Named historical steel/aluminum/autos/parts excluded; broad 10% applies on other 232/338 goods where the general component is not already 10%.",
+      "priority": "parallel_order_check"
+    }
+  ],
+  "deescalation_variants": [
+    {
+      "id": "D_primary",
+      "rule": "Halve current applicable steel/aluminum and auto/parts sector components on existing valid bases/exemptions; retain 338.",
+      "priority": "primary"
+    },
+    {
+      "id": "D_338_half",
+      "rule": "Same sector easing plus halve existing 338 additional 50% to 25%.",
+      "priority": "additional_custom_sensitivity"
+    },
+    {
+      "id": "D_338_withdraw",
+      "rule": "Same sector easing plus withdraw existing 338 additional 50%.",
+      "priority": "additional_custom_sensitivity"
+    }
+  ],
+  "bans": "Retained, no finite tariff equivalent; unquantified volume/substitution effects disclosed.",
+  "methods": {
+    "external": "unchanged team p8, four chains, persistent approved path from Q4 to existing horizon end",
+    "innovations": "unchanged team seven-variable estimator p2 primary, one initial ETR innovation and endogenous evolution; recorded sensitivities retained"
+  },
+  "measurements": [
+    "aggregate Census ETR",
+    "fixed-2024 six-group ETR"
+  ],
+  "historical_data": "frozen 46 complete quarters 2015Q1–2026Q2",
+  "unresolved_calibration": [
+    "The six questions did not specify how to adapt the old official copper clause; do not silently omit it or choose all HS74 as a substitute.",
+    "Exact steel/aluminum/auto/parts sector-specific duty amounts and entry-level assessable-value/eligibility data are not in the frozen extract.",
+    "General-component exemption cannot be inferred from total recorded duties being zero; S/S+ absence also does not establish non-eligibility.",
+    "Current/current-future reference reconciliation, statutory-to-collected-duty bridge and scheduled measures need explicit evidence/assumptions.",
+    "Retained non-CUSMA product exclusions and the meaning of specified broad coverage must be itemized."
+  ],
+  "numeric_ETR_inputs_ready": false,
+  "model_run_authorized_after_calibration_check": true,
+  "new_model_runs": 0,
+  "no_automatic_bridge_or_fallback": true,
+  "model_source_sha256": {
+    "bsvars.py": "9886f976718d02ff8222051795793fa56be64042332ec065f599ec1ac129ce09",
+    "bsvars_fit.R": "6cb3091f191b56e07403ff408c15e90658b496a119df88d547a2a335896adacb",
+    "bvar.py": "121b801fe9ca511e862aa8547ec5e55a598042631454d2a355f4afac70187c51",
+    "bvar_fit.R": "5688b783e4a2fb14ca363e9e3924aac7fb797c9ca9d9b503f9c051b5af1e2c58",
+    "svar.py": "0af3364721c0e02d3a42d24d8fed3ed6ef9ae891d0878daf4c6e48b39e963ba1",
+    "svar_fit.R": "571ec7762fd5a83ec241d194501fe4224cd9cabf0c0e2ded2f7d50d59becf669",
+    "_r.py": "002d94340de5fc0a184a0933f84fdfe0cec57c1947792449418664e20aac02d4",
+    "__init__.py": "5e299a444e7801513a287dc509eda7dfd3436efd1c9b551838b8864f84ca8fb0"
+  },
+  "raw_schema": [
+    "hs10",
+    "country_subcode",
+    "rate_provision",
+    "imports_month",
+    "duties_month",
+    "imports_ytd",
+    "duties_ytd"
+  ],
+  "missing_fields_not_filled": true,
+  "overlapping_coverage_rows_not_additive": true
+}
