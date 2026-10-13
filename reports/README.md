@@ -25,6 +25,10 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   and hike later, imposed on both models: paths, the policy shocks needed and the cost of waiting.
 - `okun/` — `notebooks/2026-10-11_okun_slack_check.ipynb`: the slack checks against the Bank's
   output gap (`slack_checks.csv`, the slide 15 data), the window and drifting-u* tables and figures.
+- `etr_tariff_risk/` — `notebooks/2026-10-13_tariff_risk_team_aligned_p8.ipynb`:
+  saved-evidence reading caches and `notebook/results_log.csv`; explicit fresh
+  runs contain the pinned-source p8 controls, ETR paths, retained draws,
+  validation and diagnostics. See `tests/backtesting/ideas/etr_tariff_risk/README.md`.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.
