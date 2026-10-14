@@ -1,0 +1,17 @@
+{
+  "matched_six_panel.csv": "fde5c308c584b779092f0464eef6693181dbee5f332a263c57590c3283f31a1e",
+  "panel_observed.csv": "8eba361a6368a6882abcb0f26bb2423268aedf05dd1ce94c233643a1fb978ba0",
+  "panel_weighted.csv": "84dba70b88212f17cfe0f50b5f774fc0df50cbe94ef9ff382477d0408772f2ea",
+  "team_full_history_panel.csv": "f9e0a5939afc9514e14158dc66db0e0b9a4eaff5ba42faae3b558f1bcc306d14",
+  "team_full_history_panel_with_dates.csv": "f93a00c7242abf2e31873e84daa767ec2877b711690b7a9ee9c523820e0092e5",
+  "original_observed_etr.csv": "8218a368cb8f161aced3262bae4f05748ecd79a44a3cfb74828d86362fbe5a59",
+  "model_input_weighted_etr.csv": "5c8019c841689ef7ca565b72386ca6c7d4b239be377a12e435eaf4596b4a6667",
+  "fixed_export_weights_2024.csv": "55d5bdd3b27c45110e1d08ea77d5e5e77118b0be69fdaf745b9d88934e458b98",
+  "sector_rates_and_contributions.csv": "f3cbee909480a9142f91324d58ee35e73a9c210ab06f2f85a1a397cdd059266e",
+  "path_observed_reference.csv": "a4797473ef5bc0f08498a540631e78361735c61c0487a283cb50fc6f7cb6dfb4",
+  "path_observed_persistent_1pp.csv": "4e3ba3338b5027ef5b7b93f8e3a8e18e0759257e6e7c4c5aaaa288c66829422f",
+  "path_observed_temporary_1pp.csv": "b49140d962142048f87ad61536ada5774733f805639cad71e3ba6e778a8655a9",
+  "path_weighted_reference.csv": "004d34e0cb78adde92d9064279e2e83f22e2fa75d694d748952fda278cc666f3",
+  "path_weighted_persistent_1pp.csv": "d70fdd00629e3358e871a0f0d922dc34af3457bb8936cbea7376151f46075f97",
+  "path_weighted_temporary_1pp.csv": "22dfcb38523a8a76fd3649b1453592a4769268f9575d7f84f38f3c0a7bb9e421"
+}

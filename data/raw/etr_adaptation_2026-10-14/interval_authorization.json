@@ -1,0 +1,7 @@
+{
+  "human_approved": true,
+  "answer": "采用区间校准（建议）",
+  "scope": "Verified joint feasible ranges only; no midpoint or probability assumption; separate calibration ranges from posterior intervals; do not run projects without a verified valid range.",
+  "outstanding_permission_request": false,
+  "original_data_R_priors_diagnostic_gates_unchanged": true
+}

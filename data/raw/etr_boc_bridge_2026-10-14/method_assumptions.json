@@ -1,0 +1,27 @@
+{
+  "human_direction": "Choose a presentation-suitable methodology that builds on BoC; direct user message October 14.",
+  "method": "BoC-inspired fixed-weight observable-component scenario bridge",
+  "main_weight": "Frozen 2024 six-group US mirror-import shares; Q2 within-group mix held fixed",
+  "comparator": "Frozen Q2 aggregate import weights",
+  "official_method": "Product tariffs weighted by 2024 export shares; qualifications matter; data-limited assumptions disclosed",
+  "official_method_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2025-10-29/section-8/",
+  "policy_direction_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2025-07-30/section-8/",
+  "baseline_context_url": "https://www.bankofcanada.ca/publications/mpr/mpr-2026-07-15/tariff-assumptions/",
+  "additional_assumptions": [
+    "Easing: halve the observed named-portfolio Q2 rate in excess of the frozen 2024 HS2 normal-duty proxy, capped at ordinary sector rates. This is a component proxy, not identified 232 receipts; changing AD/CVD or other duties can contaminate it.",
+    "Use mutually exclusive observable portfolios, with explicit vehicle/parts codes and S/S+ claim treatment. Unlisted importer-certified parts are held outside this measured-component approximation.",
+    "Escalation uses standard copper rates: current 50% retained, named wire 25% to 50%, added copper commodity coverage to 50%; qualifying screened value is treated as taxable. Actual material/use concessions are not reconstructed.",
+    "Code-screened current sector coverage is treated as active for non-stacking; CUSMA S/S+ claims are the observable qualification proxy. Positive total duties do not negate a claim. Unknown unclaimed eligibility is not recovered.",
+    "Bans unchanged, no volume effect or finite tariff equivalent; ordinary-entry screening approximates customs exceptions. Exceptional Russian-origin-material treatment is outside the ordinary-rate benchmark.",
+    "Differences are applied one-for-one to model ETR percentage-point units with no future trade reallocation. This collection bridge is a research assumption, not BoC or Census identity.",
+    "The computational reference adds common general/338 components to the Q2 anchor for nonnegative path construction; it is neither observed October ETR nor a fully reconstructed current-policy forecast. Interpret paired differences only.",
+    "D primary retains 338. Half/withdrawal variants and the alternate escalation coverage/copper scopes are calibration sensitivities; they are not official BoC scenarios.",
+    "Freeze the selected component benchmark from Q4 over the remaining nine forecast quarters; future statutory expiries, announced measures and broader Canadian/global channels are outside this bounded component experiment."
+  ],
+  "exact_official_scenario_replication": false,
+  "exact_legal_microsimulation": false,
+  "old_outer_analysis": "Preserved separately; not relabeled as verified attainable endpoints",
+  "original_R_priors_seeds_budgets_and_diagnostic_thresholds_unchanged": true,
+  "interpretation": "Scenarios adapted from official BoC assumptions to the updated policy environment, with explicitly stated ETR calibration assumptions.",
+  "authorization_evidence": "你直接选择一种最适合在演讲时介绍的方法论就行了，这么复杂的方法论到时候没法讲的，就是说这个方法论得在BOC的方法论上build up"
+}

@@ -210,11 +210,11 @@ note = "Inflation and policy-rate paths under alternative oil price paths."
 
 # 22  Tariff shock scenarios
 [[slide]]
-type = "placeholder"
+type = "chart"
 section = 5
 owner = "Irissie / Daniel"
-title = "Tariff shock scenarios"
-note = "Inflation and policy-rate paths under alternative tariff outcomes."
+chart = "tariff_risk_scenarios"
+text = "Escalation lowers the GDP-growth median, while CPI intervals span both directions. Monitor inflation expectations, tariff implementation and labour-market conditions."
 
 # 23  Upside and downside risk (inflation risk premium, LMG)
 [[slide]]

@@ -1,0 +1,16 @@
+{
+  "source_pdf_url": "https://hts.usitc.gov/reststop/file?release=currentRelease&filename=Chapter%2099",
+  "source_pdf_sha256": "07911877d541dce23ddef3f89aa05503faa5acb03fd95715f4ee1ba9ea2a53ad",
+  "source_version": "Revision 21 (2026), frozen October 13",
+  "extracted_notes": [
+    16,
+    19,
+    33,
+    38,
+    51
+  ],
+  "classification": "Sources for necessary-constraint OUTER calibration, not exact entry eligibility",
+  "no_probability_or_midpoint": true,
+  "no_new_statistical_settings": true,
+  "bounds_not_approved_as_verified_attainable_inputs": true
+}

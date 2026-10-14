@@ -1,0 +1,46 @@
+{
+  "created_utc": "2026-10-13T19:28:41.495206+00:00",
+  "policy_vintage": "2026-10-13",
+  "historical_panel_cutoff": "2026Q2",
+  "current_HTS_edition": "2026 Revision 21",
+  "source_current_chapter99_sha256": "07911877d541dce23ddef3f89aa05503faa5acb03fd95715f4ee1ba9ea2a53ad",
+  "source_microdata": "D:\\Downloads\\CodexRuns\\current_policy_vintage_audit_20261013T184939Z\\microdata_20261013T190535Z",
+  "source_legal_audit": "D:\\Downloads\\CodexRuns\\current_policy_vintage_audit_20261013T184939Z",
+  "USMCA_code_source": "https://www.census.gov/foreign-trade/reference/codes/csc.html",
+  "rate_code_source": "https://www.census.gov/foreign-trade/reference/codes/rp.html",
+  "four_policy_cases": "aggregate/weighted x external p8/endogenous p2; coverage bounds propagated through each, no sign selection",
+  "new_R_runs": 0,
+  "original_estimator_unchanged": true,
+  "original_R_sha256": "6cb3091f191b56e07403ff408c15e90658b496a119df88d547a2a335896adacb",
+  "assumptions": [
+    "Frozen 2026Q2 product trade and USMCA utilization, with 2024 six-group weights for the weighted measure.",
+    "October 13 current-policy coverage is frozen for this component stress test. Announced future common measures (including December 4 polysilicon rules) and unannounced future policy changes are not projected; this is not a complete future-policy forecast.",
+    "The upper screening endpoint is deliberately broad where conditions are not observable. It is not an assertion that every potentially exempt entry will be taxed.",
+    "A full statutory duty increment is collected on the assumed covered value; trade diversion, demand response, transition relief and new avoidance are not forecast.",
+    "Zero-quarter-value products receive zero basket weight; no historical missing ETR rate is filled.",
+    "Lower/upper coverage bounds bracket unresolved material/use/patent conditions. They are not estimated probabilities.",
+    "Current import exclusions are held fixed; excluded codes receive no scenario tariff increment. The volume loss and substitution caused by bans are not quantified.",
+    "The reference is a finite tariff-only computational input, not an estimate of October observed ETR. Common post-Q2 policy effects not reconstructed here are omitted from absolute levels; linear paired scenario differences do not depend on a shared reference path.",
+    "Cases begin in 2026Q4. The unchanged ten-quarter external forecast still starts in 2026Q3; its first quarter is common across cases.",
+    "An endogenous innovation uses only the calibrated initial change, followed by endogenous dynamics. It cannot represent the permanent external policy path."
+  ],
+  "scope_counts": {
+    "338": {
+      "1": 101,
+      "2": 52,
+      "3": 513
+    },
+    "232": {
+      "16": 719,
+      "33": 379,
+      "37": 22,
+      "38": 215,
+      "39": 3,
+      "40": 149,
+      "43": 16
+    },
+    "bans": 68,
+    "civil": 548
+  },
+  "source_files_unchanged_after": true
+}

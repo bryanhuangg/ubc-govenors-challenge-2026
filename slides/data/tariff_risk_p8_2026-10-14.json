@@ -1,0 +1,25 @@
+{
+  "source_notebook": "notebooks/2026-10-14_BoC_inspired_tariff_risk.ipynb",
+  "source_response_sha256": "4c9af753ce0b51eff0f443784793c0e7274d0b9e055cd3efe7cc293bf6d780de",
+  "slide_csv_sha256_lf": "e2b341ed66f9e81aa46129ea29c967882d342959be29335559fca31bbdf52c59",
+  "method": "Original team external-path p8",
+  "measurement": "Fixed 2024 six-group ETR",
+  "effective_quarter": "2026Q4",
+  "duration_quarters": 9,
+  "four_chains": true,
+  "original_R_calls": 24,
+  "original_export_pairs": 6,
+  "all_draws_retained": true,
+  "unstable_fraction": 0.39985,
+  "bands": "90% posterior; calibration assumptions fixed",
+  "notes": "GDP growth and CPI inflation changes, percentage points; not GDP/price-level effects",
+  "policy_input_deltas": {
+    "escalation": 5.688415654587283,
+    "de_escalation": -1.5704838680831554
+  },
+  "calibration": "BoC-inspired empirical component bridge; assumptions explicitly disclosed",
+  "sources": [
+    "https://www.bankofcanada.ca/publications/mpr/mpr-2025-10-29/section-8/",
+    "https://www.census.gov/foreign-trade/guide/sec2.html"
+  ]
+}

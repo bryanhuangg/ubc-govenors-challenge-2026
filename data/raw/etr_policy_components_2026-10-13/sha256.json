@@ -1,0 +1,12 @@
+{
+  "calibrated_policy_inputs.csv": "b06ad9a1500a54a50739089d387c2afa23ddfde3df5f52fbfd213b264cc950db",
+  "calibration_assumptions.json": "207400c6f54ee3801aaa40e79e8ff7fce99d07fcd705e4429834b98d92a331d8",
+  "census_canada_hs10_2026_03.csv": "2257c87be62846bdd201effc32741562e0f5033d30183ef2fd5d6507de62b331",
+  "census_canada_hs10_2026_06.csv": "b7b204aeef17733d82f28c477ba927b53fb2bc4b2ca227e04df0d1a1f0ec66ec",
+  "extraction_manifest.json": "65130a233e4bfb4a3df1b560dcd44af7247cac4c79d740eb00373ebf1712925d",
+  "legal_scope_codes.json": "bf9564c650094c45c1c5abb042dbf22a0dc7fab6eba3bc055ac8e31da28844e5",
+  "official_layout_2026_03.txt": "00933a2d3c5df377259743631fface7f6a62a2c61ca8dca5cb02d2d2d688a0b4",
+  "official_layout_2026_06.txt": "00933a2d3c5df377259743631fface7f6a62a2c61ca8dca5cb02d2d2d688a0b4",
+  "policy_source_registry.csv": "f35c3f7e3adfb86eb18b37e9e9a0ebb37874da77169bb41e02dab32a79a8ddb4",
+  "source_metadata.json": "203ce8cbe292d618ef44da95a177e030304d036756c365c9d0df9bbec80c7bd3"
+}

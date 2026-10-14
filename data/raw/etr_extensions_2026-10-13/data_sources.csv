@@ -1,0 +1,10 @@
+variable,provider,series,units,url
+BCPI_GROWTH,Bank of Canada Valet,M.BCPI,Annualized q/q percent growth of quarterly average,https://www.bankofcanada.ca/valet/observations/M.BCPI/json
+USDCAD,StatCan + Bank of Canada Valet,"v37426, FXMUSDCAD","100*ln(CAD per USD), quarterly average, team splice",https://www.bankofcanada.ca/valet/observations/FXMUSDCAD/json
+GDP_GROWTH,Statistics Canada,v62305752,Annualized q/q real GDP growth,https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610010401
+UNEMP,Statistics Canada,v2062815,"Seasonally adjusted unemployment rate, percent, quarterly average",https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701
+CPI_TOTAL,Bank of Canada Valet,STATIC_TOTALCPICHANGE,"Already year-over-year percent inflation, unchanged",https://www.bankofcanada.ca/valet/observations/STATIC_TOTALCPICHANGE/json
+POLICY_RATE,Bank of Canada + Statistics Canada,V39079; v122530 minus 0.25 before 2009,"Policy rate percent, team splice and quarterly averages",https://www.bankofcanada.ca/valet/observations/V39079/json
+Aggregate ETR,US Census,Canada imports for consumption and calculated duties,"100*duties/imports, percentage-point levels",https://www.census.gov/trade/data/
+Fixed-weight ETR,US Census; Irissie weighted-data package dated 2026-10-11,Fixed 2024 six-group US mirror-import shares,"Sum of fixed weights times group observed ETR, percentage-point levels",https://www.census.gov/trade/data/
+US_EXPORT_GROWTH,Statistics Canada,12-10-0127-01; v1001838700,"100*((X_t/X_(t-1))**4-1), nominal CAD, SA, BoP US-bound merchandise exports",https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210012701

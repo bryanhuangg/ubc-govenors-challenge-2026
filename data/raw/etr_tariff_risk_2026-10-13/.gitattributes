@@ -1,0 +1,2 @@
+# Preserve the audited CSV bytes, including their original line endings.
+*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
