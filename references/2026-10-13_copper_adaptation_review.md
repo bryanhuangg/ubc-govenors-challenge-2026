@@ -1,6 +1,6 @@
 # Copper clause expansion — review as of October 13, 2026
 
-**Status: policy definition and data audit, not approved new copper inputs or model results.** The previously confirmed choices 1A/2A/3C/4A/5A with additional 5B/C/6A remain intact. See [confirmed design](2026-10-13_confirmed_tariff_design.md). The six questions omitted this copper scope/exception decision; it is now made explicit. New review and calibration analysis is by Irissie/Codex; the team estimator and all frozen history/results are unchanged.
+**Updated status: the human subsequently confirmed 7A/8A.** Copper scope and concession policy are approved; numerical ETR calibration and new model results remain unresolved. The options below preserve the review history. Previously confirmed choices 1A/2A/3C/4A/5A with additional 5B/C/6A remain intact. See [confirmed design](2026-10-13_confirmed_tariff_design.md) and the [executed calibration-readiness notebook](../notebooks/2026-10-13_adapted_tariff_calibration_preflight.ipynb). New review and calibration analysis is by Irissie/Codex; the team estimator and all frozen history/results are unchanged.
 
 ## Official clause versus current actual policy
 
@@ -60,4 +60,4 @@ The disjoint groups below count codes and trade values, **not verified taxable e
 
 Frozen Census entries still reconcile to Q2 imports of 108,254,875,063 USD and calculated duties of 3,282,891,773 USD. Fixed weights are the same 2024 six-group weights; all these copper candidates sit in Other chapters, so aggregate versus fixed-weight contributions differ. No incomplete Q3 or refreshed estimation data is used.
 
-Current Chapters 26 and 74 were downloaded as supplementary classification evidence only, both 2026 Revision 21; the frozen Chapter 99 copy is hash-verified. Source URLs and hashes are in the accompanying copper source registry. The old sources, notebooks and custom experiments are retained. Choices 7/8 and numeric ETR calibration remain pending, and no new R execution occurs in this review.
+Current Chapters 26 and 74 were downloaded as supplementary classification evidence only, both 2026 Revision 21; the frozen Chapter 99 copy is hash-verified. Source URLs and hashes are in the accompanying copper source registry. The old sources, notebooks and custom experiments are retained. Choices 7/8 are subsequently confirmed; numeric ETR calibration remains unresolved, and no new R estimation occurs in this review.

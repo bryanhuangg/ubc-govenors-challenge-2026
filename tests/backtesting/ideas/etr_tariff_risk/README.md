@@ -153,11 +153,19 @@ The [confirmed design and frozen-data sufficiency audit](../../../../references/
 records the subsequent human selections: two escalation overlap variants,
 sector easing with 338 retained as primary, and 338 half/withdrawal checks.
 No numerical input is silently inferred from missing material, US-content or
-duty-component information. The omitted copper question is explicitly pending.
+duty-component information. The omitted copper question was expanded separately.
 The [copper expansion review](../../../../references/2026-10-13_copper_adaptation_review.md)
 now supplies proposed questions 7/8, current legal treatment and a disjoint
-frozen reporting-cell audit. Expanded commodity coverage and withdrawal of
-copper concessions remain choices for review, not approved numeric inputs.
+frozen reporting-cell audit. The human subsequently confirmed expanded commodity
+coverage and withdrawal of copper concessions (7A/8A). All eight choices and
+seven planned cases are frozen under `data/raw/etr_adaptation_2026-10-13/`.
+The [executed English readiness notebook](../../../../notebooks/2026-10-13_adapted_tariff_calibration_preflight.ipynb)
+checks these files, reconciles Q2 totals and displays conditional component
+arithmetic without claiming complete numeric inputs. Its seven code cells
+pass; it performs no model estimation, downloads or draw filtering.
+Unknown taxable shares/use conditions and separate duty components require
+data or a reviewed calibration-uncertainty treatment; the saved custom shocks
+are not silently reused. No new forecast result is claimed.
 
 ## Interpretation
 

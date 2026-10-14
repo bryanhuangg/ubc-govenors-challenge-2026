@@ -1,6 +1,12 @@
 # Confirmed adapted-scenario design — October 13, 2026
 
-The human confirmed choices 1A, 2A, 3C, 4A, 5A as primary with 5B/5C additional checks, and 6A. This records the policy direction; numeric calibration and new runs are not yet complete. The historical review is retained separately in [the conversion table](2026-10-13_tariff_scenario_translation.md).
+The human confirmed choices 1A, 2A, 3C, 4A, 5A as primary with 5B/5C additional checks, 6A, and subsequently **7A/8A**. All eight policy choices are now recorded; complete numeric calibration and new runs are not yet complete. The historical review is retained separately in [the conversion table](2026-10-13_tariff_scenario_translation.md). The [executed English calibration-readiness notebook](../notebooks/2026-10-13_adapted_tariff_calibration_preflight.ipynb) distinguishes confirmed policy from unresolved numeric inputs.
+
+The subsequent direct human reply also authorizes verified **joint interval
+calibration**, with no midpoint or probability assumption. No permission is
+outstanding. The [joint calibration requirements](2026-10-14_interval_calibration_requirements.md)
+record the remaining input gates; the earlier executed preflight remains a
+historical audit, not completed adapted-scenario results.
 
 | Case | Confirmed future change | Interpretation |
 | --- | --- | --- |
@@ -16,7 +22,7 @@ All start in 2026Q4. Current bans remain; no finite tariff substitute is assigne
 
 Broad 10% coverage and sector easing preserve the direction of the [July 2025 official cases](https://www.bankofcanada.ca/publications/mpr/mpr-2025-07-30/section-8/). Current coverage, general-10% replacement rather than doubling, treatment of new sectors/338, and the Q4 start are explicit adaptations. No claim is made that this is the uniquely closest official interpretation. The 338 half/withdrawal checks are additional custom assumptions. The [July 2026 baseline](https://www.bankofcanada.ca/publications/mpr/mpr-2026-07-15/tariff-assumptions/) has a July 10 cutoff; its 5.0% policy average is not Census ETR.
 
-The six confirmation questions did **not** resolve the historical official copper clause. That omission is recorded as an outstanding adaptation, not silently removed or mapped to all HS74. Canadian retaliation and wider official macro channels remain outside this ETR-only experiment.
+The original six questions omitted the copper clause; subsequent human choices 7A/8A resolve its policy direction. Expanded identifiable copper commodities are primary, the current named copper list is the scope sensitivity, and lower copper-specific rate/use concessions are withdrawn on verified covered normal entries to raise the copper component to 50%. Already-50% copper is not taxed by another 50pp. This gives four escalation variants (two copper scopes × two overlap treatments) and three easing variants. The crosswalk and complete choices are frozen in [the adaptation input folder](../data/raw/etr_adaptation_2026-10-13/README.md). Verified assessable values and other legal qualification remain necessary. Canadian retaliation and wider official macro channels remain outside this ETR-only experiment.
 
 ## Frozen-data sufficiency check
 
@@ -32,7 +38,7 @@ The following audit reports **potential reporting cells**, which can overlap. Va
 | civil_exception_within_338 | 356 | 1,001,101,819 | 0.9248 | 0.9116 |
 | CUSMA_claim_with_positive_recorded_duties | 2330 | 11,804,483,103 | 10.9043 | 12.8376 |
 
-Remaining prerequisites: specify the copper adaptation and any product exceptions; obtain or explicitly define bridges for the unobserved sector-duty bases and collection; reconcile the updated-policy reference and announced future measures. The previously saved custom endpoint arithmetic is not a substitute for these checks. No point ETR input or new model result is produced until these prerequisites are satisfied.
+Remaining prerequisites: verify product qualifications; obtain or explicitly define bridges for the unobserved sector-duty bases and collection; reconcile joint policy-reference and announced-future rules. The previously saved custom endpoint arithmetic is not a substitute for these checks. No point ETR input or new model result is produced until these prerequisites are satisfied. A shared numeric reference cancels in the linear paired forecast difference, but the policy-to-duty delta still needs identification. The executed notebook demonstrates conditional copper arithmetic and a vehicle-only component envelope without adopting either as a complete shock. Proposed calibration-uncertainty ranges are separate from posterior uncertainty; no midpoint or probability distribution is chosen.
 
 The public [Census API variable list](https://api.census.gov/data/timeseries/intltrade/imports/hs/variables.html) also offers dutiable value, and the [statistical-program definition](https://www.census.gov/foreign-trade/guide/sec2.html) describes calculated duties and dutiable value. These are potential supplementary fields. Our inference is that their availability alone does not identify every approved non-US-content share, use condition or separate duty component; no unavailable entry-level field is filled from total duties or total dutiable value in this audit. Historical series have not been refreshed.
 

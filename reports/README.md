@@ -39,6 +39,10 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   Fresh raw runs and the preserved preliminary-analysis failures remain in the
   explicitly selected external output directory. The public entry point is
   `tests/backtesting/ideas/etr_tariff_risk/policy_components.py`.
+- `etr_adaptation/` — the confirmed eight-choice policy calibration readiness
+  notebook's separate audit tables, status and `results_log.csv`. The audit
+  executes no R estimator and produces no complete scenario shocks or forecasts.
+  An explicitly selected external output directory may hold these audit tables.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

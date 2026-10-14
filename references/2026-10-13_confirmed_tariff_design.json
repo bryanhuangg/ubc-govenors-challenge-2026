@@ -10,10 +10,12 @@
       "B",
       "C"
     ],
-    "Q6": "A"
+    "Q6": "A",
+    "Q7": "A",
+    "Q8": "A"
   },
-  "confirmation_evidence": "User: 1A,2A 3C 4A 5 recommendation A as narrow version; B/C additional easing checks; 6A.",
-  "status": "POLICY_CHOICES_RECORDED_CALIBRATION_NOT_COMPLETE",
+  "confirmation_evidence": "User: 1A,2A 3C 4A 5 recommendation A as narrow version; B/C additional easing checks; 6A. Subsequent direct human confirmation: 7A8A.",
+  "status": "ALL_EIGHT_POLICY_CHOICES_CONFIRMED_NUMERIC_CALIBRATION_UNRESOLVED",
   "target_label": "Scenarios adapted from official BoC assumptions to the updated policy environment, with explicitly stated ETR calibration assumptions.",
   "estimator_label": "Original team SBVAR estimator, with an additional posterior-export and scenario-analysis layer.",
   "effective_quarter": "2026Q4",
@@ -60,7 +62,6 @@
   ],
   "historical_data": "frozen 46 complete quarters 2015Q1–2026Q2",
   "unresolved_calibration": [
-    "The six questions did not specify how to adapt the old official copper clause; do not silently omit it or choose all HS74 as a substitute.",
     "Exact steel/aluminum/auto/parts sector-specific duty amounts and entry-level assessable-value/eligibility data are not in the frozen extract.",
     "General-component exemption cannot be inferred from total recorded duties being zero; S/S+ absence also does not establish non-eligibility.",
     "Current/current-future reference reconciliation, statutory-to-collected-duty bridge and scheduled measures need explicit evidence/assumptions.",
@@ -90,5 +91,82 @@
     "duties_ytd"
   ],
   "missing_fields_not_filled": true,
-  "overlapping_coverage_rows_not_additive": true
+  "overlapping_coverage_rows_not_additive": true,
+  "confirmed_copper_utc": "2026-10-14T01:10:57.304092+00:00",
+  "copper": {
+    "primary_scope": "expanded identifiable copper commodities",
+    "sensitivity_scope": "current explicit copper list",
+    "target_copper_component_pct": 50,
+    "lower_copper_rate_or_use_concessions": "withdraw on confirmed covered normal entries",
+    "already_50_pct": "retain, never add another 50pp",
+    "bans": "retain",
+    "ordinary_base_tariffs_and_other_customs_regimes": "account separately, not abolished",
+    "crosswalk": "copper_crosswalk.json"
+  },
+  "overlap_implementation": "Apply both chosen non-stacking variants to the copper sector component, including the added copper scope; do not double an already-applicable general 10%.",
+  "cases": [
+    {
+      "case": "E_expanded_primary_extended_nonstacking",
+      "direction": "escalation",
+      "copper_scope": "expanded_primary",
+      "overlap": "extended_nonstacking",
+      "sector_easing": false,
+      "338_rate_pct": 50,
+      "purpose": "primary scope or prespecified sensitivity"
+    },
+    {
+      "case": "E_expanded_primary_historical_named_nonstacking",
+      "direction": "escalation",
+      "copper_scope": "expanded_primary",
+      "overlap": "historical_named_nonstacking",
+      "sector_easing": false,
+      "338_rate_pct": 50,
+      "purpose": "primary scope or prespecified sensitivity"
+    },
+    {
+      "case": "E_current_list_sensitivity_extended_nonstacking",
+      "direction": "escalation",
+      "copper_scope": "current_list_sensitivity",
+      "overlap": "extended_nonstacking",
+      "sector_easing": false,
+      "338_rate_pct": 50,
+      "purpose": "primary scope or prespecified sensitivity"
+    },
+    {
+      "case": "E_current_list_sensitivity_historical_named_nonstacking",
+      "direction": "escalation",
+      "copper_scope": "current_list_sensitivity",
+      "overlap": "historical_named_nonstacking",
+      "sector_easing": false,
+      "338_rate_pct": 50,
+      "purpose": "primary scope or prespecified sensitivity"
+    },
+    {
+      "case": "D_primary",
+      "direction": "de_escalation",
+      "copper_scope": "current_unchanged",
+      "overlap": "current_rules",
+      "sector_easing": true,
+      "338_rate_pct": 50,
+      "purpose": "primary"
+    },
+    {
+      "case": "D_338_half",
+      "direction": "de_escalation",
+      "copper_scope": "current_unchanged",
+      "overlap": "current_rules",
+      "sector_easing": true,
+      "338_rate_pct": 25,
+      "purpose": "additional_custom_sensitivity"
+    },
+    {
+      "case": "D_338_withdraw",
+      "direction": "de_escalation",
+      "copper_scope": "current_unchanged",
+      "overlap": "current_rules",
+      "sector_easing": true,
+      "338_rate_pct": 0,
+      "purpose": "additional_custom_sensitivity"
+    }
+  ]
 }
