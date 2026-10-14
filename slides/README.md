@@ -106,6 +106,13 @@ The build stops with a message instead of producing a bad slide.
 - The VAR forecast slides (18 and 19, `charts/var.py`) read `data/var_forecast.csv` and `data/var_policy_paths.csv`,
   which `notebooks/2026-10-06_sbvar_cpi_trim.ipynb` and `notebooks/2026-10-11_sbvar_policy_paths.ipynb` write on every
   run. Rerun those notebooks to update them; do not edit the CSVs by hand.
+- The tariff-risk page (22, `charts/tariff_risk.py`) uses the frozen paired p8
+  responses in `data/tariff_risk_p8_2026-10-14.csv`, with provenance, units,
+  calibration changes and the normalized file hash in its adjacent JSON.
+  The source is the executed `notebooks/2026-10-14_BoC_inspired_tariff_risk.ipynb`.
+  It shows GDP growth and CPI inflation under escalation/easing, retaining 90%
+  posterior intervals. Building the page neither refits nor downloads data.
+  The original forecast and Global exposure pages are unchanged.
 - Sample charts use project data copied into `data/` (EIA, Statistics Canada, FRED). Deck subtitle, section 4 and closing
   are placeholders; chart wording is draft.
 - Fonts: slides and graphs use the installed family named in `fonts.toml` (DejaVu Sans ships with matplotlib).
