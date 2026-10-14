@@ -49,6 +49,7 @@ def main(argv=None):
     for name in ['calibration','external_run','aggregate_innovations','weighted_innovations','output','repo']:
         p.add_argument('--'+name.replace('_','-'),required=True,type=Path)
     p.add_argument('--validated-direct-run',type=Path,help='Recheck and reuse completed original R runs; write analysis into a fresh output directory')
+    p.add_argument('--point-bridge',action='store_true',help='Explicit presentation calibration, with one point per policy; not a screening interval')
     args=p.parse_args(argv); out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
     for name in ['inputs','code','tables','direct_R','figures']: (out/name).mkdir()
     calib=args.calibration.resolve(); old=args.external_run.resolve()
@@ -62,12 +63,14 @@ def main(argv=None):
     for name in ['calibrated_policy_inputs.csv','calibration_assumptions.json','legal_scope_codes.json','policy_basket_2026Q2_microdata.csv']:
         shutil.copy2(calib/name,out/'inputs'/name)
     cal=pd.read_csv(calib/'calibrated_policy_inputs.csv')
+    bounds=['point'] if args.point_bridge else ['lower','upper']
+    assert set(cal.coverage_bound)==set(bounds)
     env=os.environ.copy();env['TEAM_SBVAR_R']=str(out/'code/team_external_bsvars_fit.R')
     assert env.get('RSCRIPT') and Path(env['RSCRIPT']).is_file(),'Use project RSCRIPT configuration; do not install R'
     tasks=[];cache={}; paths={}
     for measure,oldkey,xname in [('aggregate','observed','ETR'),('weighted','weighted','WEIGHTED_ETR')]:
         shutil.copy2(old/'inputs'/f'panel_{oldkey}.csv',out/'inputs'/f'panel_{measure}.csv')
-        for bound in ['lower','upper']:
+        for bound in bounds:
             for scenario in ['reference','escalation','de_escalation']:
                 r=cal[(cal.measurement==measure)&(cal.coverage_bound==bound)&(cal.scenario==scenario)].iloc[0]
                 future=np.r_[r.historical_2026Q2_ETR_pct,np.repeat(r.scenario_input_pct,9)]
@@ -132,7 +135,7 @@ def main(argv=None):
         gate=json.loads((old/'results'/f'{oldkey}_p8'/'gate.json').read_text(encoding='utf-8'))
         assert gate['diagnostic_gate_passed']
         diagnostics.append(dict(method='external_p8',measurement=measure,configuration=f'{oldkey}_p8',**gate))
-        for bound in ['lower','upper']:
+        for bound in bounds:
             reference=paths[f'{measure}_{bound}_reference']
             for scenario in ['escalation','de_escalation']:
                 key=f'{measure}_{bound}_{scenario}';delta=paths[key]-reference
@@ -169,7 +172,7 @@ def main(argv=None):
             assert np.isfinite(chains).all() and np.max(abs(chains[:,:,0,names.index('ETR')]-1))<1e-12
             source_dirs.append(dict(measurement=measure,configuration=key,folder=str(folder),draws_sha256={str(s):sha(folder/f'chain{s}/export/analysis_draws.npz') for s in [1,2,3,4]}))
             diagnostics.append(dict(method='innovation',measurement=measure,configuration=key,**gate))
-            for bound in ['lower','upper']:
+            for bound in bounds:
                 for scenario in ['escalation','de_escalation']:
                     delta=float(cal[(cal.measurement==measure)&(cal.coverage_bound==bound)&(cal.scenario==scenario)].delta_relative_reference_pp.iloc[0])
                     response=chains*delta
@@ -183,8 +186,8 @@ def main(argv=None):
     write(out/'innovation_draw_sources.json',source_dirs)
     after={name:sha(name) for name in sources};assert after==sources
     write(out/'model_hashes_after.json',after)
-    write(out/'completion.json',dict(status='PASS',completed_utc=stamp(),validated_original_R_runs=len(tasks),new_original_R_runs=len(tasks) if args.validated_direct_run is None else 0,export_original_pairs=12,
-        direct_run_source=str(args.validated_direct_run or out),innovation_prior_input_panels_byte_identical=True,FX_units='100 log USD/CAD; all draws finite; no exponential conversion',chains=4,all_draws_kept=True,posterior_reused_without_new_fit_settings=True,calibration='conditional HTS screening endpoints',
+    write(out/'completion.json',dict(status='PASS',completed_utc=stamp(),validated_original_R_runs=len(tasks),new_original_R_runs=len(tasks) if args.validated_direct_run is None else 0,export_original_pairs=6*len(bounds),
+        direct_run_source=str(args.validated_direct_run or out),innovation_prior_input_panels_byte_identical=True,FX_units='100 log USD/CAD; all draws finite; no exponential conversion',chains=4,all_draws_kept=True,posterior_reused_without_new_fit_settings=True,calibration='BoC-inspired observable-component point bridge' if args.point_bridge else 'conditional HTS screening endpoints',
         original_code_unchanged=True,provenance=LABEL,scope='Appendix component stress test; not a complete 2026 policy forecast or causal tariff estimate'))
     print(out,flush=True)
 if __name__=='__main__': main()

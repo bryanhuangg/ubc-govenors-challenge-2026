@@ -1,5 +1,13 @@
 # Joint interval calibration: authorization and remaining gates
 
+**Subsequent presentation decision:** the human delegated a simpler method
+built on BoC's approach. The new
+[executed point-bridge notebook](../notebooks/2026-10-14_BoC_inspired_tariff_risk.ipynb)
+and [assumptions](../notebooks/2026-10-14_BoC_tariff_bridge_assumptions.md)
+record that separate, completed conditional experiment. It does not claim
+these interval gates have been solved or relabel outer bounds as attainable.
+The requirements below remain the record for exact joint-range work.
+
 All eight policy choices are confirmed. The human also approved interval
 calibration: use verified joint feasible ranges for missing information,
 choose no midpoint or probability distribution, and distinguish calibration

@@ -1,5 +1,32 @@
 # Exploratory ETR and export-growth risk analysis
 
+The latest presentation-method run is the executed English
+[BoC-inspired tariff risk notebook](../../../../notebooks/2026-10-14_BoC_inspired_tariff_risk.ipynb),
+with [its explicit bridge assumptions](../../../../notebooks/2026-10-14_BoC_tariff_bridge_assumptions.md).
+It uses fixed 2024 six-group weights and a data-derived effective-taxable-share
+proxy for ordinary sector easing. New standard-rate coverage changes use a
+declared one-for-one bridge to Census ETR. These are our research assumptions,
+not BoC numerical inputs or exact legal microsimulation. The original team p8
+external-path method is the presentation experiment; p2 innovations remain a
+different intervention in the appendix. Original main forecasts are unchanged.
+
+Fresh arithmetic only, without estimation or downloads:
+
+```powershell
+py -3.12 tests/backtesting/ideas/etr_tariff_risk/adapted_calibration.py --boc-bridge --support data/raw/etr_joint_calibration_2026-10-14 --output reports/etr_boc_bridge/new_calibration
+```
+
+Omitting `--boc-bridge` computes the earlier relaxed outer-enclosure audit,
+which is not approved as attainable scenario inputs. The saved notebook
+reproduces all 14 point calibrations and verifies 24 direct original R runs,
+six original/export pairs and unchanged four-chain gates. All prior/lag/order
+comparisons and unstable draws remain visible. Its own reading log is under
+`reports/etr_boc_bridge/results_log.csv`; raw outputs stay outside Git.
+The existing `policy_components.py --estimate` entry point accepts the
+`--point-bridge` analysis flag with a six-row primary-case calibration adapter;
+the R estimator and its settings are unchanged. The former lower/upper
+screening workflow remains the default and is not silently renamed.
+
 [Read the executed notebook](../../../../notebooks/2026-10-13_tariff_risk_team_aligned_p8.ipynb)
 and [assumptions](../../../../notebooks/2026-10-13_tariff_risk_assumptions.md).
 

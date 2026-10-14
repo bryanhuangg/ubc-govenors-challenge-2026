@@ -5,6 +5,10 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
 
 - `backtesting/results_log.csv` — every backtest run appends rows here unless
   given another `log_path`.
+- `etr_boc_bridge/` — the executed 2026-10-14 BoC-inspired tariff-risk notebook's
+  recreated figures and own `results_log.csv`. Reading verifies the embedded
+  original-R evidence and reproduces point calibration; it starts no new fit.
+  Fresh raw model runs use a distinct explicitly selected output directory.
 - `sbvar/results_log.csv` — the lag-ablation rows from `notebooks/2026-09-24_sbvar.ipynb`.
 - `ablation/results_log.csv` — the model-by-lag rows from `notebooks/2026-09-24_model_ablation.ipynb`.
 - `alternatives/results_log.csv` — the variable-swap rows from `notebooks/2026-09-26_variable_ablation.ipynb`.

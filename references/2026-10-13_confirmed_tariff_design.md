@@ -1,5 +1,11 @@
 # Confirmed adapted-scenario design — October 13, 2026
 
+The subsequent user-directed presentation method is now implemented in the
+[October 14 executed BoC-inspired bridge notebook](../notebooks/2026-10-14_BoC_inspired_tariff_risk.ipynb).
+Its empirical component and coverage approximations are explicit new
+assumptions. The preflight status below is historical; exact entry-level
+translation remains unresolved and is not claimed by the new component study.
+
 The human confirmed choices 1A, 2A, 3C, 4A, 5A as primary with 5B/5C additional checks, 6A, and subsequently **7A/8A**. All eight policy choices are now recorded; complete numeric calibration and new runs are not yet complete. The historical review is retained separately in [the conversion table](2026-10-13_tariff_scenario_translation.md). The [executed English calibration-readiness notebook](../notebooks/2026-10-13_adapted_tariff_calibration_preflight.ipynb) distinguishes confirmed policy from unresolved numeric inputs.
 
 The subsequent direct human reply also authorizes verified **joint interval
