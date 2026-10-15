@@ -33,6 +33,11 @@ def plot_sensitivity(saved, variable):
     return _report.plot_sensitivity(saved, variable)
 
 
+def plot_appendix(saved):
+    """Plot the six panels on the single presentation appendix page."""
+    return _report.plot_appendix(saved)
+
+
 def slide_packet(saved):
     """Return the literal native-chart data shared by notebook and PowerPoint."""
     return _report.slide_packet(saved)

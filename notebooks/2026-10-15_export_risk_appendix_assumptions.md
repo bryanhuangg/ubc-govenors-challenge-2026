@@ -3,7 +3,7 @@
 This batch collects existing posterior evidence. It adds no data refresh,
 estimation, draw filtering or changed computational thresholds. The executed
 `2026-10-15_export_risk_and_ETR_appendix.ipynb` covers both main-slide options
-and seven appendix pages. Run All replays embedded, hash-checked summaries
+and one appendix page. Run All replays embedded, hash-checked summaries
 and writes its own log under `reports/risk_appendix/`.
 
 ## Export scenarios
@@ -54,7 +54,8 @@ and writes its own log under `reports/risk_appendix/`.
   No specification is selected by the response sign.
 - Notebook retains both measurements and all nine order/lag combinations
   for five macro outcomes through h16. PPTX shows both measurements for
-  all primary responses and fixed-weight main-order prior/lag checks.
+  all five primary macro responses on one page, alongside baseline/-5%/-10%
+  export GDP forecasts. Prior and lag checks remain in the notebook.
   Dashed 5th/95th-percentile bounds match notebook 90% shading.
 - All 20 final computational gates pass. Four weighted configurations
   needed the previously authorized one-time 5,000-burn/20,000-retained
@@ -66,8 +67,9 @@ and writes its own log under `reports/risk_appendix/`.
 
 ## Presentation
 
-The editable deck has two main-slide alternatives followed by seven appendix
-slides. `slides/build_export_appendix.mjs` uses literal values exposed by
+The editable deck has two main-slide alternatives followed by one appendix
+slide. A separate appendix-only file contains exactly one slide.
+`slides/build_export_appendix.mjs` uses literal values exposed by
 the public `risk_appendix.py` reader from this notebook's evidence. The R
 estimators remain unchanged. The PPTX is a separate local deliverable.
 Generated PDF/preview files are not hand-committed into `slides/output/`.

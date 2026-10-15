@@ -16,6 +16,7 @@ for(const name of ['DejaVuSans.ttf','DejaVuSans-Bold.ttf','DejaVuSans-Oblique.tt
 const {applyPresentationChartFont,finalizePresentation}=await import(pathToFileURL(path.join(SKILL_DIR,'container_tools/artifact_tool_utils.mjs')).href);
 const packet=JSON.parse(await fs.readFile(dataPath,'utf8'));
 const data=packet.main;
+const appendixOnly=process.argv.includes('--appendix-only');
 await fs.mkdir(path.join(workspaceDir,'build'),{recursive:true});
 await fs.mkdir(path.join(workspaceDir,'output'),{recursive:true});
 const W=1279.968,H=720,ink='#143340',primary='#2D728F',muted='#5B6B75',band='#E2EEF2';
@@ -30,7 +31,7 @@ function text(slide,name,value,x,y,w,h,size,color=ink,bold=false,italic=false,al
   sh.text.style={fontSize:size*96/72,fontFamily:'DejaVu Sans',color,bold,italic,alignment:align,verticalAlignment:'top',insets:0,wrap:true};
   return sh;
 }
-for(const [index,page] of data.pages.entries()){
+for(const [index,page] of (appendixOnly?[]:data.pages).entries()){
   const slide=presentation.slides.add();slide.background.fill='#FFFFFF';
   box(slide,'left-edge',0,0,15.36,H,primary);
   const sectionLabels=['Overview','Global','Domestic','VAR forecast','Risks','Conclusion'];
@@ -104,31 +105,7 @@ for(const [index,page] of data.pages.entries()){
 // are the literal saved 5th/95th percentiles, without posterior filtering.
 const orange='#F49E4C',teal='#2D728F',purple='#8E62B8';
 const rounded=v=>Number(v.toPrecision(12));
-function base(number,subtitle){
- const slide=presentation.slides.add();slide.background.fill='#FFFFFF';
- box(slide,'left-edge',0,0,15.36,H,primary);
- text(slide,'appendix-label','Appendix',57.6,25.92,350,22,10,primary,true);
- text(slide,'appendix-subject','Export and ETR risks',850,25.92,372,22,10,muted,false,false,'right');
- box(slide,'appendix-rule',57.6,55.2,1164.48,4.32,primary);
- const item=packet.notes[number-1];
- text(slide,'slide-title',item.title,57.6,105,1164.48,60,26,ink,true);
- text(slide,'subtitle',subtitle,57.6,175,1164.48,45,12.5,muted,false,true);
- text(slide,'page-number',`A${number-2}`,1120,675,102,20,10,muted,false,false,'right');
- slide.speakerNotes.text=item.script+'\nSource: consolidated notebook notebooks/2026-10-15_export_risk_and_ETR_appendix.ipynb. Evidence SHA256: '+packet.evidence_snapshot_sha256+'\n'+JSON.stringify(packet.provenance);
- return slide;
-}
-function footer(slide,source,note){
- text(slide,'data-source',source,57.6,639,1164,22,9.5,muted,false,true);
- text(slide,'model-note',note,57.6,665,1040,38,9,muted);
-}
-function legend(slide,items,y=583){
- const width=items.length===3?255:350,total=width*items.length,left=(W-total)/2;
- items.forEach(([label,color],i)=>{
-  box(slide,`legend-line-${i}`,left+i*width,y+10,28,3,color);
-  text(slide,`legend-label-${i}`,label,left+i*width+38,y, width-42,27,11,ink);
- });
-}
-function native(slide,{x,y,w,h,title,unit,groups,range=null,calendar=false,step=false}){
+function native(slide,{x,y,w,h,title,unit,groups,range=null,calendar=false,step=false,absolute=false}){
  const series=[];
  for(const g of groups){
   let xs=g.rows.map((r,i)=>calendar?2026.5+i/4:r.horizon),vals=g.rows.map(r=>r.median);
@@ -145,14 +122,14 @@ function native(slide,{x,y,w,h,title,unit,groups,range=null,calendar=false,step=
  if(!step)series.unshift({name:'Zero reference',xValues:calendar?[2026.5,2028.75]:[0,16],values:[0,0],
   marker:{symbol:'none'},line:{style:'solid',fill:'#999999',width:.8},valuesFormatCode:'0.000',xValuesFormatCode:'0.00'});
  const chart=slide.charts.add('scatter',{
-  position:{left:x,top:y,width:w,height:h},title,titleTextStyle:{fontSize:19,fill:ink,bold:true},
+  position:{left:x,top:y,width:w,height:h},title,titleTextStyle:{fontSize:17,fill:ink,bold:true},
   series,scatterOptions:{style:'line',varyColors:false},hasLegend:false,
   xAxis:{min:calendar?2026:0,max:calendar?2029:16,majorUnit:calendar?1:4,position:'bottom',
-   title:{text:calendar?'Quarterly path, 2026Q3 to 2028Q4':'Quarters after innovation',textStyle:{fontSize:12,fill:muted}},
-   numberFormatCode:'0',textStyle:{fontSize:12,fill:muted},line:{fill:'#777777',width:1},
+   title:{text:calendar?'Quarterly path, 2026Q3 to 2028Q4':'Quarters after innovation',textStyle:{fontSize:10.5,fill:muted}},
+   numberFormatCode:'0',textStyle:{fontSize:10.5,fill:muted},line:{fill:'#777777',width:1},
    majorGridlines:{fill:'#E6EBEE',width:.7}},
-  yAxis:{min,max,position:'left',crossesAt:min,numberFormatCode:'0.0',
-   title:{text:unit,textStyle:{fontSize:13,fill:muted}},textStyle:{fontSize:12,fill:muted},
+  yAxis:{min,max,position:'left',crossesAt:min,numberFormatCode:absolute?'0.0\"%\"':'0.0',
+   title:{text:unit,textStyle:{fontSize:11,fill:muted}},textStyle:{fontSize:10.5,fill:muted},
    line:{fill:'#777777',width:1},majorGridlines:{fill:'#E6EBEE',width:.7}},
   chartFill:'none',chartLine:{fill:'none',width:0},plotAreaFill:'none',plotAreaLine:{fill:'none',width:0},dataLabels:{showValue:false}
  });
@@ -160,83 +137,52 @@ function native(slide,{x,y,w,h,title,unit,groups,range=null,calendar=false,step=
 }
 function exportRows(key,variable){return packet.export_effects.filter(r=>r.scenario===key&&r.variable===variable);}
 function etrRows(config,measure,variable){return packet.etr_responses.filter(r=>r.configuration===config&&r.measurement===measure&&r.variable===variable).sort((a,b)=>a.horizon-b.horizon);}
-// A1: amount path and conversion to the regressor used by the team model.
+
+// One appendix page covers the five primary ETR macro responses and the
+// GDP paths for both export-amount cases. Full sensitivity remains in the notebook.
 {
- const slide=base(3,'Canadian nominal merchandise exports to the United States, then full level recovery');
- native(slide,{x:57.6,y:235,w:695,h:335,title:'Export amount relative to baseline',unit:'% difference',calendar:true,step:true,range:[-11,1],groups:[
-  {name:'Baseline',color:'#8A949B',rows:packet.levels.map(()=>({median:0}))},
-  ...[5,10].map((a,i)=>({name:`-${a}%`,color:[orange,teal][i],rows:packet.levels.map(r=>({median:r[`level_minus${a}_8q`]}))}))]});
- legend(slide,[['Baseline','#8A949B'],['-5%',orange],['-10%',teal]],584);
- text(slide,'assumption-heading','Eight-quarter cases',800,240,400,30,17,ink,true);
- text(slide,'assumption-body','2026Q4 to 2028Q3: lower export amount\n2028Q4: full recovery to baseline\n\nAnnualized growth input on entry:\n-5% level: -18.55%\n-10% level: -34.39%\n\nGrowth is zero while the amount stays lower.',800,282,400,260,14,ink);
- footer(slide,'Source: Statistics Canada 12-10-0127-01, v1001838700. Team p8 SBVAR-X, sample 2015Q1 to 2026Q2.',
-  'Q3 remains an unobserved baseline forecast. Amount recovery creates an imposed positive growth pulse. Services are excluded.');
-}
-// A2: paired intervals are distinct from absolute forecast uncertainty.
-{
- const slide=base(4,'Eight-quarter -5% and -10% cases. Solid medians, dashed 90% pointwise interval bounds');
- [['GDP_GROWTH','GDP growth','Annualized q/q, pp'],['CPI_TOTAL','CPI inflation','Year-over-year, pp']].forEach(([v,t,u],i)=>native(slide,{
-  x:57.6+i*595,y:235,w:570,h:335,title:t,unit:u,calendar:true,
-  groups:[5,10].map((a,j)=>({name:`-${a}%`,color:[orange,teal][j],rows:exportRows(`level_minus${a}_8q`,v),bounds:true}))}));
- legend(slide,[['-5%',orange],['-10%',teal]],584);
- footer(slide,'Source: original p8 export-extended posterior. Every effect uses its matching reference draw.',
-  'Y-axis: difference from baseline in pp. Main slides show absolute forecast rates in %. All 20,000 draws retained, 50.935% unstable.');
-}
-// A3: the date of imposed recovery explains different late-horizon paths.
-{
- const slide=base(5,'Export amount 10% below baseline for 2, 4 or 8 quarters from 2026Q4, then full recovery');
- [['GDP_GROWTH','GDP growth','Annualized q/q, pp'],['CPI_TOTAL','CPI inflation','Year-over-year, pp']].forEach(([v,t,u],i)=>native(slide,{
-  x:57.6+i*595,y:235,w:570,h:335,title:t,unit:u,calendar:true,
-  groups:[2,4,8].map((d,j)=>({name:`${d} quarters`,color:[orange,teal,purple][j],rows:exportRows(`level_minus10_${d}q`,v)}))}));
- legend(slide,[['2 quarters',orange],['4 quarters',teal],['8 quarters',purple]],584);
- footer(slide,'Source: original p8 export-extended posterior. Recovery dates: 2027Q2, 2027Q4 and 2028Q4.',
-  'Medians only. Notebook retains 90% paired intervals, both shock sizes and all macro outcomes. Zero growth while the level remains lower.');
-}
-// A4-A5: all primary macro outcomes and the ETR response, with both measures.
-for(const [number,panels] of [[6,[['GDP_GROWTH','GDP growth','Annualized q/q, pp'],['CPI_TOTAL','CPI inflation','Year-over-year, pp'],['ETR','ETR','Percentage points']]],
- [7,[['UNEMP','Unemployment','Percentage points'],['USDCAD','USD/CAD','100 log units'],['POLICY_RATE','Policy rate','Percentage points']]]]){
- const slide=base(number,'+1 pp ETR on impact. Main order, p2. Solid medians, dashed 90% pointwise interval bounds');
- panels.forEach(([v,t,u],i)=>native(slide,{x:57.6+i*396,y:235,w:373,h:335,title:t,unit:u,
+ const slide=presentation.slides.add();slide.background.fill='#FFFFFF';
+ box(slide,'left-edge',0,0,15.36,H,primary);
+ text(slide,'appendix-label','Appendix',57.6,25.92,350,22,10,primary,true);
+ box(slide,'appendix-rule',57.6,55.2,1164.48,4.32,primary);
+ text(slide,'slide-title','Tariff and Export Risk Scenarios',57.6,83,1164.48,48,28,ink,true);
+ text(slide,'subtitle','ETR: +1 pp innovation, p2 main order. Exports: -5% / -10% levels for eight quarters from 2026Q4.',57.6,135,1164.48,28,12,muted,false,true);
+ const panels=[['GDP_GROWTH','ETR: GDP growth','Annualized q/q, pp'],
+  ['CPI_TOTAL','ETR: CPI inflation','Year-over-year, pp'],
+  ['UNEMP','ETR: Unemployment','Percentage points'],
+  ['POLICY_RATE','ETR: Policy rate','Percentage points'],
+  ['USDCAD','ETR: USD/CAD','100 log units']];
+ panels.forEach(([v,t,u],i)=>native(slide,{x:57.6+(i%3)*396,y:185+Math.floor(i/3)*212,w:373,h:202,title:t,unit:u,
   groups:[['Aggregate ETR',teal],['Fixed 2024 weights','#AB3428']].map(([name,color])=>({name,color,rows:etrRows('seven_main_p2_ETR_randomwalk',name,v),bounds:true}))}));
- legend(slide,[['Aggregate ETR',teal],['Fixed 2024 weights','#AB3428']],584);
- footer(slide,'Source: US Census duty/import ratios and original seven-endogenous-variable team SBVAR. Sample 2015Q1 to 2026Q2.',
-  'Each draw normalized before quantiles. Future innovations are zero. All draws retained. This is an ETR innovation, not a permanent tariff path.');
+ native(slide,{x:849.6,y:397,w:373,h:202,title:'Exports: GDP growth',unit:'Annualized q/q, %',calendar:true,absolute:true,range:[-4.5,7.5],
+  groups:[['baseline','Baseline','#8A949B'],['level_minus5_8q','-5%',orange],['level_minus10_8q','-10%',teal]].map(([key,name,color])=>({name,color,rows:packet.forecasts.filter(r=>r.variable==='GDP_GROWTH'&&r.scenario===key)}))});
+ [['Aggregate ETR',teal],['Fixed 2024 weights','#AB3428']].forEach(([label,color],i)=>{
+  box(slide,`etr-legend-${i}`,150+i*305,613,25,3,color);
+  text(slide,`etr-legend-label-${i}`,label,185+i*305,604,250,24,10.5,ink);
+ });
+ [['Baseline','#8A949B'],['-5%',orange],['-10%',teal]].forEach(([label,color],i)=>{
+  box(slide,`export-legend-${i}`,872+i*112,613,22,3,color);
+  text(slide,`export-legend-label-${i}`,label,900+i*112,604,82,24,10,ink);
+ });
+ text(slide,'interpretation','ETR: solid medians, dashed 90% bounds, h0-h16 responses in pp. Export GDP: absolute forecast medians in %. Full level recovery in 2028Q4 is imposed.',57.6,644,1164.48,28,9,muted);
+ text(slide,'source','Source: US Census ETR, StatCan 12-10-0127-01 and 36-10-0104-01. Sample ends 2026Q2. All draws retained, including unstable dynamics. Full checks in notebook.',57.6,674,1164.48,28,9,muted,false,true);
+ slide.speakerNotes.text=packet.notes[2].script+'\nEvidence SHA256: '+packet.evidence_snapshot_sha256+'\n'+JSON.stringify(packet.provenance);
 }
-// A6: same observed ETR data, changed own-lag prior mean.
-{
- const slide=base(8,'Fixed 2024 weights, p2 main order. ETR own-lag prior mean one versus zero on identical level data');
- [['GDP_GROWTH','GDP growth','Annualized q/q, pp'],['CPI_TOTAL','CPI inflation','Year-over-year, pp']].forEach(([v,t,u],i)=>native(slide,{
-  x:57.6+i*595,y:235,w:570,h:335,title:t,unit:u,
-  groups:[['randomwalk','Prior mean 1',teal],['stationary','Prior mean 0',orange]].map(([prior,name,color])=>({name,color,rows:etrRows('seven_main_p2_ETR_'+prior,'Fixed 2024 weights',v),bounds:true}))}));
- legend(slide,[['Prior mean 1',teal],['Prior mean 0',orange]],584);
- footer(slide,'Source: frozen ETR prior comparison. Solid medians, dashed 90% pointwise interval bounds, h0 to h16.',
-  'A zero own-lag prior mean does not enforce stable posterior dynamics. Notebook includes both measures and every macro outcome.');
-}
-// A7: complete ordering grid is in the notebook, with no sign-based selection.
-{
- const slide=base(9,'Fixed 2024 weights, main order. p2 research primary, with prespecified p1 and p4 checks');
- [['GDP_GROWTH','GDP growth','Annualized q/q, pp'],['CPI_TOTAL','CPI inflation','Year-over-year, pp']].forEach(([v,t,u],i)=>native(slide,{
-  x:57.6+i*595,y:235,w:570,h:335,title:t,unit:u,
-  groups:[1,2,4].map((lag,j)=>({name:`p${lag}`,color:[orange,teal,purple][j],rows:etrRows(`seven_main_p${lag}_ETR_randomwalk`,'Fixed 2024 weights',v),bounds:true}))}));
- legend(slide,[['p1',orange],['p2',teal],['p4',purple]],584);
- footer(slide,'Source: frozen ETR sensitivity results. Solid medians, dashed 90% pointwise interval bounds, h0 to h16.',
-  'All final computational gates pass. Notebook retains all order/lag choices, both measures and initial failed attempts. Unstable draws remain.');
-}
-const candidatePath=path.join(workspaceDir,'build/candidate.pptx');
+const candidatePath=path.join(workspaceDir,appendixOnly?'build/appendix-candidate.pptx':'build/combined-candidate.pptx');
 await (await PresentationFile.exportPptx(presentation)).save(candidatePath);
 for(const [i,slide] of presentation.slides.items.entries()){
  const png=await presentation.export({slide,format:'png',scale:1});
- await fs.writeFile(path.join(workspaceDir,`build/slide-${i+1}.png`),new Uint8Array(await png.arrayBuffer()));
+ await fs.writeFile(path.join(workspaceDir,`build/${appendixOnly?'appendix':'combined'}-slide-${i+1}.png`),new Uint8Array(await png.arrayBuffer()));
 }
 await fs.writeFile(path.join(workspaceDir,'build/inspection.ndjson'),(await presentation.inspect({kind:'slide,chart,textbox',maxChars:150000})).ndjson);
 const result=await finalizePresentation({
- workspaceDir,candidatePath,finalPath:path.join(workspaceDir,'output/US_export_risk_and_ETR_appendix_final.pptx'),
+ workspaceDir,candidatePath,finalPath:path.join(workspaceDir,appendixOnly?'output/US_export_ETR_appendix_one_page.pptx':'output/US_export_risk_with_one_page_appendix.pptx'),
  pythonExecutable:RUNTIME_PYTHON,
  integrityValidatorPath:path.join(SKILL_DIR,'container_tools/inspect_presentation_package_integrity.py'),
  layoutValidatorPath:path.join(SKILL_DIR,'container_tools/inspect_presentation_layout_geometry.py'),
- explicitTotalSlideCount:9,requiredNativeChartOwnerSlides:[1,2,3,4,5,6,7,8,9],requiredNativeTableOwnerSlides:[],
+ explicitTotalSlideCount:appendixOnly?1:3,requiredNativeChartOwnerSlides:appendixOnly?[1]:[1,2,3],requiredNativeTableOwnerSlides:[],
  materializeLiteralChartWorkbooks:true,fontPolicy:{basis:'design',families:['DejaVu Sans']},
  layoutArgs:['--expected-slide-size-emu',`${Math.round(W*9525)},${Math.round(H*9525)}`,'--validate-heading-fit'],
- verifyArtifactToolImport:true,receiptPath:path.join(workspaceDir,'build/final_v2.validation.json')
+ verifyArtifactToolImport:true,receiptPath:path.join(workspaceDir,appendixOnly?'build/appendix.validation.json':'build/combined.validation.json')
 });
 console.log(JSON.stringify({finalPath:result.finalPath},null,2));

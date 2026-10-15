@@ -46969,40 +46969,10 @@
       "script": "The same export assumptions produce a larger visible near-term growth response. In 2026Q4, annualized quarterly real GDP growth is -0.72% in the baseline, -2.44% under the -5% export-level case and -3.87% under the -10% case. These are growth rates. They do not describe percentage losses in the GDP level. The final-quarter jump follows from our assumption of full export-level recovery in 2028Q4. The exercise highlights near-term downside growth risk, while the later rebound depends on the assumed recovery path."
     },
     {
-      "title": "Appendix: Export Scenario Assumptions",
-      "role": "Appendix A1",
-      "script": "The input is Canadian nominal merchandise exports to the United States, seasonally adjusted on a balance-of-payments basis, in Canadian dollars. Services are excluded. The baseline holds the amount constant. A 5% or 10% lower amount lasts eight quarters, then fully recovers. The model takes annualized quarterly export growth, so the amount path creates a negative growth pulse at entry and a positive pulse at recovery. We retain the frozen sample through 2026Q2. Q3 remains an unobserved baseline forecast."
-    },
-    {
-      "title": "Appendix: Export Responses and Uncertainty",
-      "role": "Appendix A2",
-      "script": "These charts show differences from baseline in percentage points, whereas the main slides show absolute forecast rates in percent. The solid lines are paired posterior medians. Dashed lines mark the 5th and 95th percentiles. Uncertainty widens over time. The GDP growth decline is concentrated near the initial export drop, and the later positive pulse follows the imposed recovery. All 20,000 draws remain, including 50.935% with unstable dynamics."
-    },
-    {
-      "title": "Appendix: Export Duration Sensitivity",
-      "role": "Appendix A3",
-      "script": "Here the export amount is 10% below baseline for two, four or eight quarters, beginning in 2026Q4. Full recovery occurs in 2027Q2, 2027Q4 or 2028Q4 respectively. The entry shock is identical. The recovery date changes the later GDP and CPI response. This model responds directly to export growth. While the lower amount remains constant, the growth input returns to zero, so the model does not separately impose a continuing demand effect from the level gap. The notebook includes both 5% and 10% cases, all macro responses and 90% intervals."
-    },
-    {
-      "title": "Appendix: ETR Innovation Responses",
-      "role": "Appendix A4",
-      "script": "ETR is US calculated customs duties divided by imports for consumption from Canada. The fixed-weight measure holds the 2024 weights of six product groups constant to reduce changes in group composition. This seven-endogenous-variable p2 model normalizes each draw to a 1 percentage point ETR increase on impact. There is no permanent ETR path. The curves compare aggregate and fixed-weight measurements, and dashed bounds show 90% pointwise intervals. This experiment differs from the p8 conditional export model and does not identify pure tariff policy."
-    },
-    {
-      "title": "Appendix: ETR Macro Responses",
-      "role": "Appendix A5",
-      "script": "The remaining primary responses include unemployment, the exchange rate and the policy rate. We retain the unexpected unemployment response and broad uncertainty. USD/CAD is measured in 100 log units, so a positive response indicates a higher Canadian-dollar price of the US dollar. Computational convergence checks pass, but substantial unstable posterior dynamics remain. We retain all draws. These results do not by themselves establish a hold, hike or cut decision, and ETR and export-channel effects should not be added as independent losses."
-    },
-    {
-      "title": "Appendix: ETR Prior Sensitivity",
-      "role": "Appendix A6",
-      "script": "This check holds the p2 specification, ordering and observed ETR level data constant. It changes only the own-lag prior mean for ETR, from one to zero. The zero prior mean does not transform the data or enforce stable dynamics. The charts use the fixed-weight measure and show both complete h0 to h16 responses. The notebook also shows the aggregate measure and 90% intervals for all outcomes. We do not select the prior based on the direction of a response."
-    },
-    {
-      "title": "Appendix: ETR Lag Sensitivity",
-      "role": "Appendix A7",
-      "script": "The research primary uses two lags. One and four lags are prespecified sensitivity checks. These charts show the fixed-weight measure in the main ordering, with solid medians and dashed 90% interval bounds. The notebook includes both measurements and all three recursive orderings at each lag, for all five macro outcomes. Four weighted configurations needed the previously authorized fixed-budget follow-up. Initial failed attempts remain visible. Passing the computational gate does not remove model or identification uncertainty."
+      "title": "Tariff and Export Risk Scenarios",
+      "role": "Single appendix page",
+      "script": "This single appendix page collects all five primary macro responses to a one percentage point ETR innovation and the GDP paths under baseline, 5% lower exports and 10% lower exports. ETR charts compare aggregate and fixed-weight measurements in the p2 main ordering. Solid lines are medians and dashed lines are 90% pointwise interval bounds. ETR outcome axes show differences in percentage points, except USD/CAD in 100 log units. The export chart shows absolute annualized quarterly GDP growth in percent, under the original p8 export extension. Export amounts stay lower from 2026Q4 through 2028Q3 and fully recover in 2028Q4 by assumption. The final GDP spike follows that recovery. Q3 remains an unobserved baseline forecast. All draws remain, including unstable dynamics. Complete duration, prior and ordering checks remain in the notebook. These are separate experiments and their effects should not be added as independent channel losses."
     }
   ],
-  "evidence_snapshot_sha256": "efc49ed22ac98b4e13968ebed55c48f7bafbd044d13a9814bb460ba23041ba2a"
+  "evidence_snapshot_sha256": "39dce77467523190386bdfeb013ad6f2eb0b8ad0705c2ed91f6df3edf631c469"
 }

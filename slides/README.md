@@ -4,10 +4,11 @@
 
 The [consolidated executed notebook](../notebooks/2026-10-15_export_risk_and_ETR_appendix.ipynb)
 contains both main-slide options and all appendix evidence. The separate
-nine-page PowerPoint consists of CPI and GDP alternatives, then export
-assumptions, paired response intervals, duration sensitivity, two ETR primary
-response pages, an ETR-prior check and an ETR-lag check. It does not change
-the main deck's chosen page 23 or replace the oil baseline.
+three-page PowerPoint consists of CPI and GDP alternatives, followed by
+one appendix page. That appendix places all five primary ETR macro responses
+beside GDP forecasts under Baseline, -5% and -10% export levels. A separate
+appendix-only file contains exactly one slide. The main deck's chosen page 23
+and the distinct oil baseline remain unchanged.
 
 `build_export_appendix.mjs` reads `data/export_ETR_appendix_2026-10-15.json`.
 The notebook's public `risk_appendix.slide_packet(saved)` regenerates that
@@ -26,7 +27,9 @@ directory linked to the bundled Node dependencies and run:
 node build_export_appendix.mjs <absolute-data-json> <output-workspace> <presentation-skill-dir> <runtime-python> <DejaVu-font-dir>
 ```
 
-Set `RUNTIME_NODE_MODULES` to the bundled dependency directory. The builder
+Add `--appendix-only` for the standalone one-slide appendix. Detailed duration,
+prior and lag/ordering checks remain in the notebook. Set `RUNTIME_NODE_MODULES`
+to the bundled dependency directory. The builder
 writes draft previews and a private validation receipt under `build/`, and
 the validated PPTX under `output/`. It requires a fresh output filename and
 workspace. It does not fetch data or estimate a model. Ordinary readers need

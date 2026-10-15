@@ -221,6 +221,42 @@ def plot_sensitivity(saved, variable):
     return fig
 
 
+def plot_appendix(saved):
+    import matplotlib.pyplot as plt
+    _style()
+    saved = Path(saved)
+    etr = pd.read_csv(saved / 'etr_responses.csv')
+    forecasts = pd.read_csv(saved / 'export_forecasts.csv')
+    fig, axes = plt.subplots(2, 3, figsize=(14, 8), constrained_layout=True)
+    for ax, (var, title, units) in zip(axes.flat, OUTCOMES):
+        for measure, color in MEASURES:
+            d = etr[etr.configuration.eq('seven_main_p2_ETR_randomwalk') &
+                    etr.measurement.eq(measure) & etr.variable.eq(var)].sort_values('horizon')
+            ax.plot(d.horizon, d['median'], color=color, lw=2, label=measure)
+            ax.plot(d.horizon, d.q05, color=color, lw=.8, ls='--')
+            ax.plot(d.horizon, d.q95, color=color, lw=.8, ls='--')
+        ax.axhline(0, color='#999999', lw=.7)
+        ax.set_title('ETR: ' + title)
+        ax.set_ylabel(units)
+        ax.set_xlabel('Quarters after innovation')
+        ax.grid(alpha=.15)
+    axes.flat[0].legend(frameon=False, fontsize=8)
+    ax = axes.flat[5]
+    for key, label, color in [('baseline', 'Baseline', '#8A949B'),
+                              ('level_minus5_8q', '-5%', '#F49E4C'),
+                              ('level_minus10_8q', '-10%', '#2D728F')]:
+        d = forecasts[forecasts.variable.eq('GDP_GROWTH') & forecasts.scenario.eq(key)]
+        ax.plot(np.arange(10), d['median'], color=color, lw=2, label=label)
+    ax.axhline(0, color='#999999', lw=.7)
+    ax.set_title('Exports: GDP growth')
+    ax.set_ylabel('Annualized q/q, %')
+    ax.set_xticks([0, 1, 5, 9], ['2026Q3', '2026Q4', '2027Q4', '2028Q4'], rotation=20)
+    ax.legend(frameon=False, ncol=3, fontsize=8)
+    ax.grid(alpha=.15)
+    fig.suptitle('Tariff and export risk scenarios\nETR +1 pp innovation, p2. Export levels -5% / -10% for eight quarters from 2026Q4.', fontweight='bold')
+    return fig
+
+
 def slide_packet(saved):
     saved = Path(saved)
     main = json.loads((saved / 'main_slide_data.json').read_text(encoding='utf-8'))
