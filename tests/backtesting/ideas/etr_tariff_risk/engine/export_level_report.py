@@ -100,3 +100,39 @@ def plot_cpi(saved, duration=8):
     end = str(pd.Period('2026Q4',freq='Q')+duration-1)
     fig.suptitle(f'Canada-to-US nominal exports: level scenarios for {duration} quarters\nLower export levels from 2026Q4 through {end}, then full recovery',fontsize=14)
     return fig
+
+
+def plot_cpi_comparison(saved, duration=8):
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import FuncFormatter
+    if duration not in (2,4,8):
+        raise ValueError('Duration must be 2, 4 or 8 quarters')
+    saved = Path(saved)
+    forecasts = pd.read_csv(saved/'cpi_forecasts.csv')
+    history = pd.read_csv(saved/'cpi_history.csv')
+    history = history[history.quarter.ge('2023Q3')]
+    n = len(history)
+    x = np.arange(n,n+10)
+    fig,ax = plt.subplots(figsize=(10,5.6),constrained_layout=True)
+    ax.axvspan(n-.5,n+9.3,color='#E2EEF2',lw=0,zorder=.5)
+    ax.text((n-.5+n+9.3)/2,.98,'Forecast',transform=ax.get_xaxis_transform(),
+            ha='center',va='top',style='italic',color='#5B6B75')
+    for key,label,color in [('baseline','Baseline','#8A949B'),
+                             (f'level_minus5_{duration}q','-5%','#F49E4C'),
+                             (f'level_minus10_{duration}q','-10%','#2D728F')]:
+        d = forecasts[forecasts.scenario.eq(key)]
+        ax.plot(np.r_[n-1,x],np.r_[history.cpi_yoy_percent.iloc[-1],d['median']],
+                color=color,lw=2.3,label=label,zorder=3)
+    ax.plot(np.arange(n),history.cpi_yoy_percent,color='#143340',lw=2.3,zorder=4)
+    ax.axhline(2,color='#777777',ls='--',lw=1)
+    calendar = history.quarter.tolist()+forecasts[forecasts.scenario.eq('baseline')].quarter.tolist()
+    ticks = [i for i,q in enumerate(calendar) if q.endswith('Q1')]
+    ax.set_xticks(ticks,[calendar[i][:4] for i in ticks])
+    ax.set_ylabel('CPI inflation, year over year')
+    ax.set_yticks([1,2,3,4])
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda value,pos:f'{value:.0f}%'))
+    ax.set_xlim(-.4,n+9.3);ax.set_ylim(1,4.15)
+    ax.grid(alpha=.2);ax.spines[['top','right']].set_visible(False)
+    ax.legend(loc='upper center',bbox_to_anchor=(.5,-.09),ncol=3,frameon=False)
+    fig.suptitle('US Export Shock Scenarios',fontweight='bold',fontsize=19,color='#143340')
+    return fig

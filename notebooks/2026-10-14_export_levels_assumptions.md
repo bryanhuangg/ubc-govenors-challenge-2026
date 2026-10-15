@@ -31,8 +31,10 @@
   effect median to the baseline median is not equivalent. Baseline quantiles
   reproduce the original saved reference summary.
 - CPI is headline y/y percentage inflation, Valet STATIC_TOTALCPICHANGE.
-  It is neither CPI-trim nor a CPI index. The three presentation panels show
-  absolute forecast rates with the same axes and 90% pointwise intervals.
+  It is neither CPI-trim nor a CPI index. The presentation overlays the three
+  absolute forecast medians on one chart, with labels Baseline, -5% and -10%
+  and a shaded forecast period. Detailed notebook figures retain the 90%
+  pointwise intervals.
 - Preserve all 20,000 draws, including 50.935% with unstable dynamics. The
   original posterior precision gate passes. Separately recomputed diagnostics
   for 360 new effect quantities pass with max Rhat 1.004978, minimum bulk ESS

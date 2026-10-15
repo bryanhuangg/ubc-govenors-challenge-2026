@@ -114,8 +114,9 @@ The build stops with a message instead of producing a bad slide.
   posterior intervals. Building the page neither refits nor downloads data.
   The original forecast and Global exposure pages are unchanged.
 - The US-export CPI page (23, `charts/export_levels.py`) places the baseline,
-  5% lower export level and 10% lower export level in three panels on common
-  axes. These are Canadian nominal merchandise exports to the United States,
+  5% lower export level and 10% lower export level on one CPI chart, with
+  legend labels `Baseline`, `-5%` and `-10%` and a shaded forecast period.
+  These are Canadian nominal merchandise exports to the United States,
   held below baseline for eight quarters from 2026Q4 through 2028Q3, with full
   level recovery in 2028Q4. It reads the frozen CSVs and provenance JSON named
   `data/export_level_cpi*_2026-10-14.*`, written from
@@ -123,7 +124,8 @@ The build stops with a message instead of producing a bad slide.
   Baseline and scenarios share the 46-quarter export-extended p8 posterior,
   distinct from the full-history main forecast. The notebook also retains
   two- and four-quarter level cases. Building the page never fits a model or
-  downloads data. The three-panel figure retains 90% forecast intervals.
+  downloads data. The slide shows posterior medians; the notebook retains
+  the 90% forecast intervals in its detailed comparison figures.
 - Sample charts use project data copied into `data/` (EIA, Statistics Canada, FRED). Deck subtitle, section 4 and closing
   are placeholders; chart wording is draft.
 - Fonts: slides and graphs use the installed family named in `fonts.toml` (DejaVu Sans ships with matplotlib).

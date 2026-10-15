@@ -21,6 +21,11 @@ def plot_cpi(saved, duration=8):
     return _report.plot_cpi(saved, duration)
 
 
+def plot_cpi_comparison(saved, duration=8):
+    """Overlay baseline, -5% and -10% medians with a shaded forecast period."""
+    return _report.plot_cpi_comparison(saved, duration)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--read', action='store_true', required=True)
