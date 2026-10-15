@@ -17,8 +17,8 @@ def read(notebook=NOTEBOOK, output=None):
     return _report.read(notebook, output or REPO / 'reports/risk_appendix')
 
 
-def plot_forecast(saved, variable='CPI_TOTAL', duration=8, intervals=False):
-    return _report.plot_forecast(saved, variable, duration, intervals)
+def plot_forecast(saved, variable='CPI_TOTAL', duration=8, intervals=False, display_end=None):
+    return _report.plot_forecast(saved, variable, duration, intervals, display_end)
 
 
 def plot_effects(saved, duration=8, amount=None, growth=False):

@@ -3,12 +3,18 @@
 ## Editable export-risk and ETR appendix deck
 
 The [consolidated executed notebook](../notebooks/2026-10-15_export_risk_and_ETR_appendix.ipynb)
-contains both main-slide options and all appendix evidence. The separate
-three-page PowerPoint consists of CPI and GDP alternatives, followed by
+contains the CPI main slide and all appendix evidence. The separate
+two-page PowerPoint consists of the CPI main slide followed by
 one appendix page. That appendix places all five primary ETR macro responses
 beside GDP forecasts under Baseline, -5% and -10% export levels. A separate
 appendix-only file contains exactly one slide. The main deck's chosen page 23
-and the distinct oil baseline remain unchanged.
+and the distinct oil baseline remain unchanged. CPI is the selected main
+export-risk outcome. GDP appears in the single appendix page.
+
+Export presentation charts end at 2028Q2. The main CPI/GDP sidebars identify
+"Initial impact: 2026Q4", with a vertical marker on the same quarter. The
+eight-quarter shock and imposed 2028Q4 recovery remain in the full notebook
+evidence. Cropping the displayed horizon does not change the model scenario.
 
 `build_export_appendix.mjs` reads `data/export_ETR_appendix_2026-10-15.json`.
 The notebook's public `risk_appendix.slide_packet(saved)` regenerates that

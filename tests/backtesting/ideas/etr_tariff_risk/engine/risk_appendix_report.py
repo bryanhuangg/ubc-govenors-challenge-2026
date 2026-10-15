@@ -99,7 +99,7 @@ def _style():
                          'figure.facecolor': 'white'})
 
 
-def plot_forecast(saved, variable='CPI_TOTAL', duration=8, intervals=False):
+def plot_forecast(saved, variable='CPI_TOTAL', duration=8, intervals=False, display_end=None):
     import matplotlib.pyplot as plt
     from matplotlib.ticker import FuncFormatter
     if variable not in ('CPI_TOTAL', 'GDP_GROWTH') or duration not in (2, 4, 8):
@@ -108,12 +108,15 @@ def plot_forecast(saved, variable='CPI_TOTAL', duration=8, intervals=False):
     saved = Path(saved)
     df = pd.read_csv(saved / 'export_forecasts.csv')
     df = df[df.variable.eq(variable)]
+    if display_end is not None:
+        df = df[df.quarter.le(display_end)]
     history = pd.read_csv(saved / 'export_history.csv')
     history = history[history.quarter.ge('2023Q3')]
     n = len(history)
-    x = np.arange(n, n+10)
+    horizon = df[df.scenario.eq('baseline')].shape[0]
+    x = np.arange(n, n+horizon)
     fig, ax = plt.subplots(figsize=(11, 5.6), constrained_layout=True)
-    ax.axvspan(n-.5, n+9.3, color='#E2EEF2', lw=0)
+    ax.axvspan(n-.5, n+horizon-.7, color='#E2EEF2', lw=0)
     for key, label, color in [('baseline', 'Baseline', '#8A949B'),
                               (f'level_minus5_{duration}q', '-5%', COLORS[0]),
                               (f'level_minus10_{duration}q', '-10%', COLORS[1])]:
@@ -123,18 +126,23 @@ def plot_forecast(saved, variable='CPI_TOTAL', duration=8, intervals=False):
         ax.plot(np.r_[n-1, x], np.r_[history[variable].iloc[-1], d['median']], lw=2.2, color=color, label=label)
     ax.plot(np.arange(n), history[variable], color='#143340', lw=2.2)
     ax.axhline(2 if variable == 'CPI_TOTAL' else 0, color='#777777', ls='--', lw=.8)
+    ax.axvline(n+1, color='#7C878D', ls=':', lw=1)
+    ax.text(n+1, .97, 'Initial impact: 2026Q4', transform=ax.get_xaxis_transform(),
+            ha='center', va='top', color='#5B6B75', fontsize=9)
     calendar = history.quarter.tolist() + df[df.scenario.eq('baseline')].quarter.tolist()
     ticks = [i for i, q in enumerate(calendar) if q.endswith('Q1')]
     ax.set_xticks(ticks, [calendar[i][:4] for i in ticks])
     units = 'CPI inflation, year over year (%)' if variable == 'CPI_TOTAL' else 'Real GDP growth, annualized q/q (%)'
     ax.set_ylabel(units)
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v:g}%'))
-    ax.set_xlim(-.4, n+9.3)
+    ax.set_xlim(-.4, n+horizon-.7)
     if not intervals:
-        ax.set_ylim((1, 4.15) if variable == 'CPI_TOTAL' else (-4.2, 7.3))
+        ax.set_ylim((1, 4.15) if variable == 'CPI_TOTAL' else (-4.2, 4.15 if display_end else 7.3))
     ax.grid(alpha=.2)
     ax.legend(ncol=3, frameon=False, loc='upper center', bbox_to_anchor=(.5, -.08))
     ax.set_title(f'US export levels: baseline, -5%, -10% for {duration} quarters', fontweight='bold')
+    if display_end:
+        ax.set_xlabel(f'Forecast shown through {display_end}; eight-quarter shock unchanged')
     return fig
 
 
@@ -245,12 +253,12 @@ def plot_appendix(saved):
     for key, label, color in [('baseline', 'Baseline', '#8A949B'),
                               ('level_minus5_8q', '-5%', '#F49E4C'),
                               ('level_minus10_8q', '-10%', '#2D728F')]:
-        d = forecasts[forecasts.variable.eq('GDP_GROWTH') & forecasts.scenario.eq(key)]
-        ax.plot(np.arange(10), d['median'], color=color, lw=2, label=label)
+        d = forecasts[forecasts.variable.eq('GDP_GROWTH') & forecasts.scenario.eq(key) & forecasts.quarter.le('2028Q2')]
+        ax.plot(np.arange(len(d)), d['median'], color=color, lw=2, label=label)
     ax.axhline(0, color='#999999', lw=.7)
     ax.set_title('Exports: GDP growth')
     ax.set_ylabel('Annualized q/q, %')
-    ax.set_xticks([0, 1, 5, 9], ['2026Q3', '2026Q4', '2027Q4', '2028Q4'], rotation=20)
+    ax.set_xticks([0, 1, 5, 7], ['2026Q3', '2026Q4', '2027Q4', '2028Q2'], rotation=20)
     ax.legend(frameon=False, ncol=3, fontsize=8)
     ax.grid(alpha=.15)
     fig.suptitle('Tariff and export risk scenarios\nETR +1 pp innovation, p2. Export levels -5% / -10% for eight quarters from 2026Q4.', fontweight='bold')

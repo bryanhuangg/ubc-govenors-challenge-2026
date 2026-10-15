@@ -46960,19 +46960,19 @@
   "notes": [
     {
       "title": "US Export Shock Scenarios",
-      "role": "Main slide option: CPI",
-      "script": "We examine weaker Canadian nominal merchandise exports to the United States. Export levels fall 5% or 10% below baseline for eight quarters from 2026Q4, then return fully to baseline in 2028Q4. In 2026Q4, headline inflation is 2.75% in the baseline, 2.64% in the -5% case and 2.54% in the -10% case. Both declines initially lower inflation, with relatively modest differences on this absolute inflation scale. Later differences narrow. The final pickup partly reflects the imposed full export-level recovery. These are conditional model projections."
+      "role": "Main slide: CPI",
+      "script": "We examine weaker Canadian nominal merchandise exports to the United States. Export amounts fall 5% or 10% below baseline for eight quarters from 2026Q4. The text box and the vertical marker refer to the initial impact in 2026Q4. Headline inflation is 2.75% in the baseline, 2.64% in the -5% case and 2.54% in the -10% case. Both declines initially lower inflation, with relatively modest differences on this absolute inflation scale. The presentation ends at 2028Q2. The complete scenario still assumes full export-level recovery in 2028Q4, beyond the displayed window. These are conditional model projections."
     },
     {
       "title": "US Export Shock Scenarios: GDP Growth",
-      "role": "Main slide option: GDP",
-      "script": "The same export assumptions produce a larger visible near-term growth response. In 2026Q4, annualized quarterly real GDP growth is -0.72% in the baseline, -2.44% under the -5% export-level case and -3.87% under the -10% case. These are growth rates. They do not describe percentage losses in the GDP level. The final-quarter jump follows from our assumption of full export-level recovery in 2028Q4. The exercise highlights near-term downside growth risk, while the later rebound depends on the assumed recovery path."
+      "role": "Appendix detail: GDP",
+      "script": "The same export assumptions produce a larger visible near-term growth response. The text box and vertical marker identify 2026Q4, when annualized quarterly real GDP growth is -0.72% in the baseline, -2.44% under the -5% export-level case and -3.87% under the -10% case. These are growth rates, not losses in the GDP level. Growth subsequently recovers in the model. The presentation ends at 2028Q2. The eight-quarter export decline and full level recovery in 2028Q4 remain in the underlying scenario, beyond this chart. CPI is the selected main slide and GDP appears in the appendix."
     },
     {
       "title": "Tariff and Export Risk Scenarios",
       "role": "Single appendix page",
-      "script": "This single appendix page collects all five primary macro responses to a one percentage point ETR innovation and the GDP paths under baseline, 5% lower exports and 10% lower exports. ETR charts compare aggregate and fixed-weight measurements in the p2 main ordering. Solid lines are medians and dashed lines are 90% pointwise interval bounds. ETR outcome axes show differences in percentage points, except USD/CAD in 100 log units. The export chart shows absolute annualized quarterly GDP growth in percent, under the original p8 export extension. Export amounts stay lower from 2026Q4 through 2028Q3 and fully recover in 2028Q4 by assumption. The final GDP spike follows that recovery. Q3 remains an unobserved baseline forecast. All draws remain, including unstable dynamics. Complete duration, prior and ordering checks remain in the notebook. These are separate experiments and their effects should not be added as independent channel losses."
+      "script": "This single appendix page collects all five primary macro responses to a one percentage point ETR innovation and the GDP paths under baseline, 5% lower exports and 10% lower exports. ETR charts compare aggregate and fixed-weight measurements in the p2 main ordering. Solid lines are medians and dashed lines are 90% pointwise interval bounds. ETR outcome axes show differences in percentage points, except USD/CAD in 100 log units. The export chart shows absolute annualized quarterly GDP growth in percent, under the original p8 export extension. Export amounts stay lower from 2026Q4 through 2028Q3 and fully recover in 2028Q4 by assumption. The export GDP chart ends at 2028Q2. Full export-level recovery in 2028Q4 remains assumed beyond the displayed window. Q3 remains an unobserved baseline forecast. All draws remain, including unstable dynamics. Complete duration, prior and ordering checks remain in the notebook. These are separate experiments and their effects should not be added as independent channel losses."
     }
   ],
-  "evidence_snapshot_sha256": "39dce77467523190386bdfeb013ad6f2eb0b8ad0705c2ed91f6df3edf631c469"
+  "evidence_snapshot_sha256": "fd4b19110a42beaa1ff325ffb4b766934cffd73d581eecb30ed9a819d00a4f47"
 }

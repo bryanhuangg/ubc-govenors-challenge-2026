@@ -3,7 +3,8 @@
 This batch collects existing posterior evidence. It adds no data refresh,
 estimation, draw filtering or changed computational thresholds. The executed
 `2026-10-15_export_risk_and_ETR_appendix.ipynb` covers both main-slide options
-and one appendix page. Run All replays embedded, hash-checked summaries
+and one appendix page. CPI is the selected main outcome and GDP appears in
+the appendix. Run All replays embedded, hash-checked summaries
 and writes its own log under `reports/risk_appendix/`.
 
 ## Export scenarios
@@ -67,7 +68,13 @@ and writes its own log under `reports/risk_appendix/`.
 
 ## Presentation
 
-The editable deck has two main-slide alternatives followed by one appendix
+The CPI main slide and appendix export GDP panel display only
+through 2028Q2. The main sidebars say "Initial impact: 2026Q4", with a vertical
+marker on that quarter. This changes only presentation. The eight-quarter
+shock, 2028Q4 recovery, complete ten-quarter evidence and detailed notebook
+interval plots remain. CPI is the selected main slide; GDP is in the appendix.
+
+The editable deck has one CPI main slide followed by one appendix
 slide. A separate appendix-only file contains exactly one slide.
 `slides/build_export_appendix.mjs` uses literal values exposed by
 the public `risk_appendix.py` reader from this notebook's evidence. The R
