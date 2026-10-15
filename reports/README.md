@@ -38,6 +38,11 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   per-notebook `results_log.csv` files. Explicit fresh runs retain original R
   outputs, posterior exports and diagnostics in separate directories. See the
   same evaluation README for the `extensions.py` public entry point.
+- `export_levels/` — the executed `2026-10-14_US_export_levels_CPI.ipynb`:
+  hash-checked baseline and finite 5% / 10% Canada-to-US export-level CPI
+  forecasts, recreated figures and its own `results_log.csv`. Run All reads
+  saved summaries without downloads, R or estimation. The slide uses the
+  eight-quarter cases from 2026Q4, with full level recovery in 2028Q4.
 - `etr_policy_components/` — `notebooks/2026-10-13_2026_tariff_component_risk.ipynb`:
   hash-checked reading caches, comparison figures and its own `results_log.csv`.
   Fresh raw runs and the preserved preliminary-analysis failures remain in the

@@ -1,5 +1,23 @@
 # Exploratory ETR and export-growth risk analysis
 
+The executed [export-level CPI comparison](../../../../notebooks/2026-10-14_US_export_levels_CPI.ipynb)
+shows a matched baseline and 5% / 10% declines in Canadian nominal merchandise
+exports to the United States for 2, 4 and 8 quarters from 2026Q4. The slide uses
+eight quarters followed by full level recovery in 2028Q4. See its
+[assumptions](../../../../notebooks/2026-10-14_export_levels_assumptions.md).
+Run All replays embedded summaries and plots without R, raw draws or downloads.
+The standalone public reading command is:
+
+```powershell
+python tests/backtesting/ideas/etr_tariff_risk/export_levels.py --read
+```
+
+It writes its own ignored reading cache and `results_log.csv` under
+`reports/export_levels/`. Absolute CPI quantiles use paired baseline-plus-effect
+draws. The matched export baseline differs from the separate full-history main
+forecast. All original draws remain, including unstable draws. The notebook
+metadata preserves the numerical calculation source and diagnostic evidence.
+
 The latest presentation-method run is the executed English
 [BoC-inspired tariff risk notebook](../../../../notebooks/2026-10-14_BoC_inspired_tariff_risk.ipynb),
 with [its explicit bridge assumptions](../../../../notebooks/2026-10-14_BoC_tariff_bridge_assumptions.md).

@@ -8,7 +8,7 @@ Change a style file or the deck text, run one command (or push to GitHub), get a
 | Read this | What it is |
 |---|---|
 | [`output/BoC_Style_Guide.pdf`](output/BoC_Style_Guide.pdf) | **For people.** Colours, fonts, layout and blocking, progress bar, graph style, how to edit |
-| [`output/BoC_Presentation.pdf`](output/BoC_Presentation.pdf) | The whole deck (25 slides) |
+| [`output/BoC_Presentation.pdf`](output/BoC_Presentation.pdf) | The whole deck (26 slides) |
 | [`output/slide_plan.md`](output/slide_plan.md) | Every slide, its section, working title, owner and status |
 | [`output/preview/`](output/preview) | One PNG per slide |
 | [`output/charts/`](output/charts) | Every graph on its own, PNG and PDF, standalone titles |
@@ -31,9 +31,9 @@ python build_guide.py --charts         # every graph on its own -> output/charts
 
 ## The deck
 
-`content/deck.toml` is the outline: 25 slides in 6 sections (Overview, Global, Domestic, VAR forecast, Risks, Conclusion),
+`content/deck.toml` is the outline: 26 slides in 6 sections (Overview, Global, Domestic, VAR forecast, Risks, Conclusion),
 each with an owner. The sections are the progress bar at the top of every slide. Where a graph is not built yet the slide is a
-marked **placeholder** (dashed box, what goes there, who owns it). `output/slide_plan.md` lists all 25 with their status
+marked **placeholder** (dashed box, what goes there, who owns it). `output/slide_plan.md` lists all 26 with their status
 (built, needs text, placeholder). To turn a placeholder into a real slide, write the graph (below) and replace
 `type = "placeholder"` + `note = ...` with `type = "chart"` + `chart = "name"`.
 
@@ -74,7 +74,7 @@ A graph takes its headline, descriptor and source from its own function, so they
 
 ```
 style/        palette.toml  fonts.toml  graphs.toml  layout.toml  palette_library.toml     <- the look
-content/      deck.toml (the 25-slide outline)  examples.toml (one of each slide type)      <- the story
+content/      deck.toml (the 26-slide outline)  examples.toml (one of each slide type)      <- the story
 charts/       one .py per topic (graphs, tables, facts)                                    <- the analysis
 data/         CSV files behind the graphs
 src/boc_deck/ the engine: style.py graphs.py slides.py layout_b.py deck.py guide.py (reads the style, hard-codes nothing)
@@ -113,6 +113,17 @@ The build stops with a message instead of producing a bad slide.
   It shows GDP growth and CPI inflation under escalation/easing, retaining 90%
   posterior intervals. Building the page neither refits nor downloads data.
   The original forecast and Global exposure pages are unchanged.
+- The US-export CPI page (23, `charts/export_levels.py`) places the baseline,
+  5% lower export level and 10% lower export level in three panels on common
+  axes. These are Canadian nominal merchandise exports to the United States,
+  held below baseline for eight quarters from 2026Q4 through 2028Q3, with full
+  level recovery in 2028Q4. It reads the frozen CSVs and provenance JSON named
+  `data/export_level_cpi*_2026-10-14.*`, written from
+  `notebooks/2026-10-14_US_export_levels_CPI.ipynb`. CPI is headline y/y percent.
+  Baseline and scenarios share the 46-quarter export-extended p8 posterior,
+  distinct from the full-history main forecast. The notebook also retains
+  two- and four-quarter level cases. Building the page never fits a model or
+  downloads data. The three-panel figure retains 90% forecast intervals.
 - Sample charts use project data copied into `data/` (EIA, Statistics Canada, FRED). Deck subtitle, section 4 and closing
   are placeholders; chart wording is draft.
 - Fonts: slides and graphs use the installed family named in `fonts.toml` (DejaVu Sans ships with matplotlib).

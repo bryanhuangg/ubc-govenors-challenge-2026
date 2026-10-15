@@ -1,0 +1,46 @@
+{
+  "files_sha256_lf": {
+    "export_level_cpi_2026-10-14.csv": "d2190b621bf82bc6e93b46b5d15fd418c84b02301e6fd307ad0c433b022580f3",
+    "export_level_cpi_history_2026-10-14.csv": "25917ddaa5844a46dc63c86baf5cf0f7c91f486f2f80c87d09e3c519d0294cf2"
+  },
+  "notebook": "notebooks/2026-10-14_US_export_levels_CPI.ipynb",
+  "snapshot_sha256": "91ce2e9a52a0f62ac56d7bd4c44ac579d04a4a725c027f544bd878c736863110",
+  "slide_duration_quarters": 8,
+  "export_destination": "United States",
+  "vector": "v1001838700",
+  "source_table": "Statistics Canada 12-10-0127-01",
+  "measurement": "Canada-to-US nominal CAD merchandise exports, seasonally adjusted, balance-of-payments basis",
+  "cpi": "Headline year-over-year inflation, percent",
+  "forecast_start": "2026Q3",
+  "intervention_start": "2026Q4",
+  "intervention_end": "2028Q3",
+  "level_recovery": "2028Q4",
+  "sample": [
+    "2015Q1",
+    "2026Q2",
+    46
+  ],
+  "q3_observation_used": false,
+  "baseline": "Same p8 export-extended posterior, zero future export growth; distinct from full-history main forecast",
+  "quantiles": "Add each conditional response to its paired saved reference forecast draw, then pool and calculate quantiles",
+  "all_draws_retained": 20000,
+  "unstable_fraction": 0.50935,
+  "gate": {
+    "source_posterior_gate_passed": true,
+    "derived_effect_gate_passed": true,
+    "quantities": 360,
+    "deterministic_zero_quantities": 36,
+    "failed_quantities": 0,
+    "max_rhat": 1.00497813031439,
+    "min_bulk_ess": 738.98205213033,
+    "min_tail_ess": 1609.50265259076,
+    "invalid_quantities": 0,
+    "thresholds": {
+      "rhat": 1.01,
+      "bulk_ess": 400,
+      "tail_ess": 400
+    },
+    "no_model_estimation": true,
+    "no_settings_or_thresholds_changed": true
+  }
+}
