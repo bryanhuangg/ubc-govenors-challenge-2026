@@ -1,5 +1,10 @@
 # Reports
 
+`risk_appendix/` contains the offline reading cache, recreated figures and
+`results_log.csv` for `notebooks/2026-10-15_export_risk_and_ETR_appendix.ipynb`.
+It covers both main export-risk slide options and their ETR/export appendix.
+All posterior evidence remains frozen and no estimator runs on reading.
+
 Generated output lands here. Everything in this folder except this file is
 gitignored, so scratch runs cost nothing and never show up in `git status`.
 

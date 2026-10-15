@@ -1,5 +1,20 @@
 # Exploratory ETR and export-growth risk analysis
 
+The executed [export-risk and ETR appendix notebook](../../../../notebooks/2026-10-15_export_risk_and_ETR_appendix.ipynb)
+collects the main CPI/GDP alternatives, finite 5%/10% export-level scenarios,
+paired response intervals, ETR primary responses and the full ordering/lag
+grid. Its [assumptions](../../../../notebooks/2026-10-15_export_risk_appendix_assumptions.md)
+record units, recovery dates, retained unstable draws and interpretation.
+Run All reads embedded summaries offline and creates its own ignored log.
+The public facade runs from any working directory:
+
+```powershell
+python tests/backtesting/ideas/etr_tariff_risk/risk_appendix.py --read
+```
+
+`slide_packet(saved)` exposes the same literal values and speaker notes used
+by the editable PowerPoint builder. No model estimation occurs on reading.
+
 The executed [export-level CPI comparison](../../../../notebooks/2026-10-14_US_export_levels_CPI.ipynb)
 shows a matched baseline and 5% / 10% declines in Canadian nominal merchandise
 exports to the United States for 2, 4 and 8 quarters from 2026Q4. The slide uses

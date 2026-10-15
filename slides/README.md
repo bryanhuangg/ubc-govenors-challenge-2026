@@ -1,5 +1,38 @@
 # Governor's Challenge slides
 
+## Editable export-risk and ETR appendix deck
+
+The [consolidated executed notebook](../notebooks/2026-10-15_export_risk_and_ETR_appendix.ipynb)
+contains both main-slide options and all appendix evidence. The separate
+nine-page PowerPoint consists of CPI and GDP alternatives, then export
+assumptions, paired response intervals, duration sensitivity, two ETR primary
+response pages, an ETR-prior check and an ETR-lag check. It does not change
+the main deck's chosen page 23 or replace the oil baseline.
+
+`build_export_appendix.mjs` reads `data/export_ETR_appendix_2026-10-15.json`.
+The notebook's public `risk_appendix.slide_packet(saved)` regenerates that
+literal chart packet from its hash-checked evidence. Charts, text and speaker
+notes are editable. Each native chart has its own embedded workbook snapshot.
+Native dashed 5th/95th-percentile curves represent the notebook's shaded 90%
+intervals. Every primary ETR macro outcome is included. The notebook also
+contains all three orderings, both ETR measures and the finite growth
+alternative that is separate from the export-amount cases.
+
+The PowerPoint builder uses the Codex presentation runtime, separate from
+the Python PDF builder. In that runtime, place the `.mjs` in a private build
+directory linked to the bundled Node dependencies and run:
+
+```text
+node build_export_appendix.mjs <absolute-data-json> <output-workspace> <presentation-skill-dir> <runtime-python> <DejaVu-font-dir>
+```
+
+Set `RUNTIME_NODE_MODULES` to the bundled dependency directory. The builder
+writes draft previews and a private validation receipt under `build/`, and
+the validated PPTX under `output/`. It requires a fresh output filename and
+workspace. It does not fetch data or estimate a model. Ordinary readers need
+only the delivered PPTX or the executed notebook. Local generated PDF/PNG
+outputs remain outside the committed `slides/output/` directory.
+
 The presentation, its graphs and its style guide, all generated from a few small files.
 Change a style file or the deck text, run one command (or push to GitHub), get a fresh deck.
 
