@@ -7,6 +7,7 @@
 #   divider      dark section opener                            section = N
 #   chart        headline + wide chart + plain text box         chart = "name"   text = "..." (or a list of bullets)
 #   chart_full   headline + one large chart, no text box        chart = "name"
+#   chart_sidebar headline + chart + scenario text box         chart = "name"
 #   two_charts   headline + two charts side by side             charts = ["a", "b"]   captions = ["...", "..."] (optional)
 #   numbers      headline + key-number cards                    cards = [{value, label, detail}, ...]
 #   table        headline + table                               table = "name" (a @table in charts/)
@@ -216,7 +217,14 @@ owner = "Irissie / Daniel"
 chart = "tariff_risk_scenarios"
 text = "Escalation lowers the GDP-growth median, while CPI intervals span both directions. Monitor inflation expectations, tariff implementation and labour-market conditions."
 
-# 23  Upside and downside risk (inflation risk premium, LMG)
+# 23  US-export levels: baseline and finite 5% / 10% declines
+[[slide]]
+type = "chart_sidebar"
+section = 5
+owner = "Irissie / Daniel"
+chart = "export_level_cpi"
+
+# 24  Upside and downside risk (inflation risk premium, LMG)
 [[slide]]
 type = "placeholder"
 section = 5
@@ -224,7 +232,7 @@ owner = "Daniel"
 title = "Upside and downside risks to inflation"
 note = "Inflation risk premium and LMG (abbreviation as in the outline: spell it out when this slide is built)."
 
-# 24  Recommendation + conclusion
+# 25  Recommendation + conclusion
 [[slide]]
 type = "text"
 section = 6
@@ -238,6 +246,6 @@ bullets = [
 ]
 source = "Source: [to be added]"
 
-# 25  Ending and thank you
+# 26  Ending and thank you
 [[slide]]
 type = "closing"

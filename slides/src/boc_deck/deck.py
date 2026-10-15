@@ -19,9 +19,9 @@ from . import style as _style
 from .layout_b import LayoutB
 from .slides import Deck
 
-SLIDE_TYPES = ("title", "agenda", "divider", "chart", "two_charts", "chart_full", "numbers", "table", "text", "placeholder",
+SLIDE_TYPES = ("title", "agenda", "divider", "chart", "two_charts", "chart_full", "chart_sidebar", "numbers", "table", "text", "placeholder",
                "closing")
-NEEDS_SECTION = ("divider", "chart", "two_charts", "chart_full", "numbers", "table", "text", "placeholder")
+NEEDS_SECTION = ("divider", "chart", "two_charts", "chart_full", "chart_sidebar", "numbers", "table", "text", "placeholder")
 
 
 class ContentError(ValueError):

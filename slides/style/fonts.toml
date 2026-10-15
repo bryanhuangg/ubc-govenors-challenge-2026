@@ -32,6 +32,10 @@ section_title = 44       # divider slides
 deck_title = 46          # title slide
 deck_subtitle = 20
 minimum = 8.5            # nothing on a slide is smaller than this
+sidebar_heading = 11
+sidebar_case = 17
+sidebar_body = 14.5
+sidebar_note = 10.5
 
 # Text inside graphs (standalone size; slide-mode graphs are multiplied by slide_scale).
 [graphs]

@@ -1,0 +1,58 @@
+{
+  "files_sha256_lf": {
+    "export_level_gdp_2026-10-14.csv": "58ee9b082779f3498fde1d9de697b588b7d9cb04dd900e2b4db5715e18d82291",
+    "export_level_gdp_history_2026-10-14.csv": "73509e1ce9b60e56b29d4935b149b3ee42468273b2fee4ab1bd22f8e97a12bd3"
+  },
+  "slide_duration_quarters": 8,
+  "export_destination": "United States",
+  "vector": "v1001838700",
+  "source_table": "Statistics Canada 12-10-0127-01",
+  "measurement": "Canada-to-US nominal CAD merchandise exports, seasonally adjusted, balance-of-payments basis",
+  "forecast_start": "2026Q3",
+  "intervention_start": "2026Q4",
+  "intervention_end": "2028Q3",
+  "level_recovery": "2028Q4",
+  "sample": [
+    "2015Q1",
+    "2026Q2",
+    46
+  ],
+  "q3_observation_used": false,
+  "baseline": "Same p8 export-extended posterior, zero future export growth; distinct from full-history main forecast",
+  "quantiles": "Add each conditional response to its paired saved reference forecast draw, then pool and calculate quantiles",
+  "all_draws_retained": 20000,
+  "unstable_fraction": 0.50935,
+  "gate": {
+    "source_posterior_gate_passed": true,
+    "derived_effect_gate_passed": true,
+    "quantities": 360,
+    "deterministic_zero_quantities": 36,
+    "failed_quantities": 0,
+    "max_rhat": 1.00497813031439,
+    "min_bulk_ess": 738.98205213033,
+    "min_tail_ess": 1609.50265259076,
+    "invalid_quantities": 0,
+    "thresholds": {
+      "rhat": 1.01,
+      "bulk_ess": 400,
+      "tail_ess": 400
+    },
+    "no_model_estimation": true,
+    "no_settings_or_thresholds_changed": true
+  },
+  "outcome": "Real GDP growth, annualized quarter-on-quarter percent",
+  "GDP_source": "Statistics Canada 36-10-0104-01, real GDP vector v62305752; original team SAAR transform",
+  "calculation": "Each saved GDP reference draw plus its matching saved conditional effect; quantiles pooled afterwards",
+  "original_reference_GDP_reproduced": true,
+  "saved_paired_GDP_effects_reproduced": true,
+  "source_draw_sha256": {
+    "D:\\Downloads\\CodexRuns\\daniel_US_export_growth\\run_20261013T083624Z\\results\\exports_p8\\chain1\\analysis_draws.npz": "580639d985a9c841f0347627ba3d019bdd45c838260b36a470101756ca124035",
+    "D:\\Downloads\\CodexRuns\\export_cpi_level_5_10_20261015T053951Z\\chain1_paired_effects.npz": "7b4da64b1e6a627751fed242abd013972f25c59a886233e597257b523bd46d70",
+    "D:\\Downloads\\CodexRuns\\daniel_US_export_growth\\run_20261013T083624Z\\results\\exports_p8\\chain2\\analysis_draws.npz": "d0b30f89d699f1fd53df99a96ba276325b7d4c45376a8decb0f672d302b889bb",
+    "D:\\Downloads\\CodexRuns\\export_cpi_level_5_10_20261015T053951Z\\chain2_paired_effects.npz": "57655b45c475fad8186d95f26631924ac2eb164cf52ca16bdb4a4c92f9f0fe81",
+    "D:\\Downloads\\CodexRuns\\daniel_US_export_growth\\run_20261013T083624Z\\results\\exports_p8\\chain3\\analysis_draws.npz": "805731b9f1264422f838764b3016b6acc6bdbf254031e3dd702894ddf51279e3",
+    "D:\\Downloads\\CodexRuns\\export_cpi_level_5_10_20261015T053951Z\\chain3_paired_effects.npz": "d2085bef5c09a8669cc42260c8a8bb331f1ec35e4b119c2d1af7f9c0efb8e90a",
+    "D:\\Downloads\\CodexRuns\\daniel_US_export_growth\\run_20261013T083624Z\\results\\exports_p8\\chain4\\analysis_draws.npz": "4227dc4a42f40a4ed670ac135e3dc68f03fdf904192849c930f2e21ca89bfa53",
+    "D:\\Downloads\\CodexRuns\\export_cpi_level_5_10_20261015T053951Z\\chain4_paired_effects.npz": "cbe267afbce3e6382821a775197a4351c12fa0225302615462440149db6719d5"
+  }
+}
