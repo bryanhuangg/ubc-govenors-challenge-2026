@@ -40,6 +40,17 @@ chart_r = [6.78, 2.88, 5.95, 3.62]
 [chart_full]
 chart = [0.6, 2.28, 12.13, 4.25]
 
+# Forecast chart with a pale scenario explanation box beside it.
+[chart_sidebar]
+chart = [0.6, 2.28, 7.7, 4.25]
+sidebar = [8.56, 2.28, 4.17, 4.25]
+padding = 0.30
+heading_offset = 0.25
+case_offset = 0.65
+case_spacing = 1.0
+body_offset = 0.37
+note_height = 0.55
+
 # Three key-number cards.
 [numbers]
 cards = [0.6, 2.3, 12.13, 3.9]

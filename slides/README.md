@@ -67,7 +67,7 @@ text = "One or two sentences saying what the chart cannot."
 
 4. `python build_guide.py --charts name` previews the graph alone; `python build.py` rebuilds the deck.
 
-Slide types: `title divider chart chart_full two_charts numbers table text placeholder closing` (and `agenda`), described at the top of `content/deck.toml`; one of each is in `content/examples.toml`.
+Slide types: `title divider chart chart_full chart_sidebar two_charts numbers table text placeholder closing` (and `agenda`), described at the top of `content/deck.toml`; common examples are in `content/examples.toml`.
 A graph takes its headline, descriptor and source from its own function, so they are written once.
 
 ## Layout of the repo
@@ -126,6 +126,19 @@ The build stops with a message instead of producing a bad slide.
   two- and four-quarter level cases. Building the page never fits a model or
   downloads data. The slide shows posterior medians; the notebook retains
   the 90% forecast intervals in its detailed comparison figures.
+- The export page uses `chart_sidebar`: a graph beside a scenario text box.
+  The box reads its 2026Q4 Baseline, -5% and -10% forecast values from the same
+  frozen data as the plotted lines. Its positions and fonts come from
+  `style/layout.toml` and `style/fonts.toml`.
+- A GDP alternative is registered as `export_level_gdp`. To choose it for
+  page 23, replace `chart = "export_level_cpi"` with
+  `chart = "export_level_gdp"` in `content/deck.toml` and rebuild. Its frozen
+  data are `data/export_level_gdp*_2026-10-14.*`. GDP is real GDP growth at
+  annualized quarterly rates, not the GDP level. Each absolute GDP forecast
+  adds its saved conditional effect to the matching original baseline draw,
+  then pools quantiles. The original baseline and saved paired effects were
+  reproduced. All draws remain. The final-quarter growth jump reflects the
+  imposed full export-level recovery in 2028Q4. CPI remains the default page.
 - Sample charts use project data copied into `data/` (EIA, Statistics Canada, FRED). Deck subtitle, section 4 and closing
   are placeholders; chart wording is draft.
 - Fonts: slides and graphs use the installed family named in `fonts.toml` (DejaVu Sans ships with matplotlib).

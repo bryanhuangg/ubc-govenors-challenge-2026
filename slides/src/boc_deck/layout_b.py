@@ -228,6 +228,30 @@ class LayoutB:
             d.image(png, *self.Z("two_charts", "chart_" + side))
         self.source_block([ml, mr], s.get("source"), s.get("notes"))
 
+    def chart_sidebar(self, s):
+        cfg = self.S.layout.chart_sidebar
+        png, meta = self.ctx.render_chart(s['chart'], cfg.chart[2:])
+        self.frame(self.ctx.fmt(s.get('title', meta['title'])), s['section'], s['frac'],
+                   self.ctx.fmt(s.get('subtitle', meta['subtitle'])))
+        self.d.image(png, *cfg.chart)
+        sidebar = meta['sidebar']
+        if [case['title'] for case in sidebar['cases']] != ['Baseline','-5%','-10%']:
+            raise ValueError('Export sidebar expects Baseline, -5%, -10%')
+        x,y,w,h = cfg.sidebar
+        pad = cfg.padding
+        self.d.rect(x,y,w,h,fill=self.pal.band,stroke=self.muted,dash=(3,3))
+        self.d.text(sidebar['heading'],x+pad,y+cfg.heading_offset,w-2*pad,
+                    size=self.fs.sidebar_heading,color=self.pal.primary,bold=True,max_lines=1)
+        for i,case in enumerate(sidebar['cases']):
+            top = y+cfg.case_offset+i*cfg.case_spacing
+            self.d.text(f"{i+1}.  {case['title']}",x+pad,top,w-2*pad,
+                        size=self.fs.sidebar_case,color=self.pal.ink,bold=True,h=cfg.body_offset)
+            self.d.text(case['text'],x+pad,top+cfg.body_offset,w-2*pad,
+                        size=self.fs.sidebar_body,color=self.pal.ink,h=cfg.case_spacing-cfg.body_offset)
+        self.d.text(sidebar['note'],x+pad,y+h-cfg.note_height,w-2*pad,
+                    size=self.fs.sidebar_note,color=self.muted,italic=True,h=cfg.note_height-.08)
+        self.source_block([meta],s.get('source'),s.get('notes'))
+
     def numbers(self, s):
         d, pal, fs = self.d, self.pal, self.fs
         self.frame(self.ctx.fmt(s["title"]), s["section"], s["frac"], self.ctx.fmt(s.get("subtitle", "")) or None)

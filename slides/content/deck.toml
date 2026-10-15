@@ -7,6 +7,7 @@
 #   divider      dark section opener                            section = N
 #   chart        headline + wide chart + plain text box         chart = "name"   text = "..." (or a list of bullets)
 #   chart_full   headline + one large chart, no text box        chart = "name"
+#   chart_sidebar headline + chart + scenario text box         chart = "name"
 #   two_charts   headline + two charts side by side             charts = ["a", "b"]   captions = ["...", "..."] (optional)
 #   numbers      headline + key-number cards                    cards = [{value, label, detail}, ...]
 #   table        headline + table                               table = "name" (a @table in charts/)
@@ -218,7 +219,7 @@ text = "Escalation lowers the GDP-growth median, while CPI intervals span both d
 
 # 23  US-export levels: baseline and finite 5% / 10% declines
 [[slide]]
-type = "chart_full"
+type = "chart_sidebar"
 section = 5
 owner = "Irissie / Daniel"
 chart = "export_level_cpi"
