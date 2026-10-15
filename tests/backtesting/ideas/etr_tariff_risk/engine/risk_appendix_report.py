@@ -94,7 +94,8 @@ def read(notebook, output):
 
 def _style():
     import matplotlib.pyplot as plt
-    plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10,
+    plt.rcParams.update({'font.family': 'sans-serif', 'font.sans-serif': ['Verdana', 'DejaVu Sans'],
+                         'font.weight': 'bold', 'axes.labelweight': 'bold', 'axes.titleweight': 'bold', 'font.size': 10,
                          'axes.spines.top': False, 'axes.spines.right': False,
                          'figure.facecolor': 'white'})
 

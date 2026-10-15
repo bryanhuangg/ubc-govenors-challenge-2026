@@ -10,8 +10,8 @@ if (!fontDir) throw new Error('Usage: build_export_appendix.mjs data.json worksp
 
 
 const fonts=fontDir;
-for(const name of ['DejaVuSans.ttf','DejaVuSans-Bold.ttf','DejaVuSans-Oblique.ttf','DejaVuSans-BoldOblique.ttf']){
-  GlobalFonts.registerFromPath(path.join(fonts,name),'DejaVu Sans');
+for(const name of ['verdana.ttf','verdanab.ttf','verdanai.ttf','verdanaz.ttf']){
+  GlobalFonts.registerFromPath(path.join(fonts,name),'Verdana');
 }
 const {applyPresentationChartFont,finalizePresentation}=await import(pathToFileURL(path.join(SKILL_DIR,'container_tools/artifact_tool_utils.mjs')).href);
 const packet=JSON.parse(await fs.readFile(dataPath,'utf8'));
@@ -27,8 +27,8 @@ function box(slide,name,x,y,w,h,fill='none',stroke='none',dash='solid'){
 }
 function text(slide,name,value,x,y,w,h,size,color=ink,bold=false,italic=false,align='left'){
   const sh=slide.shapes.add({name,geometry:'textbox',position:{left:x,top:y,width:w,height:h},fill:'none',line:{fill:'none',width:0}});
-  sh.text=[{runs:[{run:value,style:{typeface:'DejaVu Sans',fontSize:`${size}pt`,bold,italic,color}}]}];
-  sh.text.style={fontSize:size*96/72,fontFamily:'DejaVu Sans',color,bold,italic,alignment:align,verticalAlignment:'top',insets:0,wrap:true};
+  sh.text=[{runs:[{run:value,style:{typeface:'Verdana',fontSize:`${size}pt`,bold,italic,color}}]}];
+  sh.text.style={fontSize:size*96/72,fontFamily:'Verdana',color,bold,italic,alignment:align,verticalAlignment:'top',insets:0,wrap:true};
   return sh;
 }
 for(const [index,fullPage] of (appendixOnly?[]:data.pages.filter(p=>p.outcome==='cpi')).entries()){
@@ -44,14 +44,14 @@ for(const [index,fullPage] of (appendixOnly?[]:data.pages.filter(p=>p.outcome===
     text(slide,`section-${i+1}`,`${i+1}  ${label}`,x,25.92,seg,18,8.5,i===4?ink:muted,i===4);
     box(slide,`progress-track-${i}`,x,55.2,seg,4.32,band);
     if(i<4)box(slide,`progress-fill-${i}`,x,55.2,seg,4.32,primary);
-    if(i===4){box(slide,'risk-progress',x,55.2,seg*.8,4.32,primary);box(slide,'risk-marker',x+seg*.8-1.92,51.6,3.84,11.52,'#F49E4C');}
+    if(i===4){box(slide,'risk-progress',x,55.2,seg*.5,4.32,primary);box(slide,'risk-marker',x+seg*.5-1.92,51.6,3.84,11.52,'#F49E4C');}
   });
   const isCpi=page.outcome==='cpi';
-  text(slide,'slide-title',isCpi?'US Export Shock Scenarios':'US Export Shock Scenarios: GDP Growth',57.6,130,1164.48,48,28,ink,true);
-  text(slide,'scenario-timing','Canadian exports to the US fall 5% or 10% for eight quarters from 2026Q4, then recover in 2028Q4',57.6,180.48,1164.48,30,13,muted,false,true);
+  text(slide,'slide-title',isCpi?'US Export Shock Scenarios':'US Export Shock Scenarios: GDP Growth',57.6,83,1164.48,52,30,ink,true);
+  text(slide,'scenario-timing','Canadian exports to the US fall 5% or 10% for eight quarters from 2026Q4, then recover in 2028Q4',57.6,147,1164.48,32,13,muted,false,true);
   // Native chart with transparent plot area over an editable forecast-period band.
-  const cx=57.6,cy=218.88,cw=739.2,ch=408;
-  box(slide,'forecast-shading',cx+cw*.66,cy+9,cw*.315,283,band);
+  const cx=57.6,cy=194,cw=739.2,ch=424;
+  box(slide,'forecast-shading',cx+cw*.675,cy+9,cw*.30,324,band);
   const chartSeries=page.series.map(s=>({name:s.name,xValues:page.x,
     values:s.name==='Baseline'?s.values.map((v,i)=>i<page.historical_count-1?null:v):s.values,
     line:{style:'solid',fill:s.color,width:2.8},marker:{symbol:'none'},valuesFormatCode:'0.000%',xValuesFormatCode:'0.00'}));
@@ -62,7 +62,7 @@ for(const [index,fullPage] of (appendixOnly?[]:data.pages.filter(p=>p.outcome===
   chartSeries.push({name:'2026Q4 initial impact',xValues:[2026.75,2026.75],values:[isCpi?.01:-.04,.0415],
     line:{style:'dashed',fill:'#7C878D',width:1},marker:{symbol:'none'},valuesFormatCode:'0%',xValuesFormatCode:'0.00'});
   const chart=slide.charts.add('scatter',{
-    position:{left:cx,top:cy,width:cw,height:322},
+    position:{left:cx,top:cy,width:cw,height:364},
     categories:page.quarters,
     series:chartSeries.map(s=>{
       const indices=s.values.flatMap((value,i)=>value===null?[]:[i]);
@@ -72,35 +72,35 @@ for(const [index,fullPage] of (appendixOnly?[]:data.pages.filter(p=>p.outcome===
     scatterOptions:{style:'line',varyColors:false},
     hasLegend:false,legend:{position:'bottom',overlay:false,textStyle:{fontSize:16,fill:ink}},
     xAxis:{min:2023,max:2028.25,majorUnit:1,position:'bottom',numberFormatCode:'0',
-      textStyle:{fontSize:15,fill:'#333333'},line:{style:'solid',fill:'#444444',width:1},
+      textStyle:{fontSize:20,fill:'#333333',bold:true},line:{style:'solid',fill:'#444444',width:1},
       majorGridlines:{style:'solid',fill:'#E6EBEE',width:.8}},
     yAxis:{min:isCpi?.01:-.04,max:.0415,majorUnit:isCpi?.01:.02,position:'left',
       crossesAt:isCpi?.01:-.04,numberFormatCode:'0%',
-      title:{text:isCpi?'CPI inflation, year over year':'Real GDP growth, q/q annualized',textStyle:{fontSize:15,fill:'#333333'}},
-      textStyle:{fontSize:15,fill:'#333333'},line:{style:'solid',fill:'#444444',width:1},
+      title:{text:isCpi?'CPI inflation, year over year':'Real GDP growth, q/q annualized',textStyle:{fontSize:22,fill:'#333333',bold:true}},
+      textStyle:{fontSize:20,fill:'#333333',bold:true},line:{style:'solid',fill:'#444444',width:1},
       majorGridlines:{style:'solid',fill:'#E6EBEE',width:.8}},
     chartFill:'none',chartLine:{fill:'none',width:0},plotAreaFill:'none',plotAreaLine:{fill:'none',width:0},
     dataLabels:{showValue:false},displayBlanksAs:'gap'
   });
-  applyPresentationChartFont(chart,{fontFamily:'DejaVu Sans'});
+  applyPresentationChartFont(chart,{fontFamily:'Verdana'});
   page.series.forEach((series,i)=>{
-    const x=cx+230+i*118;
-    box(slide,`legend-line-${i}`,x,cy+389,30,3,series.color);
-    text(slide,`legend-label-${i}`,series.name,x+38,cy+380,80,25,11,ink);
+    const x=cx+177+i*165;
+    box(slide,`legend-line-${i}`,x,cy+410,32,5,series.color);
+    text(slide,`legend-label-${i}`,series.name,x+42,cy+398,122,32,15,ink,true);
   });
-  text(slide,'forecast-label','Forecast',cx+cw*.79,cy+18,130,22,11,muted,false,true);
-  text(slide,'impact-quarter-label','2026Q4',cx+cw*.71,cy+45,110,22,10,muted,false,true);
-  text(slide,'display-end-label','Shown through 2028Q2',cx+cw-205,cy+335,205,22,10,muted,false,true,'right');
-  const sx=821.76,sy=218.88,sw=400.32,sh=408;
+  text(slide,'forecast-label','Forecast',607,cy+10,120,27,12,muted,true,true,'center');
+  text(slide,'impact-quarter-label','2026Q4',550,cy+42,110,22,10,muted,true,false,'center');
+  text(slide,'display-end-label','Shown through 2028Q2',cx+cw-225,cy+365,225,22,10,muted,false,true,'right');
+  const sx=821.76,sy=180,sw=400.32,sh=478;
   box(slide,'scenario-sidebar',sx,sy,sw,sh,band,muted,'dashed');
-  text(slide,'sidebar-heading','Initial impact: 2026Q4',sx+28.8,sy+24,sw-57.6,25,11,primary,true);
+  text(slide,'sidebar-heading','Initial impact: 2026Q4',sx+38.4,sy+32,sw-76.8,27,12,primary,true);
   page.series.forEach((s,i)=>{
-    const y=sy+62.4+i*96;
-    text(slide,`case-title-${i}`,`${i+1}.  ${s.name}`,sx+28.8,y,sw-57.6,34,17,ink,true);
-    const description=i===0?'Export level unchanged.':`Export level ${s.name.slice(1)} lower.`;
-    text(slide,`case-description-${i}`,description+`\n${isCpi?'CPI':'GDP growth'}: ${s.q4.toFixed(2)}%`,sx+28.8,y+35.52,sw-57.6,59,14.5);
+    const y=sy+65+i*112;
+    text(slide,`case-title-${i}`,`${i+1}.  ${s.name}`,sx+38.4,y,sw-76.8,36,19,ink,true);
+    const description=i===0?'Exports unchanged.':`Exports ${s.name.slice(1)} lower.`;
+    text(slide,`case-description-${i}`,description+`\n${isCpi?'CPI':'GDP growth'}: ${s.q4.toFixed(2)}%`,sx+86.4,y+40,sw-124.8,66,17.5);
   });
-  text(slide,'sidebar-duration-note','Shown through 2028Q2. The eight-quarter export decline and full recovery in 2028Q4 remain assumed.',sx+28.8,sy+355.2,sw-57.6,45,10.5,muted,false,true);
+  text(slide,'sidebar-duration-note','Nominal US exports. Shown through 2028Q2. Lower levels last eight quarters, with full recovery in 2028Q4.',sx+38.4,sy+397,sw-76.8,72,11.5,muted,false,true);
   const source=isCpi?'Source: Statistics Canada 12-10-0127-01 (v1001838700), BoC headline CPI, team p8 SBVAR-X.':'Source: Statistics Canada 12-10-0127-01 and 36-10-0104-01, team p8 SBVAR-X.';
   text(slide,'data-source',source,57.6,643.2,1046.4,22,10,muted,false,true);
   text(slide,'model-note',isCpi?'Medians only. 90% intervals in notebook. All draws retained (50.9% unstable). History ends 2026Q2.':'Medians only. All original draws retained (50.9% unstable). Full export-level recovery in 2028Q4 is imposed.',57.6,665,1046.4,24,9,muted);
@@ -132,15 +132,15 @@ function native(slide,{x,y,w,h,title,unit,groups,range=null,calendar=false,step=
   position:{left:x,top:y,width:w,height:h},title,titleTextStyle:{fontSize:17,fill:ink,bold:true},
   series,scatterOptions:{style:'line',varyColors:false},hasLegend:false,
   xAxis:{min:calendar?2026:0,max:calendar?2028.25:16,majorUnit:calendar?1:4,position:'bottom',
-   title:{text:calendar?'Forecast through 2028Q2':'Quarters after innovation',textStyle:{fontSize:10.5,fill:muted}},
-   numberFormatCode:'0',textStyle:{fontSize:10.5,fill:muted},line:{fill:'#777777',width:1},
+   title:{text:calendar?'Forecast through 2028Q2':'Quarters after innovation',textStyle:{fontSize:10.5,fill:muted,bold:true}},
+   numberFormatCode:'0',textStyle:{fontSize:10.5,fill:muted,bold:true},line:{fill:'#777777',width:1},
    majorGridlines:{fill:'#E6EBEE',width:.7}},
   yAxis:{min,max,position:'left',crossesAt:min,numberFormatCode:absolute?'0.0\"%\"':'0.0',
-   title:{text:unit,textStyle:{fontSize:11,fill:muted}},textStyle:{fontSize:10.5,fill:muted},
+   title:{text:unit,textStyle:{fontSize:11,fill:muted,bold:true}},textStyle:{fontSize:10.5,fill:muted,bold:true},
    line:{fill:'#777777',width:1},majorGridlines:{fill:'#E6EBEE',width:.7}},
   chartFill:'none',chartLine:{fill:'none',width:0},plotAreaFill:'none',plotAreaLine:{fill:'none',width:0},dataLabels:{showValue:false}
  });
- applyPresentationChartFont(chart,{fontFamily:'DejaVu Sans'});return chart;
+ applyPresentationChartFont(chart,{fontFamily:'Verdana'});return chart;
 }
 function exportRows(key,variable){return packet.export_effects.filter(r=>r.scenario===key&&r.variable===variable);}
 function etrRows(config,measure,variable){return packet.etr_responses.filter(r=>r.configuration===config&&r.measurement===measure&&r.variable===variable).sort((a,b)=>a.horizon-b.horizon);}
@@ -165,11 +165,11 @@ function etrRows(config,measure,variable){return packet.etr_responses.filter(r=>
   groups:[['baseline','Baseline','#8A949B'],['level_minus5_8q','-5%',orange],['level_minus10_8q','-10%',teal]].map(([key,name,color])=>({name,color,rows:packet.forecasts.filter(r=>r.variable==='GDP_GROWTH'&&r.scenario===key&&r.quarter<='2028Q2')}))});
  [['Aggregate ETR',teal],['Fixed 2024 weights','#AB3428']].forEach(([label,color],i)=>{
   box(slide,`etr-legend-${i}`,150+i*305,613,25,3,color);
-  text(slide,`etr-legend-label-${i}`,label,185+i*305,604,250,24,10.5,ink);
+  text(slide,`etr-legend-label-${i}`,label,185+i*305,604,250,24,10.5,ink,true);
  });
  [['Baseline','#8A949B'],['-5%',orange],['-10%',teal]].forEach(([label,color],i)=>{
   box(slide,`export-legend-${i}`,872+i*112,613,22,3,color);
-  text(slide,`export-legend-label-${i}`,label,900+i*112,604,82,24,10,ink);
+  text(slide,`export-legend-label-${i}`,label,900+i*112,604,82,24,10,ink,true);
  });
  text(slide,'interpretation','ETR: median and 90% bounds, h0-h16, units on axes. Export GDP: absolute growth forecasts through 2028Q2. Eight-quarter shock, recovery in 2028Q4 assumed.',57.6,644,1164.48,28,9,muted);
  text(slide,'source','Source: US Census ETR, StatCan 12-10-0127-01 and 36-10-0104-01. Sample ends 2026Q2. All draws retained, including unstable dynamics. Full checks in notebook.',57.6,674,1164.48,28,9,muted,false,true);
@@ -188,7 +188,7 @@ const result=await finalizePresentation({
  integrityValidatorPath:path.join(SKILL_DIR,'container_tools/inspect_presentation_package_integrity.py'),
  layoutValidatorPath:path.join(SKILL_DIR,'container_tools/inspect_presentation_layout_geometry.py'),
  explicitTotalSlideCount:appendixOnly?1:2,requiredNativeChartOwnerSlides:appendixOnly?[1]:[1,2],requiredNativeTableOwnerSlides:[],
- materializeLiteralChartWorkbooks:true,fontPolicy:{basis:'design',families:['DejaVu Sans']},
+ materializeLiteralChartWorkbooks:true,fontPolicy:{basis:'user_request',families:['Verdana']},
  layoutArgs:['--expected-slide-size-emu',`${Math.round(W*9525)},${Math.round(H*9525)}`,'--validate-heading-fit'],
  verifyArtifactToolImport:true,receiptPath:path.join(workspaceDir,appendixOnly?'build/appendix.validation.json':'build/combined.validation.json')
 });

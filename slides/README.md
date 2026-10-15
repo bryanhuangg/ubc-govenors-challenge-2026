@@ -16,6 +16,12 @@ Export presentation charts end at 2028Q2. The main CPI/GDP sidebars identify
 eight-quarter shock and imposed 2028Q4 recovery remain in the full notebook
 evidence. Cropping the displayed horizon does not change the model scenario.
 
+The editable export presentation follows the supplied oil-slide reference:
+title/subtitle placement, larger chart and legend, and a taller scenario box.
+Chart axes, ticks and legends use **Verdana Bold**. Other slide text uses
+the Verdana family. The separate appendix keeps its six panels and uses the
+same chart face. Shared fonts for unrelated team slides are unchanged.
+
 `build_export_appendix.mjs` reads `data/export_ETR_appendix_2026-10-15.json`.
 The notebook's public `risk_appendix.slide_packet(saved)` regenerates that
 literal chart packet from its hash-checked evidence. Charts, text and speaker
@@ -30,7 +36,7 @@ the Python PDF builder. In that runtime, place the `.mjs` in a private build
 directory linked to the bundled Node dependencies and run:
 
 ```text
-node build_export_appendix.mjs <absolute-data-json> <output-workspace> <presentation-skill-dir> <runtime-python> <DejaVu-font-dir>
+node build_export_appendix.mjs <absolute-data-json> <output-workspace> <presentation-skill-dir> <runtime-python> <Verdana-font-dir>
 ```
 
 Add `--appendix-only` for the standalone one-slide appendix. Detailed duration,

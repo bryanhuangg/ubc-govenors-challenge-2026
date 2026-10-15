@@ -88,4 +88,10 @@ def _export_level_outlook(outcome, mode, figsize):
         rows.append({'title':label,'text':explanation+'\n'+('CPI' if is_cpi else 'GDP growth')+f': {value:.2f}%'})
     result._boc_meta['sidebar'] = {'heading':'Initial impact: 2026Q4','cases':rows,
         'note':'Nominal US exports. Shown through 2028Q2; full recovery in 2028Q4.'}
+    # The requested chart face is Verdana Bold. Keep this local to export
+    # figures so other team slides retain their shared font settings.
+    from matplotlib.text import Text
+    for item in result.findobj(match=Text):
+        item.set_fontfamily(['Verdana', 'DejaVu Sans'])
+        item.set_fontweight('bold')
     return result

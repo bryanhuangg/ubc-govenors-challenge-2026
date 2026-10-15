@@ -68,6 +68,10 @@ and writes its own log under `reports/risk_appendix/`.
 
 ## Presentation
 
+The presentation uses the supplied oil-slide layout and Verdana Bold for
+chart axes, ticks and legends. Other slide text uses Verdana. This formatting
+update does not change any forecast, posterior draw or scenario path.
+
 The CPI main slide and appendix export GDP panel display only
 through 2028Q2. The main sidebars say "Initial impact: 2026Q4", with a vertical
 marker on that quarter. This changes only presentation. The eight-quarter
