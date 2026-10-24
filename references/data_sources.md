@@ -89,6 +89,7 @@ ID per series); the IDs below were resolved against the APIs that day.
 | US CPI | FRED | `CPIAUCSL` |
 | US PCE core | FRED | `PCEPILFE` |
 | Fed funds rate | FRED | `FEDFUNDS` |
+| Fed funds target rate (1982) | FRED `DFEDTAR`, then midpoint of `DFEDTARL`/`DFEDTARU` from Dec 2008; cached as `data/raw/us_policy_rate.csv` | `helpers.data.us_policy_rate()`, panel `US_POLICY_RATE` |
 | US real GDP | FRED | `GDPC1` |
 | WTI crude | FRED | `DCOILWTICO` |
 | US 10y Treasury | FRED | `DGS10` |

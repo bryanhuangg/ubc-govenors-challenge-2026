@@ -54,7 +54,9 @@ slides/               presentation: graph and slide style, deck builder, style g
 - **Backtesting a model.** `python -m backtesting.examples.example_var_model`,
   then [`tests/backtesting/README.md`](tests/backtesting/README.md).
 - **What has been run.** `notebooks/` holds the six-variable SBVAR, the
-  SBVAR/BVAR/SVAR model ablation and the variable swaps.
+  SBVAR/BVAR/SVAR model ablation and the variable swaps, then the final SBVAR
+  (`2026-10-06_sbvar_cpi_total.ipynb`) and the work built on it, most recently
+  three respecifications with the US policy rate (`2026-10-24_sbvar_respecified.ipynb`).
   [`notebooks/2026-09-26_assumptions.md`](notebooks/2026-09-26_assumptions.md)
   lists every assumption behind that batch and which ones were shown to matter.
 - **Where the output went.** [`reports/README.md`](reports/README.md).

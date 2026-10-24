@@ -3,7 +3,7 @@
 Each R-backed model is one ``*_fit.R`` script next to its Python module. The
 script takes a panel CSV and an output directory, estimates, and writes
 ``forecast.csv`` (long: variable, horizon, mean, median, q05, q16, q84, q95)
-plus optionally ``irf.csv`` and ``draws.csv``. :func:`run_r_fit` handles the temp directory,
+plus optionally ``irf.csv``, ``draws.csv`` and ``stability.csv``. :func:`run_r_fit` handles the temp directory,
 the subprocess and reading the CSVs back, so each module only builds its
 argument list.
 """
@@ -45,6 +45,7 @@ class RFitResult:
     forecast: pd.DataFrame  # long: variable, horizon, mean, median, q05, q16, q84, q95
     irf: pd.DataFrame | None = None  # long: variable, shock, horizon, median[, q16, q84]
     draws: pd.DataFrame | None = None  # draw, horizon, one column per endogenous variable (save_draws only)
+    stability: pd.DataFrame | None = None  # draw, max_modulus of the companion matrix (bsvars only)
 
     def forecast_path(self, variable: str, stat: str = "median") -> np.ndarray:
         f = self.forecast[self.forecast.variable == variable].sort_values("horizon")
@@ -102,7 +103,9 @@ def run_r_fit(script: Path, data: pd.DataFrame, args: Sequence[object]) -> RFitR
         irf = pd.read_csv(irf_path) if irf_path.exists() else None
         draws_path = Path(tmp) / "draws.csv"
         draws = pd.read_csv(draws_path) if draws_path.exists() else None
-    return RFitResult(list(data.columns), forecast, irf, draws)
+        stab_path = Path(tmp) / "stability.csv"
+        stability = pd.read_csv(stab_path) if stab_path.exists() else None
+    return RFitResult(list(data.columns), forecast, irf, draws, stability)
 
 
 def flags(data: pd.DataFrame, names: Sequence[str]) -> str:

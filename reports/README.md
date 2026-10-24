@@ -30,6 +30,9 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   SBVAR, on both ETR measures: inputs, deviations, shocks needed, red-flag checks and scenario weights.
 - `triggers/` — `notebooks/2026-10-12_sbvar_triggers.ipynb`: historical frequency and SBVAR probability of
   four triggers (expectations, oil, tariffs, growth), each trigger's effect and every combination.
+- `sbvar_respecified/` — `notebooks/2026-10-24_sbvar_respecified.ipynb`: three respecified SBVARs
+  (US policy rate, CAD after inflation, consensus expectations, policy rate first) against the final
+  model: backtest errors, RMSE and DM tests, inflation forecasts and the CPI response to a policy shock.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

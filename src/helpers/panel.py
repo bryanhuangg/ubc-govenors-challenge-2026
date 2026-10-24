@@ -123,6 +123,9 @@ SERIES: dict[str, SeriesDef] = {
         # policy rate / yields
         SeriesDef("POLICY_RATE", "Target for the overnight rate, %", "Valet V39079 + StatCan v122530 - 0.25 before 2009",
                   _policy_rate_spliced, units="percent", notes="1996Q2 onward; see module docstring."),
+        SeriesDef("US_POLICY_RATE", "US federal funds target rate, %", "FRED DFEDTAR, then midpoint of DFEDTARL/DFEDTARU from Dec 2008",
+                  data.us_policy_rate, units="percent",
+                  notes="1982M9 onward, cached data/raw/us_policy_rate.csv. Delete the cache to refresh."),
         SeriesDef("GOC_2Y", "GoC 2-year benchmark yield, %", "Valet BD.CDN.2YR.DQ.YLD", _valet("BD.CDN.2YR.DQ.YLD"),
                   units="percent", notes="Daily, 2001 onward."),
         SeriesDef("GOC_10Y", "GoC 10-year benchmark yield, %", "Valet BD.CDN.10YR.DQ.YLD", _valet("BD.CDN.10YR.DQ.YLD"),

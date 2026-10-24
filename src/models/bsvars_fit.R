@@ -36,7 +36,8 @@
 # Writes forecast.csv (variable, horizon, mean, median, q05, q16, q84, q95)
 # and, if asked, irf.csv (variable, shock, horizon, median, q16, q84) and
 # draws.csv (draw, horizon, one column per endogenous variable), all in
-# data units.
+# data units. Always writes stability.csv (draw, max_modulus): the largest
+# eigenvalue modulus of each draw's companion matrix; below 1 is stable.
 
 args <- commandArgs(trailingOnly = TRUE)
 if (!length(args) %in% 15:16) stop("expected 15 or 16 arguments, got ", length(args))
@@ -108,6 +109,15 @@ for (s in seq_len(S_draws)) {
     x_lag <- c(fc[, h, s], x_lag[seq_len(N * (p - 1))])
   }
 }
+# Stability: companion matrix of the lag coefficients, lag 1 block first.
+companion <- diag(0, N * p)
+if (p > 1) companion[(N + 1):(N * p), 1:(N * (p - 1))] <- diag(N * (p - 1))
+max_mod <- vapply(seq_len(S_draws), function(s) {
+  companion[1:N, ] <- A_draws[, 1:(N * p), s]
+  max(Mod(eigen(companion, only.values = TRUE)$values))
+}, numeric(1))
+write.csv(data.frame(draw = seq_len(S_draws), max_modulus = max_mod), file.path(out_dir, "stability.csv"), row.names = FALSE)
+
 rows <- list()
 for (i in seq_len(N)) for (h in seq_len(horizon))
   rows[[length(rows) + 1]] <- data.frame(variable = vars[i], horizon = h, t(q(fc[i, h, ] * sdv[i] + mu[i])))

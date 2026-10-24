@@ -177,6 +177,7 @@ def valet_meta(series_id: str) -> dict:
 GSCPI_URL = "https://www.newyorkfed.org/medialibrary/research/interactives/gscpi/downloads/gscpi_data.xlsx"
 EIA_BRENT_URL = "https://www.eia.gov/dnav/pet/hist_xls/RBRTEm.xls"
 TPU_URL = "https://www.matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx"
+FRED_GRAPH_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 _BROWSER = {"User-Agent": "Mozilla/5.0"}
 
 
@@ -242,3 +243,28 @@ def tpu(cache: bool = True) -> pd.Series:
         df = df[["DATE", "TPU"]].dropna()
         return _month_start(pd.Series(pd.to_numeric(df["TPU"]).values, index=pd.to_datetime(df["DATE"])))
     return _external_series("tpu_monthly", download, cache)
+
+
+def _fred_daily(series_id: str) -> pd.Series:
+    """One daily FRED series: the API when a key is found, else the keyless CSV endpoint."""
+    from .targets import fred, fred_key  # targets imports this module
+    if fred_key():
+        return fred(series_id).dropna()
+    r = requests.get(FRED_GRAPH_URL, params={"id": series_id}, timeout=120)  # FRED stalls on a bare browser UA
+    r.raise_for_status()
+    df = pd.read_csv(io.StringIO(r.text))
+    return pd.Series(pd.to_numeric(df.iloc[:, 1], errors="coerce").values, index=pd.to_datetime(df.iloc[:, 0])).dropna()
+
+
+def us_policy_rate(cache: bool = True) -> pd.Series:
+    """US federal funds target rate, monthly average of daily values, %: FRED DFEDTAR to
+    15 Dec 2008, then the midpoint of the target range (DFEDTARL, DFEDTARU).
+
+    Cached as ``data/raw/us_policy_rate.csv`` so no FRED key is needed; delete it to refresh.
+    """
+    def download() -> pd.Series:
+        single = _fred_daily("DFEDTAR")
+        mid = (_fred_daily("DFEDTARL") + _fred_daily("DFEDTARU")).dropna() / 2
+        daily = pd.concat([single[single.index < mid.index.min()], mid]).sort_index()
+        return daily.resample("MS").mean().dropna()
+    return _external_series("us_policy_rate", download, cache)
