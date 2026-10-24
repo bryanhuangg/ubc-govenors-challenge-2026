@@ -2,7 +2,7 @@
 # optionally impulse responses) to CSV. Called by bsvars.py; not meant to be
 # run by hand, but you can:
 #
-#   Rscript bsvars_fit.R <panel.csv> <out_dir> <p> <S> <burn> <horizon> <irf_horizon> <seed> <stationary> <standardize> <shrink> <hyper_s_AA> <dummy_rows> <exogenous> <exo_path>
+#   Rscript bsvars_fit.R <panel.csv> <out_dir> <p> <S> <burn> <horizon> <irf_horizon> <seed> <stationary> <standardize> <shrink> <hyper_s_AA> <dummy_rows> <exogenous> <exo_path> [save_draws]
 #
 # panel.csv      one column per variable in structural order (first = ordered
 #                first, lower-triangular identification), no date column;
@@ -30,13 +30,16 @@
 #                "hold" keeps each at its last value, or a CSV path with
 #                <horizon> rows and one column per exogenous variable, in
 #                data units (a scenario path)
+# save_draws     optional, default 0; 1 also writes draws.csv, every simulated
+#                forecast path of the endogenous variables
 #
 # Writes forecast.csv (variable, horizon, mean, median, q05, q16, q84, q95)
-# and, if asked, irf.csv (variable, shock, horizon, median, q16, q84), all in
+# and, if asked, irf.csv (variable, shock, horizon, median, q16, q84) and
+# draws.csv (draw, horizon, one column per endogenous variable), all in
 # data units.
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 15) stop("expected 15 arguments, got ", length(args))
+if (!length(args) %in% 15:16) stop("expected 15 or 16 arguments, got ", length(args))
 panel_csv <- args[1]; out_dir <- args[2]
 p <- as.integer(args[3]); S <- as.integer(args[4]); burn <- as.integer(args[5])
 horizon <- as.integer(args[6]); irf_horizon <- as.integer(args[7]); seed <- as.integer(args[8])
@@ -46,6 +49,7 @@ shrink <- as.numeric(args[11]); hyper_s_AA <- as.numeric(args[12])
 dummy_rows <- if (args[13] == "none") integer(0) else as.integer(strsplit(args[13], ",")[[1]])
 exogenous <- as.logical(as.integer(strsplit(args[14], ",")[[1]]))
 exo_path <- args[15]
+save_draws <- length(args) == 16 && as.integer(args[16]) == 1L
 
 suppressMessages(library(bsvars))
 all_y <- as.matrix(read.csv(panel_csv, check.names = FALSE))
@@ -111,6 +115,13 @@ for (i in seq_len(N)) for (h in seq_len(horizon))
 for (j in seq_len(K)) for (h in seq_len(horizon))
   rows[[length(rows) + 1]] <- data.frame(variable = xvars[j], horizon = h, t(q(rep(x_future[h, j], 2))))
 write.csv(do.call(rbind, rows), file.path(out_dir, "forecast.csv"), row.names = FALSE)
+
+if (save_draws) {
+  # fc[i, , ] is horizon x S, so as.vector runs over horizon fastest, then draw
+  dr <- data.frame(draw = rep(seq_len(S_draws), each = horizon), horizon = rep(seq_len(horizon), times = S_draws))
+  for (i in seq_len(N)) dr[[vars[i]]] <- as.vector(fc[i, , ]) * sdv[i] + mu[i]
+  write.csv(dr, file.path(out_dir, "draws.csv"), row.names = FALSE)
+}
 
 if (irf_horizon > 0) {
   irf <- compute_impulse_responses(post, horizon = irf_horizon)  # N x N x (h+1) x S, [variable, shock, h, draw]

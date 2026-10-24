@@ -12,7 +12,8 @@ for using it.
 src/helpers/          shared library: data fetchers (Valet, StatCan, FRED), policy targets,
                       panel.py (series registry -> quarterly panel the backtester takes),
                       okun.py (data and estimators for the Okun's law slack check)
-                      tariffs.py (tariff-scenario inputs), scenarios.py (conditional forecasts: impose a path, red-flag checks)
+                      tariffs.py (tariff-scenario inputs), scenarios.py (conditional forecasts: impose a path, red-flag checks),
+                      triggers.py (trigger events: frequency in history and in posterior draws)
 src/models/           estimators, each a Python bridge + R script: bsvars (SBVAR), bvar (BVAR), svar (vars)
 tests/                everything we RUN to evaluate things. Not unit tests.
   backtesting/        model testing framework: candidates vs benchmarks

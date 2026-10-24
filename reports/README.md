@@ -28,6 +28,8 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
 - `tariff_shock/` — `notebooks/2026-10-11_sbvar_tariff_scenarios.ipynb`: de-escalation, current
   regime and escalation of US tariffs through TPU, the Bank's July 2025 scenario and the ETR in the
   SBVAR, on both ETR measures: inputs, deviations, shocks needed, red-flag checks and scenario weights.
+- `triggers/` — `notebooks/2026-10-12_sbvar_triggers.ipynb`: historical frequency and SBVAR probability of
+  four triggers (expectations, oil, tariffs, growth), each trigger's effect and every combination.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

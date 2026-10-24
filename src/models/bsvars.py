@@ -79,27 +79,31 @@ def fit(
     dummies: Sequence[str] = (),
     exogenous: Sequence[str] = (),
     exo_path: str | pd.DataFrame = "hold",
+    save_draws: bool = False,
 ) -> RFitResult:
     """Estimate with bsvars on ``data`` (columns in structural order) and
     return forecasts and, if ``irf_horizon > 0``, impulse responses, in data
     units. ``stationary`` names the columns whose own-lag prior mean should
     be zero; ``exogenous`` the columns with no equation of their own. See the
     module docstring for ``standardize``, ``shrink`` and ``exo_path``.
+    ``save_draws`` keeps every simulated forecast path of the endogenous
+    variables in ``.draws`` (``.draw_paths(var)``), for probabilities.
     """
     if set(stationary) & set(exogenous):
         raise ValueError("stationary applies to endogenous columns only")
     args = [lags, draws, burn, horizon, irf_horizon, seed, flags(data, stationary),
             1 if standardize else 0, f"{shrink:g}", f"{hyper_s_AA:g}", _dummy_rows(data, dummies, lags),
             flags(data, exogenous)]
+    tail = [1] if save_draws else []
     if not isinstance(exo_path, pd.DataFrame):
-        return run_r_fit(R_SCRIPT, data, [*args, exo_path])
+        return run_r_fit(R_SCRIPT, data, [*args, exo_path, *tail])
     exogenous = list(exogenous)
     if set(exogenous) - set(exo_path.columns) or len(exo_path) != horizon or exo_path[exogenous].isna().any().any():
         raise ValueError(f"exo_path needs {horizon} gap-free rows and columns {exogenous}")
     with tempfile.TemporaryDirectory(prefix="rexo_") as tmp:
         path_csv = Path(tmp) / "exo_path.csv"
         exo_path[exogenous].to_csv(path_csv, index=False)
-        return run_r_fit(R_SCRIPT, data, [*args, path_csv])
+        return run_r_fit(R_SCRIPT, data, [*args, path_csv, *tail])
 
 
 def make_fit(
