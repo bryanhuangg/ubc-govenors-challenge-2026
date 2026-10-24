@@ -33,6 +33,8 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
 - `sbvar_respecified/` — `notebooks/2026-10-24_sbvar_respecified.ipynb`: three respecified SBVARs
   (US policy rate, CAD after inflation, consensus expectations, policy rate first) against the final
   model: backtest errors, RMSE and DM tests, inflation forecasts and the CPI response to a policy shock.
+- `sbvar_respecified_trim/` — `notebooks/2026-10-24_sbvar_respecified_trim.ipynb`: the three respecified
+  models with CPI-trim in place of CPI total: total and trim forecasts, and hold against a 25 bp hike, per model.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

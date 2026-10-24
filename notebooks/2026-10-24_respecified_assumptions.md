@@ -56,6 +56,21 @@ Backtest: 1000 draws after 500.
 - **Stability:** 67-80% of draws stable in the alternatives, 88% in the final model.
 - **Stationarity:** both new series are borderline in levels (ADF and KPSS disagree), consistent with the priors chosen.
 
+## CPI-trim versions (`2026-10-24_sbvar_respecified_trim.ipynb`)
+
+Writes to `reports/sbvar_respecified_trim/`. Each model refitted with CPI-trim in the CPI slot (mean prior),
+everything else unchanged; no backtest. Two figures per model: total and trim forecasts eight quarters ahead,
+each from its own version, and total and trim inflation if the policy rate is held at 2.25% (2026Q2) or set to
+2.50% from 2026Q3. The paths are imposed with policy shocks via `helpers.scenarios.impose` (median responses),
+as in the policy-paths notebook.
+
+- **Trim near target and drifting up:** 1.9% in 2026Q3 in every model, 2.3% (M1), 2.7% (M2), 2.6% (M3) by 2028Q2.
+  Total stays between 2.7 and 3.3%.
+- **Hike minus hold, two years out:** CPI total -0.14 (M1), -0.19 (M2), -0.20 pp (M3); CPI-trim -0.09, -0.12,
+  -0.03 pp. Trim barely responds in M3.
+- **Holding at 2.25% is looser** than the models' own policy paths: on hold, M1 and M2 put CPI total above their
+  unconditional forecasts.
+
 ## Not done
 
 - No lag ablation for the new models; eight lags carried over from the final model.
