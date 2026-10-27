@@ -1,0 +1,31 @@
+release_datetime_et,event,period,survey_median,actual,prior,unit
+2026-10-26 08:00,Bloomberg Nanos Confidence,Oct 23,,51.2,51.7,level
+2026-10-28 09:45,Bank of Canada Rate Decision,Oct 28,2.38,,2.25,percent
+2026-10-29 08:30,Payroll Employment Change - SEPH,Aug,,,26.1,thousands
+2026-10-30 08:30,GDP MoM,Aug,0.2,,0.0,percent
+2026-10-30 08:30,GDP YoY,Aug,1.7,,1.4,percent
+2026-10-30 08:30,GDP Advance Estimate MoM,Sep,,,0.2,percent
+2026-11-02 08:00,Bloomberg Nanos Confidence,Oct 30,,,51.2,level
+2026-11-02 09:30,S&P Global Canada Manufacturing PMI,Oct,,,51.5,level
+2026-11-04 08:30,Int'l Merchandise Trade,Sep,,,4.2,CAD billions
+2026-11-04 09:30,S&P Global Canada Services PMI,Oct,,,48.3,level
+2026-11-04 09:30,S&P Global Canada Composite PMI,Oct,,,48.7,level
+2026-11-05,Federal Government 2026 Budget,,,,,
+2026-11-06 08:30,Net Change in Employment,Oct,,,-68.3,thousands
+2026-11-06 08:30,Unemployment Rate,Oct,,,6.5,percent
+2026-11-06 08:30,Full Time Employment Change,Oct,,,-35.4,thousands
+2026-11-06 08:30,Part Time Employment Change,Oct,,,-32.9,thousands
+2026-11-06 08:30,Participation Rate,Oct,,,64.8,percent
+2026-11-06 08:30,Hourly Wage Rate Permanent Employees YoY,Oct,,,2.3,percent
+2026-11-06 10:00,Ivey Purchasing Managers Index SA,Oct,,,58.2,level
+2026-11-09 08:00,Bloomberg Nanos Confidence,Nov 6,,,,
+2026-11-12 08:30,Building Permits MoM,Sep,,,8.8,percent
+2026-11-13 08:30,Manufacturing Sales MoM,Sep,,,1.5,percent
+2026-11-13 08:30,Wholesale Sales ex Petroleum MoM,Sep,,,-1.6,percent
+2026-11-16 08:00,Bloomberg Nanos Confidence,Nov 13,,,,
+2026-11-16 08:30,CPI NSA MoM,Oct,,,0.1,percent
+2026-11-16 08:30,CPI YoY,Oct,,,3.1,percent
+2026-11-16 08:30,CPI Ex Food and Energy YoY,Oct,,,2.1,percent
+2026-11-16 08:30,CPI Core-Median YoY,Oct,,,1.9,percent
+2026-11-16 08:30,CPI Core-Trim YoY,Oct,,,1.8,percent
+2026-11-16 08:30,Consumer Price Index,Oct,,,170.0,level
