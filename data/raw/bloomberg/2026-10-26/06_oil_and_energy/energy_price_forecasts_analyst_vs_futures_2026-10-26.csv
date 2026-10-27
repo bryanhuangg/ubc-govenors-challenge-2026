@@ -1,0 +1,25 @@
+commodity,series,spot,Q4_26,Q1_27,Q2_27,Q3_27,2026,2027,2028,2029
+NYMEX WTI USD/bbl,forward (futures),101.76,100.52,94.17,88.5,83.96,90.13,86.75,75.91,71.13
+NYMEX WTI USD/bbl,analyst median,,89.5,85.0,77.0,74.27,85.0,77.52,69.0,68.0
+ICE Brent USD/bbl,forward (futures),115.81,110.88,100.37,94.18,89.45,96.71,92.41,80.82,75.93
+ICE Brent USD/bbl,analyst median,,95.0,90.0,82.5,80.03,90.0,81.02,71.01,70.0
+Dubai Fateh USD/bbl,forward (futures),106.19,111.2,102.9,96.63,91.61,97.0,94.67,82.7,77.84
+Dubai Fateh USD/bbl,analyst median,,103.0,93.83,82.67,78.0,88.0,80.0,72.05,69.0
+ICE Gasoil USD/t,forward (futures),1520.0,1470.0,1337.0,1213.0,1121.0,1237.0,1178.0,907.0,810.0
+ICE Gasoil USD/t,analyst median,,1290.0,1190.0,1070.0,1030.0,1112.0,992.0,968.0,888.0
+Propane Mt Belvieu USD/gal,forward (futures),1.18,1.16,1.12,0.97,0.92,0.86,0.98,0.75,0.66
+Propane Mt Belvieu USD/gal,analyst median,,0.85,0.84,0.71,0.69,0.74,0.69,0.81,
+NYMEX RBOB gasoline USc/gal,forward (futures),321.85,313.8,310.58,313.89,289.08,307.49,292.51,249.02,242.42
+NYMEX RBOB gasoline USc/gal,analyst median,,315.0,295.0,290.0,268.5,296.0,260.0,214.53,225.67
+NYMEX Heating Oil USc/gal,forward (futures),491.2,475.9,439.38,403.97,382.5,405.06,396.34,311.12,286.7
+NYMEX Heating Oil USc/gal,analyst median,,423.0,400.0,347.3,329.61,374.17,339.33,287.98,284.26
+NYMEX Henry Hub USD/MMBtu,forward (futures),2.6,3.07,2.66,2.7,3.01,3.3,3.09,3.65,3.65
+NYMEX Henry Hub USD/MMBtu,analyst median,,3.33,3.5,3.2,3.3,3.3,3.35,3.8,3.85
+NYMEX JKM LNG USD/MMBtu,forward (futures),32.19,31.3,28.08,24.39,23.84,21.54,24.91,16.26,12.3
+NYMEX JKM LNG USD/MMBtu,analyst median,,25.15,21.62,15.3,14.0,19.58,16.22,10.25,9.89
+UK NBP gas GBp/therm,forward (futures),238.36,240.44,220.3,178.25,171.58,155.63,185.8,117.5,88.54
+UK NBP gas GBp/therm,analyst median,,186.04,162.4,110.96,100.25,136.03,116.0,86.0,77.0
+ICE TTF gas EUR/MWh,forward (futures),96.68,96.51,89.39,73.66,70.62,62.99,75.4,46.99,34.23
+ICE TTF gas EUR/MWh,analyst median,,73.34,65.0,45.96,40.0,54.25,44.25,30.45,28.26
+EU ETS carbon EUR/t,forward (futures),88.19,88.32,89.07,89.88,90.76,80.33,90.36,93.97,99.3
+EU ETS carbon EUR/t,analyst median,,85.0,84.0,85.89,86.0,80.0,88.0,88.02,94.18

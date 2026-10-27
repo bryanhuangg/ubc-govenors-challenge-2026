@@ -1,0 +1,35 @@
+pair,series,spot,Q4_26,Q1_27,Q2_27,Q3_27,2027,2028,2029,2030
+EURUSD,forecast (Bloomberg composite median),1.12,1.13,1.14,1.14,1.16,1.17,1.16,1.17,
+EURUSD,forward,1.12,1.12,1.13,1.13,1.13,1.14,1.16,1.17,1.19
+USDJPY,forecast (Bloomberg composite median),158.0,157.0,156.0,155.0,153.0,151.0,147.0,145.0,
+USDJPY,forward,158.0,157.0,156.0,154.0,153.0,152.0,148.0,144.0,141.0
+EURJPY,forecast (Bloomberg composite median),176.0,179.0,177.0,177.0,177.0,176.0,173.0,169.0,
+EURJPY,forward,176.0,176.0,175.0,174.0,174.0,173.0,171.0,169.0,168.0
+GBPUSD,forecast (Bloomberg composite median),1.33,1.33,1.32,1.34,1.35,1.36,1.34,1.33,
+GBPUSD,forward,1.33,1.33,1.33,1.33,1.33,1.33,1.33,1.33,1.32
+EURGBP,forecast (Bloomberg composite median),0.84,0.86,0.86,0.86,0.86,0.87,0.87,0.86,
+EURGBP,forward,0.84,0.84,0.84,0.85,0.85,0.85,0.87,0.88,0.9
+USDCHF,forecast (Bloomberg composite median),0.83,0.83,0.82,0.82,0.81,0.8,0.8,0.81,
+USDCHF,forward,0.83,0.82,0.81,0.8,0.79,0.79,0.75,0.72,0.7
+EURCHF,forecast (Bloomberg composite median),0.93,0.94,0.94,0.94,0.94,0.94,0.92,0.93,
+EURCHF,forward,0.93,0.92,0.91,0.91,0.9,0.89,0.87,0.85,0.83
+USDCAD,forecast (Bloomberg composite median),1.4,1.4,1.39,1.38,1.38,1.37,1.35,1.35,
+USDCAD,forward,1.4,1.4,1.39,1.39,1.38,1.38,1.36,1.35,1.33
+AUDUSD,forecast (Bloomberg composite median),0.7,0.71,0.71,0.72,0.73,0.73,0.72,0.72,
+AUDUSD,forward,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.69
+NZDUSD,forecast (Bloomberg composite median),0.57,0.58,0.58,0.59,0.6,0.61,0.6,0.6,
+NZDUSD,forward,0.57,0.57,0.57,0.57,0.57,0.57,0.58,0.58,0.58
+EURDKK,forecast (Bloomberg composite median),7.47,7.47,7.47,7.46,7.45,7.45,7.46,,
+EURDKK,forward,7.47,7.47,7.46,7.46,7.45,7.44,7.43,7.41,7.4
+USDDKK,forecast (Bloomberg composite median),6.69,6.58,6.65,6.65,6.59,6.56,,,
+USDDKK,forward,6.69,6.66,6.63,6.6,6.57,6.54,6.43,6.33,6.24
+EURNOK,forecast (Bloomberg composite median),10.42,10.8,10.81,10.8,10.7,10.6,10.58,,
+EURNOK,forward,10.42,10.45,10.5,10.55,10.6,10.64,10.79,10.92,11.02
+USDNOK,forecast (Bloomberg composite median),9.32,9.56,9.55,9.46,9.39,9.15,9.09,,
+USDNOK,forward,9.32,9.33,9.33,9.34,9.34,9.34,9.34,9.32,9.29
+EURSEK,forecast (Bloomberg composite median),11.13,11.13,11.0,10.99,10.81,10.6,10.45,,
+EURSEK,forward,11.13,11.12,11.1,11.09,11.09,11.08,11.07,11.06,11.06
+USDSEK,forecast (Bloomberg composite median),9.96,9.8,9.73,9.55,9.4,9.02,9.02,,
+USDSEK,forward,9.96,9.92,9.87,9.82,9.77,9.73,9.58,9.44,9.31
+DXY,forecast (Bloomberg composite median),102.0,101.1,100.6,99.6,99.1,99.9,98.4,,
+DXY,forward,102.0,,,,,,,,
