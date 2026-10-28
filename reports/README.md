@@ -35,6 +35,10 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   model: backtest errors, RMSE and DM tests, inflation forecasts and the CPI response to a policy shock.
 - `sbvar_respecified_trim/` — `notebooks/2026-10-24_sbvar_respecified_trim.ipynb`: the three respecified
   models with CPI-trim in place of CPI total: total and trim forecasts, and hold against a 25 bp hike, per model.
+- `final_model_q3/` — `notebooks/2026-10-28_sbvar_cpi_total_Q3.ipynb`: the final model and its CPI-trim
+  twin on data to 2026Q3: total and trim forecasts, cut/hold/hike today, hike today or wait, and GDP responses.
+- `final_model_q3_policyfirst/` — `notebooks/2026-10-28_sbvar_cpi_total_Q3_policyfirst.ipynb`: the same outputs with
+  the policy rate ordered first.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.
