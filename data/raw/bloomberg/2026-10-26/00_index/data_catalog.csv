@@ -1,0 +1,33 @@
+folder,file,description,bloomberg_source,frequency,coverage,units,team_use
+01_boc_policy_expectations,boc_ois_implied_path_by_pricing_date.csv,"Market-implied BoC rate path per meeting, 18 pricing dates (monthly Oct 2025 to Oct 2026, weekly in Mar 2026)","WIRP, CA-OIS",snapshot per pricing date,2025-10-27 to 2026-10-27,percent; cumulative hikes in 25bp units,"Recommendation, Bryan"
+01_boc_policy_expectations,peer_central_banks_ois_implied_paths_2026-10-27.csv,"Implied paths for Fed, BoE, Norges Bank, ECB",WIRP,snapshot,meetings to Sep 2027,percent,Slide 3
+01_boc_policy_expectations,central_banks_next_meeting_odds_2026-10-27.csv,Next-meeting hike or cut probability for 14 central banks,WIRP,snapshot,next meeting,percent (negative = cut),Slide 3
+01_boc_policy_expectations,boc_oct28_economist_calls.csv,"All 32 economist calls for the Oct 28 decision, with update dates",ECOD,snapshot,2026-09-25 to 2026-10-26,percent,Recommendation
+01_boc_policy_expectations,boc_economist_rate_survey_oct2026.csv,"Economist median policy path and yields, Oct vs Sep survey",Bloomberg rate survey (news),survey,Oct 2026 to Dec 2027,percent,"Recommendation, Bryan"
+01_boc_policy_expectations,cdhowe_shadow_council_votes_2026-10-22.csv,"C.D. Howe shadow council votes (recommendations, not forecasts)",News,snapshot,Oct 2026 to Oct 2027,percent,Q&A prep
+01_boc_policy_expectations,boc_ois_surprise_history_since_2020_bi.csv,"Average OIS pricing 3 days before BoC moves, by size of move",Bloomberg Intelligence,summary,2020 to 2026,basis points,Q&A prep
+02_inflation_expectations,consensus_cpi_forecast_history_by_target_year.csv,Monthly history of economists consensus CPI forecast for each target year 2020 to 2027,"ECPICA 20 to 27 Index, HP",monthly,2019-01 to 2026-10,percent YoY,"Yash, Luke, Lahiri model"
+02_inflation_expectations,consensus_cpi_12m_ahead_monthly.csv,Constructed 12-month-ahead expected CPI (months-remaining weighted),derived from ECPICA,monthly,2020-01 to 2026-09,percent YoY,Lahiri regression
+02_inflation_expectations,consensus_cpi_12m_ahead_quarterly.csv,Quarterly average of the 12-month-ahead series,derived,quarterly,2020Q1 to 2026Q3,percent YoY,Lahiri regression
+02_inflation_expectations,canada_10y_breakeven_monthly_2015-2026.csv,Canada 10Y breakeven (nominal minus RRB),"CDGGBE10 Index, HP",monthly,2015-01 to 2026-09,percent,"Slides 17, 18"
+02_inflation_expectations,expectations_snapshot_2026-10-26.csv,"5Y, 10Y and 5y5y breakevens, CSCE consumer expectations, BOS share >3%",Bloomberg Intelligence,snapshot,latest,percent,Slide 17
+03_inflation_and_labour_actuals,cpi_contributions_by_component_sep2026.csv,Contributions to Sep 2026 CPI YoY by component,ECAN,snapshot,Sep 2026,percentage points,Slide 13
+03_inflation_and_labour_actuals,cpi_headline_and_core_sep2026.csv,"Headline and core CPI measures, Sep 2026",Bloomberg Intelligence,snapshot,Sep 2026,percent YoY,Slide 13
+03_inflation_and_labour_actuals,labour_market_changes.csv,Employment changes since Sep 2025 and Sep unemployment vs survey,"Bloomberg Intelligence, ECO",snapshot,Sep 2025 to Sep 2026,thousands; percent,"Slides 15, 16"
+04_canada_forecasts,consensus_canada_yearly_2026-10-26.csv,"Economist consensus for Canada, yearly (actuals 2019 to 2025)","ECFC, Contributor Composite",yearly,2019 to 2028,percent; housing starts thousands,Domestic slides
+04_canada_forecasts,consensus_canada_quarterly_2026-10-26.csv,"Economist consensus for Canada, quarterly","ECFC, Contributor Composite",quarterly,Q4 2025 to Q1 2028,percent,"Domestic slides, Bryan"
+04_canada_forecasts,official_forecasts_boc_oecd_imf_2026-10-26.csv,"Official forecasts from the BoC (last MPR), OECD and IMF","ECFC, Official",yearly,2025 to 2028,percent,Slide 21
+04_canada_forecasts,bloomberg_economist_survey_oct_vs_sep_2026.csv,Bloomberg October economist survey medians vs September,Economic survey news story,quarterly and annual,3Q26 to 2028,percent,Slide 21
+04_canada_forecasts,individual_bank_forecasts_2026-10-26.csv,"Yearly forecasts from BMO, Scotiabank, TD, RBC, Goldman, Citi plus composite","ECFC, Contributor dropdown",yearly,2026 to 2028,percent; USD/CAD level,"Q&A prep, slide 17"
+05_global_forecasts,us_euroarea_china_forecasts_2026-10-26.csv,"US, euro area and China consensus plus official forecasts (Fed, ECB, EC, OECD, IMF, World Bank), long format",ECFC,yearly,2019 to 2028,percent unless named,"Slides 3, 5"
+06_oil_and_energy,brent_futures_curve_2026-10-26.csv,Brent futures by contract with open interest,CO1 Comdty CT,by contract,Dec 2026 to Feb 2033,USD per barrel,"Slides 8, 25"
+06_oil_and_energy,wti_futures_curve_2026-10-26.csv,WTI futures by contract with open interest,CL1 Comdty CT,by contract,Dec 2026 to Dec 2034,USD per barrel,"Slides 8, 25"
+06_oil_and_energy,energy_price_forecasts_analyst_vs_futures_2026-10-26.csv,"Analyst median vs futures: crude, gasoline, diesel, gas, LNG, carbon",CPFC,quarterly and yearly,Q4 2026 to 2029,units in commodity name,"Slide 25, A2"
+06_oil_and_energy,wcs_minus_wti_daily_2025-10_to_2026-10.csv,"WCS minus WTI differential at Hardisty, daily",WCSIM1 MRXI Index,daily,2025-10-27 to 2026-10-26,USD per barrel,"Slides 4, 9"
+06_oil_and_energy,wcs_minus_wti_monthly_avg_2025-10_to_2026-10.csv,Monthly averages of the daily differential,derived,monthly,2025-10 to 2026-10,USD per barrel,"Slides 4, 9"
+06_oil_and_energy,wcs_minus_wti_monthend_2021-05_to_2026-09.csv,Month-end differential values,WCSIM1 MRXI Index,monthly (month-end),2021-05 to 2026-09,USD per barrel,"Slides 4, 9"
+07_fx,g10_fx_forecasts_vs_forwards_2026-10-26.csv,G10 FX forecasts vs forwards incl. USD/CAD,FXFC,quarterly and yearly,Q4 2026 to 2030,exchange rate level,Slide 6
+08_calendar_and_news,canada_release_calendar_2026-10-26_to_11-16.csv,"Canadian data releases with consensus, actual and prior",ECO,by release,2026-10-26 to 2026-11-16,see unit column,"Timeline, slides 13 to 16"
+08_calendar_and_news,boc_news_headlines_2026-10-22_to_26.csv,BoC-related headlines,NI BOC,by headline,2026-10-22 to 2026-10-26,text,Q&A prep
+08_calendar_and_news,boc_news_digest_2026-10-26.csv,"Key arguments and quotes from news on the Oct 28 decision, tagged by stance",News stories,by item,2026-10-17 to 2026-10-26,text,"Narrative, Q&A prep"
+00_index,key_findings_and_caveats.csv,"Findings, counterarguments, deck corrections and caveats, each linked to its source file",,,,text,Whole team

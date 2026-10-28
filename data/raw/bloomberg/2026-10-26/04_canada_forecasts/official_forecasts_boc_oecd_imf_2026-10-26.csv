@@ -1,0 +1,18 @@
+source,indicator,2025,2026,2027,2028
+Bank of Canada,real_gdp_yoy,1.9,0.7,1.8,1.8
+Bank of Canada,cpi_yoy,2.1,2.5,2.0,2.1
+OECD,real_gdp_yoy,1.9,0.9,1.3,
+OECD,household_cons_yoy,2.5,1.3,1.3,
+OECD,govt_spending_yoy,2.9,2.1,2.1,
+OECD,gross_fixed_inv_yoy,0.2,1.9,2.0,
+OECD,exports_yoy,-3.7,1.6,2.8,
+OECD,imports_yoy,0.0,1.2,2.7,
+OECD,cpi_yoy,2.1,2.8,2.5,
+OECD,core_cpi_yoy,2.6,2.0,2.0,
+OECD,unemployment_rate,6.9,6.6,6.2,
+OECD,current_acct_pct_gdp,-0.9,-0.8,-0.8,
+OECD,budget_pct_gdp,-1.1,-2.4,-2.2,
+IMF,real_gdp_yoy,1.9,1.1,1.7,1.7
+IMF,cpi_yoy,2.1,2.8,2.4,2.0
+IMF,unemployment_rate,6.9,6.5,6.3,6.2
+IMF,current_acct_pct_gdp,-0.9,-0.1,-0.2,-0.4

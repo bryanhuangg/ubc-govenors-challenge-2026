@@ -94,6 +94,24 @@ ID per series); the IDs below were resolved against the APIs that day.
 | WTI crude | FRED | `DCOILWTICO` |
 | US 10y Treasury | FRED | `DGS10` |
 
+## Bloomberg terminal snapshots (licensed, not public)
+
+The one exception to "free and public" above. Snapshots pulled from a Bloomberg
+terminal are committed under `data/raw/bloomberg/<date>/`; that folder's
+README lists the files, their Bloomberg functions and the caveats (values
+were transcribed from screens on 2026-10-26). Keep the repository private,
+and cite Bloomberg on any slide that uses them.
+
+| Block | Series | Source | ID |
+|---|---|---|---|
+| Policy | Market-implied BoC path and peer central bank odds | Bloomberg | `WIRP`, CA-OIS |
+| Policy | Economist calls for the next BoC decision | Bloomberg | `ECOD` |
+| Expectations | Consensus CPI forecasts by target year; 10-year breakeven | Bloomberg | `ECPICA <yy> Index`, `CDGGBE10 Index` |
+| Forecasts | Consensus, bank and official forecasts for Canada, US, euro area, China | Bloomberg | `ECFC` |
+| Energy | Brent and WTI futures curves; analyst energy forecasts; WCS minus WTI | Bloomberg | `CO1 Comdty CT`, `CL1 Comdty CT`, `CPFC`, `WCSIM1 MRXI Index` |
+| FX | G10 FX forecasts vs forwards | Bloomberg | `FXFC` |
+| Calendar | Canadian releases with consensus, actual and prior | Bloomberg | `ECO` |
+
 ## Notes
 
 - The Bank's own MPR forecast tables are the reference case. Our forecast

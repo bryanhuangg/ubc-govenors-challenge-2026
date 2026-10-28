@@ -1,0 +1,737 @@
+country,contributor,indicator,year,value
+United States,Contributor Composite (private),real_gdp_yoy,2019,2.6
+United States,Contributor Composite (private),real_gdp_yoy,2020,-2.1
+United States,Contributor Composite (private),real_gdp_yoy,2021,6.2
+United States,Contributor Composite (private),real_gdp_yoy,2022,2.5
+United States,Contributor Composite (private),real_gdp_yoy,2023,2.9
+United States,Contributor Composite (private),real_gdp_yoy,2024,3.0
+United States,Contributor Composite (private),real_gdp_yoy,2025,2.3
+United States,Contributor Composite (private),real_gdp_yoy,2026,2.3
+United States,Contributor Composite (private),real_gdp_yoy,2027,2.2
+United States,Contributor Composite (private),real_gdp_yoy,2028,2.2
+United States,Contributor Composite (private),consumer_spending_yoy,2019,2.1
+United States,Contributor Composite (private),consumer_spending_yoy,2020,-2.5
+United States,Contributor Composite (private),consumer_spending_yoy,2021,8.8
+United States,Contributor Composite (private),consumer_spending_yoy,2022,2.9
+United States,Contributor Composite (private),consumer_spending_yoy,2023,2.3
+United States,Contributor Composite (private),consumer_spending_yoy,2024,2.9
+United States,Contributor Composite (private),consumer_spending_yoy,2025,2.6
+United States,Contributor Composite (private),consumer_spending_yoy,2026,2.4
+United States,Contributor Composite (private),consumer_spending_yoy,2027,2.2
+United States,Contributor Composite (private),consumer_spending_yoy,2028,2.1
+United States,Contributor Composite (private),govt_spending_yoy,2019,3.9
+United States,Contributor Composite (private),govt_spending_yoy,2020,3.4
+United States,Contributor Composite (private),govt_spending_yoy,2021,0.1
+United States,Contributor Composite (private),govt_spending_yoy,2022,-1.5
+United States,Contributor Composite (private),govt_spending_yoy,2023,4.5
+United States,Contributor Composite (private),govt_spending_yoy,2024,4.5
+United States,Contributor Composite (private),govt_spending_yoy,2025,1.6
+United States,Contributor Composite (private),govt_spending_yoy,2026,0.7
+United States,Contributor Composite (private),govt_spending_yoy,2027,1.2
+United States,Contributor Composite (private),govt_spending_yoy,2028,1.1
+United States,Contributor Composite (private),private_investment_yoy,2019,3.2
+United States,Contributor Composite (private),private_investment_yoy,2020,-4.4
+United States,Contributor Composite (private),private_investment_yoy,2021,9.1
+United States,Contributor Composite (private),private_investment_yoy,2022,6.0
+United States,Contributor Composite (private),private_investment_yoy,2023,0.8
+United States,Contributor Composite (private),private_investment_yoy,2024,3.6
+United States,Contributor Composite (private),private_investment_yoy,2025,3.1
+United States,Contributor Composite (private),private_investment_yoy,2026,4.9
+United States,Contributor Composite (private),private_investment_yoy,2027,5.0
+United States,Contributor Composite (private),private_investment_yoy,2028,3.8
+United States,Contributor Composite (private),exports_yoy,2019,0.5
+United States,Contributor Composite (private),exports_yoy,2020,-12.6
+United States,Contributor Composite (private),exports_yoy,2021,6.5
+United States,Contributor Composite (private),exports_yoy,2022,7.6
+United States,Contributor Composite (private),exports_yoy,2023,2.8
+United States,Contributor Composite (private),exports_yoy,2024,3.6
+United States,Contributor Composite (private),exports_yoy,2025,2.1
+United States,Contributor Composite (private),exports_yoy,2026,4.1
+United States,Contributor Composite (private),exports_yoy,2027,2.1
+United States,Contributor Composite (private),exports_yoy,2028,2.5
+United States,Contributor Composite (private),imports_yoy,2019,1.2
+United States,Contributor Composite (private),imports_yoy,2020,-8.8
+United States,Contributor Composite (private),imports_yoy,2021,14.3
+United States,Contributor Composite (private),imports_yoy,2022,8.2
+United States,Contributor Composite (private),imports_yoy,2023,-0.8
+United States,Contributor Composite (private),imports_yoy,2024,5.9
+United States,Contributor Composite (private),imports_yoy,2025,3.6
+United States,Contributor Composite (private),imports_yoy,2026,4.3
+United States,Contributor Composite (private),imports_yoy,2027,4.6
+United States,Contributor Composite (private),imports_yoy,2028,2.8
+United States,Contributor Composite (private),industrial_prod_yoy,2019,-0.7
+United States,Contributor Composite (private),industrial_prod_yoy,2020,-7.1
+United States,Contributor Composite (private),industrial_prod_yoy,2021,4.7
+United States,Contributor Composite (private),industrial_prod_yoy,2022,1.7
+United States,Contributor Composite (private),industrial_prod_yoy,2023,-0.2
+United States,Contributor Composite (private),industrial_prod_yoy,2024,-0.7
+United States,Contributor Composite (private),industrial_prod_yoy,2025,1.1
+United States,Contributor Composite (private),industrial_prod_yoy,2026,1.6
+United States,Contributor Composite (private),industrial_prod_yoy,2027,2.0
+United States,Contributor Composite (private),industrial_prod_yoy,2028,1.9
+United States,Contributor Composite (private),cpi_yoy,2019,1.8
+United States,Contributor Composite (private),cpi_yoy,2020,1.2
+United States,Contributor Composite (private),cpi_yoy,2021,4.7
+United States,Contributor Composite (private),cpi_yoy,2022,8.0
+United States,Contributor Composite (private),cpi_yoy,2023,4.1
+United States,Contributor Composite (private),cpi_yoy,2024,3.0
+United States,Contributor Composite (private),cpi_yoy,2025,2.7
+United States,Contributor Composite (private),cpi_yoy,2026,3.4
+United States,Contributor Composite (private),cpi_yoy,2027,2.5
+United States,Contributor Composite (private),cpi_yoy,2028,2.2
+United States,Contributor Composite (private),pce_yoy,2019,1.4
+United States,Contributor Composite (private),pce_yoy,2020,1.1
+United States,Contributor Composite (private),pce_yoy,2021,4.1
+United States,Contributor Composite (private),pce_yoy,2022,6.5
+United States,Contributor Composite (private),pce_yoy,2023,3.9
+United States,Contributor Composite (private),pce_yoy,2024,2.6
+United States,Contributor Composite (private),pce_yoy,2025,2.6
+United States,Contributor Composite (private),pce_yoy,2026,3.4
+United States,Contributor Composite (private),pce_yoy,2027,2.5
+United States,Contributor Composite (private),pce_yoy,2028,2.1
+United States,Contributor Composite (private),core_pce_yoy,2019,1.7
+United States,Contributor Composite (private),core_pce_yoy,2020,1.3
+United States,Contributor Composite (private),core_pce_yoy,2021,3.6
+United States,Contributor Composite (private),core_pce_yoy,2022,5.3
+United States,Contributor Composite (private),core_pce_yoy,2023,4.2
+United States,Contributor Composite (private),core_pce_yoy,2024,2.9
+United States,Contributor Composite (private),core_pce_yoy,2025,2.8
+United States,Contributor Composite (private),core_pce_yoy,2026,3.1
+United States,Contributor Composite (private),core_pce_yoy,2027,2.5
+United States,Contributor Composite (private),core_pce_yoy,2028,2.2
+United States,Contributor Composite (private),housing_starts_000s_saar,2019,1292.0
+United States,Contributor Composite (private),housing_starts_000s_saar,2020,1394.0
+United States,Contributor Composite (private),housing_starts_000s_saar,2021,1603.0
+United States,Contributor Composite (private),housing_starts_000s_saar,2022,1552.0
+United States,Contributor Composite (private),housing_starts_000s_saar,2023,1421.0
+United States,Contributor Composite (private),housing_starts_000s_saar,2024,1370.0
+United States,Contributor Composite (private),housing_starts_000s_saar,2025,1356.0
+United States,Contributor Composite (private),housing_starts_000s_saar,2026,1344.0
+United States,Contributor Composite (private),housing_starts_000s_saar,2027,1329.0
+United States,Contributor Composite (private),housing_starts_000s_saar,2028,1376.0
+United States,Contributor Composite (private),new_home_sales_000s_saar,2019,685.0
+United States,Contributor Composite (private),new_home_sales_000s_saar,2020,830.0
+United States,Contributor Composite (private),new_home_sales_000s_saar,2021,769.0
+United States,Contributor Composite (private),new_home_sales_000s_saar,2022,637.0
+United States,Contributor Composite (private),new_home_sales_000s_saar,2023,666.0
+United States,Contributor Composite (private),new_home_sales_000s_saar,2024,684.0
+United States,Contributor Composite (private),new_home_sales_000s_saar,2025,679.0
+United States,Contributor Composite (private),new_home_sales_000s_saar,2026,640.0
+United States,Contributor Composite (private),new_home_sales_000s_saar,2027,652.0
+United States,Contributor Composite (private),new_home_sales_000s_saar,2028,700.0
+United States,Contributor Composite (private),existing_home_sales_mln_saar,2019,5.0
+United States,Contributor Composite (private),existing_home_sales_mln_saar,2020,6.0
+United States,Contributor Composite (private),existing_home_sales_mln_saar,2021,6.0
+United States,Contributor Composite (private),existing_home_sales_mln_saar,2022,5.1
+United States,Contributor Composite (private),existing_home_sales_mln_saar,2023,4.1
+United States,Contributor Composite (private),existing_home_sales_mln_saar,2024,4.1
+United States,Contributor Composite (private),existing_home_sales_mln_saar,2025,4.1
+United States,Contributor Composite (private),existing_home_sales_mln_saar,2026,4.0
+United States,Contributor Composite (private),existing_home_sales_mln_saar,2027,4.1
+United States,Contributor Composite (private),existing_home_sales_mln_saar,2028,4.3
+United States,Contributor Composite (private),building_permits_000s_saar,2019,1386.0
+United States,Contributor Composite (private),building_permits_000s_saar,2020,1478.0
+United States,Contributor Composite (private),building_permits_000s_saar,2021,1735.0
+United States,Contributor Composite (private),building_permits_000s_saar,2022,1684.0
+United States,Contributor Composite (private),building_permits_000s_saar,2023,1516.0
+United States,Contributor Composite (private),building_permits_000s_saar,2024,1474.0
+United States,Contributor Composite (private),building_permits_000s_saar,2025,1431.0
+United States,Contributor Composite (private),building_permits_000s_saar,2026,1404.0
+United States,Contributor Composite (private),building_permits_000s_saar,2027,1400.0
+United States,Contributor Composite (private),building_permits_000s_saar,2028,1425.0
+United States,Contributor Composite (private),unemployment_rate,2019,3.7
+United States,Contributor Composite (private),unemployment_rate,2020,8.1
+United States,Contributor Composite (private),unemployment_rate,2021,5.4
+United States,Contributor Composite (private),unemployment_rate,2022,3.6
+United States,Contributor Composite (private),unemployment_rate,2023,3.6
+United States,Contributor Composite (private),unemployment_rate,2024,4.0
+United States,Contributor Composite (private),unemployment_rate,2025,4.3
+United States,Contributor Composite (private),unemployment_rate,2026,4.2
+United States,Contributor Composite (private),unemployment_rate,2027,4.2
+United States,Contributor Composite (private),unemployment_rate,2028,4.2
+United States,Contributor Composite (private),nonfarm_payrolls_000s_monthly_chg,2019,166.0
+United States,Contributor Composite (private),nonfarm_payrolls_000s_monthly_chg,2020,-771.0
+United States,Contributor Composite (private),nonfarm_payrolls_000s_monthly_chg,2021,603.0
+United States,Contributor Composite (private),nonfarm_payrolls_000s_monthly_chg,2022,380.0
+United States,Contributor Composite (private),nonfarm_payrolls_000s_monthly_chg,2023,210.0
+United States,Contributor Composite (private),nonfarm_payrolls_000s_monthly_chg,2024,122.0
+United States,Contributor Composite (private),nonfarm_payrolls_000s_monthly_chg,2025,10.0
+United States,Contributor Composite (private),nonfarm_payrolls_000s_monthly_chg,2026,66.0
+United States,Contributor Composite (private),nonfarm_payrolls_000s_monthly_chg,2027,60.0
+United States,Contributor Composite (private),nonfarm_payrolls_000s_monthly_chg,2028,63.0
+United States,Contributor Composite (private),avg_hourly_earnings_yoy,2019,3.3
+United States,Contributor Composite (private),avg_hourly_earnings_yoy,2020,4.9
+United States,Contributor Composite (private),avg_hourly_earnings_yoy,2021,4.3
+United States,Contributor Composite (private),avg_hourly_earnings_yoy,2022,5.4
+United States,Contributor Composite (private),avg_hourly_earnings_yoy,2023,4.5
+United States,Contributor Composite (private),avg_hourly_earnings_yoy,2024,4.0
+United States,Contributor Composite (private),avg_hourly_earnings_yoy,2025,4.0
+United States,Contributor Composite (private),avg_hourly_earnings_yoy,2026,3.3
+United States,Contributor Composite (private),avg_hourly_earnings_yoy,2027,3.1
+United States,Contributor Composite (private),avg_hourly_earnings_yoy,2028,3.1
+United States,Contributor Composite (private),current_acct_pct_gdp,2019,-2.1
+United States,Contributor Composite (private),current_acct_pct_gdp,2020,-2.8
+United States,Contributor Composite (private),current_acct_pct_gdp,2021,-3.7
+United States,Contributor Composite (private),current_acct_pct_gdp,2022,-3.8
+United States,Contributor Composite (private),current_acct_pct_gdp,2023,-3.3
+United States,Contributor Composite (private),current_acct_pct_gdp,2024,-4.1
+United States,Contributor Composite (private),current_acct_pct_gdp,2025,-3.8
+United States,Contributor Composite (private),current_acct_pct_gdp,2026,-3.2
+United States,Contributor Composite (private),current_acct_pct_gdp,2027,-3.4
+United States,Contributor Composite (private),current_acct_pct_gdp,2028,-3.3
+United States,Contributor Composite (private),budget_pct_gdp,2019,-4.7
+United States,Contributor Composite (private),budget_pct_gdp,2020,-15.2
+United States,Contributor Composite (private),budget_pct_gdp,2021,-10.4
+United States,Contributor Composite (private),budget_pct_gdp,2022,-5.3
+United States,Contributor Composite (private),budget_pct_gdp,2023,-6.3
+United States,Contributor Composite (private),budget_pct_gdp,2024,-6.7
+United States,Contributor Composite (private),budget_pct_gdp,2025,-5.3
+United States,Contributor Composite (private),budget_pct_gdp,2026,-6.2
+United States,Contributor Composite (private),budget_pct_gdp,2027,-6.4
+United States,Contributor Composite (private),budget_pct_gdp,2028,-6.4
+United States,Contributor Composite (private),govt_debt_pct_gdp,2019,78.9
+United States,Contributor Composite (private),govt_debt_pct_gdp,2020,98.5
+United States,Contributor Composite (private),govt_debt_pct_gdp,2021,96.7
+United States,Contributor Composite (private),govt_debt_pct_gdp,2022,94.9
+United States,Contributor Composite (private),govt_debt_pct_gdp,2023,95.8
+United States,Contributor Composite (private),govt_debt_pct_gdp,2024,97.4
+United States,Contributor Composite (private),govt_debt_pct_gdp,2025,99.5
+United States,Contributor Composite (private),govt_debt_pct_gdp,2026,100.9
+United States,Contributor Composite (private),govt_debt_pct_gdp,2027,103.3
+United States,Contributor Composite (private),govt_debt_pct_gdp,2028,105.0
+United States,Contributor Composite (private),policy_rate,2019,1.75
+United States,Contributor Composite (private),policy_rate,2020,0.25
+United States,Contributor Composite (private),policy_rate,2021,0.25
+United States,Contributor Composite (private),policy_rate,2022,4.5
+United States,Contributor Composite (private),policy_rate,2023,5.5
+United States,Contributor Composite (private),policy_rate,2024,4.5
+United States,Contributor Composite (private),policy_rate,2025,3.75
+United States,Contributor Composite (private),policy_rate,2026,4.25
+United States,Contributor Composite (private),policy_rate,2027,4.17
+United States,Contributor Composite (private),policy_rate,2028,3.7
+United States,Contributor Composite (private),rate_3m,2019,1.57
+United States,Contributor Composite (private),rate_3m,2020,0.07
+United States,Contributor Composite (private),rate_3m,2021,0.09
+United States,Contributor Composite (private),rate_3m,2022,4.59
+United States,Contributor Composite (private),rate_3m,2023,5.33
+United States,Contributor Composite (private),rate_3m,2024,4.31
+United States,Contributor Composite (private),rate_3m,2025,3.65
+United States,Contributor Composite (private),rate_3m,2026,4.16
+United States,Contributor Composite (private),rate_3m,2027,4.07
+United States,Contributor Composite (private),rate_3m,2028,3.7
+United States,Contributor Composite (private),note_2y,2019,1.57
+United States,Contributor Composite (private),note_2y,2020,0.12
+United States,Contributor Composite (private),note_2y,2021,0.73
+United States,Contributor Composite (private),note_2y,2022,4.43
+United States,Contributor Composite (private),note_2y,2023,4.25
+United States,Contributor Composite (private),note_2y,2024,4.24
+United States,Contributor Composite (private),note_2y,2025,3.48
+United States,Contributor Composite (private),note_2y,2026,4.67
+United States,Contributor Composite (private),note_2y,2027,4.34
+United States,Contributor Composite (private),note_2y,2028,3.97
+United States,Contributor Composite (private),note_10y,2019,1.92
+United States,Contributor Composite (private),note_10y,2020,0.92
+United States,Contributor Composite (private),note_10y,2021,1.51
+United States,Contributor Composite (private),note_10y,2022,3.88
+United States,Contributor Composite (private),note_10y,2023,3.88
+United States,Contributor Composite (private),note_10y,2024,4.57
+United States,Contributor Composite (private),note_10y,2025,4.17
+United States,Contributor Composite (private),note_10y,2026,5.06
+United States,Contributor Composite (private),note_10y,2027,4.81
+United States,Contributor Composite (private),note_10y,2028,4.54
+United States,Contributor Composite (private),eurusd,2019,1.12
+United States,Contributor Composite (private),eurusd,2020,1.22
+United States,Contributor Composite (private),eurusd,2021,1.14
+United States,Contributor Composite (private),eurusd,2022,1.07
+United States,Contributor Composite (private),eurusd,2023,1.1
+United States,Contributor Composite (private),eurusd,2024,1.04
+United States,Contributor Composite (private),eurusd,2025,1.17
+United States,Contributor Composite (private),eurusd,2026,1.13
+United States,Contributor Composite (private),eurusd,2027,1.17
+United States,Contributor Composite (private),eurusd,2028,1.16
+United States,Contributor Composite (private),recession_prob_12m,current,20.0
+United States,Federal Reserve,real_gdp_yoy,2026,2.3
+United States,Federal Reserve,real_gdp_yoy,2027,2.4
+United States,Federal Reserve,real_gdp_yoy,2028,2.2
+United States,Federal Reserve,pce_yoy,2026,3.7
+United States,Federal Reserve,pce_yoy,2027,2.3
+United States,Federal Reserve,pce_yoy,2028,2.1
+United States,Federal Reserve,core_pce_yoy,2026,3.4
+United States,Federal Reserve,core_pce_yoy,2027,2.5
+United States,Federal Reserve,core_pce_yoy,2028,2.2
+United States,Federal Reserve,unemployment_rate,2026,4.1
+United States,Federal Reserve,unemployment_rate,2027,4.1
+United States,Federal Reserve,unemployment_rate,2028,4.1
+United States,European Commission,real_gdp_yoy,2026,2.2
+United States,European Commission,real_gdp_yoy,2027,2.1
+United States,European Commission,cpi_yoy,2026,3.5
+United States,European Commission,cpi_yoy,2027,2.1
+United States,European Commission,unemployment_rate,2026,4.5
+United States,European Commission,unemployment_rate,2027,4.4
+United States,European Commission,current_acct_pct_gdp,2026,-3.7
+United States,European Commission,current_acct_pct_gdp,2027,-3.7
+United States,European Commission,budget_pct_gdp,2026,-8.0
+United States,European Commission,budget_pct_gdp,2027,-7.9
+United States,OECD,real_gdp_yoy,2026,2.2
+United States,OECD,real_gdp_yoy,2027,2.1
+United States,OECD,consumer_spending_yoy,2026,1.8
+United States,OECD,consumer_spending_yoy,2027,1.8
+United States,OECD,govt_spending_yoy,2026,0.4
+United States,OECD,govt_spending_yoy,2027,0.6
+United States,OECD,private_investment_yoy,2026,2.7
+United States,OECD,private_investment_yoy,2027,2.6
+United States,OECD,exports_yoy,2026,4.9
+United States,OECD,exports_yoy,2027,2.8
+United States,OECD,imports_yoy,2026,2.6
+United States,OECD,imports_yoy,2027,2.7
+United States,OECD,cpi_yoy,2026,3.6
+United States,OECD,cpi_yoy,2027,2.6
+United States,OECD,pce_yoy,2026,3.7
+United States,OECD,pce_yoy,2027,2.1
+United States,OECD,core_pce_yoy,2026,3.3
+United States,OECD,core_pce_yoy,2027,2.4
+United States,OECD,unemployment_rate,2026,4.4
+United States,OECD,unemployment_rate,2027,4.3
+United States,OECD,current_acct_pct_gdp,2026,-3.1
+United States,OECD,current_acct_pct_gdp,2027,-3.1
+United States,OECD,budget_pct_gdp,2026,-8.0
+United States,OECD,budget_pct_gdp,2027,-7.7
+United States,IMF,real_gdp_yoy,2026,2.3
+United States,IMF,real_gdp_yoy,2027,2.3
+United States,IMF,real_gdp_yoy,2028,2.1
+United States,IMF,cpi_yoy,2026,3.6
+United States,IMF,cpi_yoy,2027,2.8
+United States,IMF,cpi_yoy,2028,2.2
+United States,IMF,unemployment_rate,2026,4.2
+United States,IMF,unemployment_rate,2027,4.0
+United States,IMF,unemployment_rate,2028,4.1
+United States,IMF,current_acct_pct_gdp,2026,-3.9
+United States,IMF,current_acct_pct_gdp,2027,-3.8
+United States,IMF,current_acct_pct_gdp,2028,-3.6
+United States,World Bank,real_gdp_yoy,2026,2.2
+United States,World Bank,real_gdp_yoy,2027,2.1
+United States,World Bank,real_gdp_yoy,2028,2.0
+Euro area,Contributor Composite (private),real_gdp_yoy,2019,1.6
+Euro area,Contributor Composite (private),real_gdp_yoy,2020,-6.0
+Euro area,Contributor Composite (private),real_gdp_yoy,2021,6.3
+Euro area,Contributor Composite (private),real_gdp_yoy,2022,3.6
+Euro area,Contributor Composite (private),real_gdp_yoy,2023,0.4
+Euro area,Contributor Composite (private),real_gdp_yoy,2024,1.3
+Euro area,Contributor Composite (private),real_gdp_yoy,2025,1.2
+Euro area,Contributor Composite (private),real_gdp_yoy,2026,1.0
+Euro area,Contributor Composite (private),real_gdp_yoy,2027,1.3
+Euro area,Contributor Composite (private),real_gdp_yoy,2028,1.3
+Euro area,Contributor Composite (private),household_cons_yoy,2019,1.4
+Euro area,Contributor Composite (private),household_cons_yoy,2020,-7.7
+Euro area,Contributor Composite (private),household_cons_yoy,2021,4.6
+Euro area,Contributor Composite (private),household_cons_yoy,2022,5.3
+Euro area,Contributor Composite (private),household_cons_yoy,2023,0.7
+Euro area,Contributor Composite (private),household_cons_yoy,2024,1.6
+Euro area,Contributor Composite (private),household_cons_yoy,2025,1.3
+Euro area,Contributor Composite (private),household_cons_yoy,2026,1.1
+Euro area,Contributor Composite (private),household_cons_yoy,2027,1.1
+Euro area,Contributor Composite (private),household_cons_yoy,2028,1.2
+Euro area,Contributor Composite (private),govt_cons_yoy,2019,1.9
+Euro area,Contributor Composite (private),govt_cons_yoy,2020,1.2
+Euro area,Contributor Composite (private),govt_cons_yoy,2021,4.3
+Euro area,Contributor Composite (private),govt_cons_yoy,2022,1.1
+Euro area,Contributor Composite (private),govt_cons_yoy,2023,1.1
+Euro area,Contributor Composite (private),govt_cons_yoy,2024,2.7
+Euro area,Contributor Composite (private),govt_cons_yoy,2025,1.5
+Euro area,Contributor Composite (private),govt_cons_yoy,2026,1.8
+Euro area,Contributor Composite (private),govt_cons_yoy,2027,1.2
+Euro area,Contributor Composite (private),govt_cons_yoy,2028,1.1
+Euro area,Contributor Composite (private),gross_fixed_inv_yoy,2019,7.1
+Euro area,Contributor Composite (private),gross_fixed_inv_yoy,2020,-5.6
+Euro area,Contributor Composite (private),gross_fixed_inv_yoy,2021,3.7
+Euro area,Contributor Composite (private),gross_fixed_inv_yoy,2022,2.4
+Euro area,Contributor Composite (private),gross_fixed_inv_yoy,2023,2.5
+Euro area,Contributor Composite (private),gross_fixed_inv_yoy,2024,-1.7
+Euro area,Contributor Composite (private),gross_fixed_inv_yoy,2025,2.7
+Euro area,Contributor Composite (private),gross_fixed_inv_yoy,2026,0.9
+Euro area,Contributor Composite (private),gross_fixed_inv_yoy,2027,1.7
+Euro area,Contributor Composite (private),gross_fixed_inv_yoy,2028,2.1
+Euro area,Contributor Composite (private),exports_yoy,2019,3.2
+Euro area,Contributor Composite (private),exports_yoy,2020,-8.6
+Euro area,Contributor Composite (private),exports_yoy,2021,11.4
+Euro area,Contributor Composite (private),exports_yoy,2022,7.3
+Euro area,Contributor Composite (private),exports_yoy,2023,-1.1
+Euro area,Contributor Composite (private),exports_yoy,2024,1.3
+Euro area,Contributor Composite (private),exports_yoy,2025,1.7
+Euro area,Contributor Composite (private),exports_yoy,2026,2.5
+Euro area,Contributor Composite (private),exports_yoy,2027,2.7
+Euro area,Contributor Composite (private),exports_yoy,2028,2.2
+Euro area,Contributor Composite (private),imports_yoy,2019,4.9
+Euro area,Contributor Composite (private),imports_yoy,2020,-8.1
+Euro area,Contributor Composite (private),imports_yoy,2021,9.0
+Euro area,Contributor Composite (private),imports_yoy,2022,8.3
+Euro area,Contributor Composite (private),imports_yoy,2023,-1.9
+Euro area,Contributor Composite (private),imports_yoy,2024,0.7
+Euro area,Contributor Composite (private),imports_yoy,2025,3.4
+Euro area,Contributor Composite (private),imports_yoy,2026,2.8
+Euro area,Contributor Composite (private),imports_yoy,2027,2.6
+Euro area,Contributor Composite (private),imports_yoy,2028,2.4
+Euro area,Contributor Composite (private),industrial_prod_yoy,2019,-1.0
+Euro area,Contributor Composite (private),industrial_prod_yoy,2020,-7.8
+Euro area,Contributor Composite (private),industrial_prod_yoy,2021,10.0
+Euro area,Contributor Composite (private),industrial_prod_yoy,2022,1.8
+Euro area,Contributor Composite (private),industrial_prod_yoy,2023,-1.7
+Euro area,Contributor Composite (private),industrial_prod_yoy,2024,-2.9
+Euro area,Contributor Composite (private),industrial_prod_yoy,2025,1.6
+Euro area,Contributor Composite (private),industrial_prod_yoy,2026,-0.5
+Euro area,Contributor Composite (private),industrial_prod_yoy,2027,1.7
+Euro area,Contributor Composite (private),industrial_prod_yoy,2028,1.7
+Euro area,Contributor Composite (private),cpi_yoy,2019,1.2
+Euro area,Contributor Composite (private),cpi_yoy,2020,0.3
+Euro area,Contributor Composite (private),cpi_yoy,2021,2.6
+Euro area,Contributor Composite (private),cpi_yoy,2022,8.4
+Euro area,Contributor Composite (private),cpi_yoy,2023,5.5
+Euro area,Contributor Composite (private),cpi_yoy,2024,2.4
+Euro area,Contributor Composite (private),cpi_yoy,2025,2.1
+Euro area,Contributor Composite (private),cpi_yoy,2026,3.0
+Euro area,Contributor Composite (private),cpi_yoy,2027,2.6
+Euro area,Contributor Composite (private),cpi_yoy,2028,2.0
+Euro area,Contributor Composite (private),core_cpi_yoy,2019,1.1
+Euro area,Contributor Composite (private),core_cpi_yoy,2020,0.7
+Euro area,Contributor Composite (private),core_cpi_yoy,2021,1.5
+Euro area,Contributor Composite (private),core_cpi_yoy,2022,3.9
+Euro area,Contributor Composite (private),core_cpi_yoy,2023,5.0
+Euro area,Contributor Composite (private),core_cpi_yoy,2024,2.9
+Euro area,Contributor Composite (private),core_cpi_yoy,2025,2.4
+Euro area,Contributor Composite (private),core_cpi_yoy,2026,2.4
+Euro area,Contributor Composite (private),core_cpi_yoy,2027,2.5
+Euro area,Contributor Composite (private),core_cpi_yoy,2028,2.2
+Euro area,Contributor Composite (private),unemployment_rate,2019,7.6
+Euro area,Contributor Composite (private),unemployment_rate,2020,8.0
+Euro area,Contributor Composite (private),unemployment_rate,2021,7.8
+Euro area,Contributor Composite (private),unemployment_rate,2022,6.8
+Euro area,Contributor Composite (private),unemployment_rate,2023,6.6
+Euro area,Contributor Composite (private),unemployment_rate,2024,6.4
+Euro area,Contributor Composite (private),unemployment_rate,2025,6.3
+Euro area,Contributor Composite (private),unemployment_rate,2026,6.4
+Euro area,Contributor Composite (private),unemployment_rate,2027,6.2
+Euro area,Contributor Composite (private),unemployment_rate,2028,6.1
+Euro area,Contributor Composite (private),current_acct_pct_gdp,2019,2.4
+Euro area,Contributor Composite (private),current_acct_pct_gdp,2020,1.7
+Euro area,Contributor Composite (private),current_acct_pct_gdp,2021,2.7
+Euro area,Contributor Composite (private),current_acct_pct_gdp,2022,0.0
+Euro area,Contributor Composite (private),current_acct_pct_gdp,2023,1.7
+Euro area,Contributor Composite (private),current_acct_pct_gdp,2024,2.5
+Euro area,Contributor Composite (private),current_acct_pct_gdp,2025,1.7
+Euro area,Contributor Composite (private),current_acct_pct_gdp,2026,1.5
+Euro area,Contributor Composite (private),current_acct_pct_gdp,2027,1.6
+Euro area,Contributor Composite (private),current_acct_pct_gdp,2028,1.7
+Euro area,Contributor Composite (private),budget_pct_gdp,2019,-0.5
+Euro area,Contributor Composite (private),budget_pct_gdp,2020,-7.0
+Euro area,Contributor Composite (private),budget_pct_gdp,2021,-5.1
+Euro area,Contributor Composite (private),budget_pct_gdp,2022,-3.4
+Euro area,Contributor Composite (private),budget_pct_gdp,2023,-3.4
+Euro area,Contributor Composite (private),budget_pct_gdp,2024,-3.0
+Euro area,Contributor Composite (private),budget_pct_gdp,2025,-3.0
+Euro area,Contributor Composite (private),budget_pct_gdp,2026,-3.5
+Euro area,Contributor Composite (private),budget_pct_gdp,2027,-3.5
+Euro area,Contributor Composite (private),budget_pct_gdp,2028,-3.4
+Euro area,Contributor Composite (private),policy_rate,2019,-0.5
+Euro area,Contributor Composite (private),policy_rate,2020,-0.5
+Euro area,Contributor Composite (private),policy_rate,2021,-0.5
+Euro area,Contributor Composite (private),policy_rate,2022,2.0
+Euro area,Contributor Composite (private),policy_rate,2023,4.0
+Euro area,Contributor Composite (private),policy_rate,2024,3.0
+Euro area,Contributor Composite (private),policy_rate,2025,2.0
+Euro area,Contributor Composite (private),policy_rate,2026,2.74
+Euro area,Contributor Composite (private),policy_rate,2027,2.67
+Euro area,Contributor Composite (private),policy_rate,2028,2.34
+Euro area,Contributor Composite (private),rate_3m,2019,-0.38
+Euro area,Contributor Composite (private),rate_3m,2020,-0.55
+Euro area,Contributor Composite (private),rate_3m,2021,-0.57
+Euro area,Contributor Composite (private),rate_3m,2022,2.13
+Euro area,Contributor Composite (private),rate_3m,2023,3.91
+Euro area,Contributor Composite (private),rate_3m,2024,2.71
+Euro area,Contributor Composite (private),rate_3m,2025,2.03
+Euro area,Contributor Composite (private),rate_3m,2026,2.81
+Euro area,Contributor Composite (private),rate_3m,2027,2.72
+Euro area,Contributor Composite (private),rate_3m,2028,2.41
+Euro area,Contributor Composite (private),note_2y,2019,-0.61
+Euro area,Contributor Composite (private),note_2y,2020,-0.72
+Euro area,Contributor Composite (private),note_2y,2021,-0.64
+Euro area,Contributor Composite (private),note_2y,2022,2.74
+Euro area,Contributor Composite (private),note_2y,2023,2.39
+Euro area,Contributor Composite (private),note_2y,2024,2.08
+Euro area,Contributor Composite (private),note_2y,2025,2.12
+Euro area,Contributor Composite (private),note_2y,2026,3.13
+Euro area,Contributor Composite (private),note_2y,2027,2.63
+Euro area,Contributor Composite (private),note_2y,2028,2.46
+Euro area,Contributor Composite (private),note_10y,2019,-0.19
+Euro area,Contributor Composite (private),note_10y,2020,-0.57
+Euro area,Contributor Composite (private),note_10y,2021,-0.18
+Euro area,Contributor Composite (private),note_10y,2022,2.56
+Euro area,Contributor Composite (private),note_10y,2023,2.02
+Euro area,Contributor Composite (private),note_10y,2024,2.36
+Euro area,Contributor Composite (private),note_10y,2025,2.85
+Euro area,Contributor Composite (private),note_10y,2026,3.43
+Euro area,Contributor Composite (private),note_10y,2027,3.12
+Euro area,Contributor Composite (private),note_10y,2028,3.02
+Euro area,Contributor Composite (private),eurusd,2019,1.12
+Euro area,Contributor Composite (private),eurusd,2020,1.22
+Euro area,Contributor Composite (private),eurusd,2021,1.14
+Euro area,Contributor Composite (private),eurusd,2022,1.07
+Euro area,Contributor Composite (private),eurusd,2023,1.1
+Euro area,Contributor Composite (private),eurusd,2024,1.04
+Euro area,Contributor Composite (private),eurusd,2025,1.17
+Euro area,Contributor Composite (private),eurusd,2026,1.13
+Euro area,Contributor Composite (private),eurusd,2027,1.17
+Euro area,Contributor Composite (private),eurusd,2028,1.16
+Euro area,Contributor Composite (private),recession_prob_12m,current,20.0
+Euro area,European Central Bank,real_gdp_yoy,2026,0.9
+Euro area,European Central Bank,real_gdp_yoy,2027,1.4
+Euro area,European Central Bank,real_gdp_yoy,2028,1.5
+Euro area,European Central Bank,household_cons_yoy,2026,1.0
+Euro area,European Central Bank,household_cons_yoy,2027,1.0
+Euro area,European Central Bank,household_cons_yoy,2028,1.3
+Euro area,European Central Bank,govt_cons_yoy,2026,1.9
+Euro area,European Central Bank,govt_cons_yoy,2027,1.1
+Euro area,European Central Bank,govt_cons_yoy,2028,1.3
+Euro area,European Central Bank,gross_fixed_inv_yoy,2026,1.8
+Euro area,European Central Bank,gross_fixed_inv_yoy,2027,2.0
+Euro area,European Central Bank,gross_fixed_inv_yoy,2028,2.0
+Euro area,European Central Bank,exports_yoy,2026,2.1
+Euro area,European Central Bank,exports_yoy,2027,3.2
+Euro area,European Central Bank,exports_yoy,2028,2.9
+Euro area,European Central Bank,imports_yoy,2026,2.6
+Euro area,European Central Bank,imports_yoy,2027,3.0
+Euro area,European Central Bank,imports_yoy,2028,2.9
+Euro area,European Central Bank,cpi_yoy,2026,3.0
+Euro area,European Central Bank,cpi_yoy,2027,2.5
+Euro area,European Central Bank,cpi_yoy,2028,2.1
+Euro area,European Central Bank,unemployment_rate,2026,6.2
+Euro area,European Central Bank,unemployment_rate,2027,6.1
+Euro area,European Central Bank,unemployment_rate,2028,5.9
+Euro area,European Central Bank,current_acct_pct_gdp,2026,1.5
+Euro area,European Central Bank,current_acct_pct_gdp,2027,1.5
+Euro area,European Central Bank,current_acct_pct_gdp,2028,1.7
+Euro area,European Central Bank,budget_pct_gdp,2026,-3.6
+Euro area,European Central Bank,budget_pct_gdp,2027,-3.7
+Euro area,European Central Bank,budget_pct_gdp,2028,-3.6
+Euro area,European Commission,real_gdp_yoy,2026,0.9
+Euro area,European Commission,real_gdp_yoy,2027,1.2
+Euro area,European Commission,cpi_yoy,2026,3.0
+Euro area,European Commission,cpi_yoy,2027,2.3
+Euro area,European Commission,unemployment_rate,2026,6.4
+Euro area,European Commission,unemployment_rate,2027,6.4
+Euro area,European Commission,current_acct_pct_gdp,2026,1.7
+Euro area,European Commission,current_acct_pct_gdp,2027,1.7
+Euro area,European Commission,budget_pct_gdp,2026,-3.3
+Euro area,European Commission,budget_pct_gdp,2027,-3.5
+Euro area,OECD,real_gdp_yoy,2026,1.0
+Euro area,OECD,real_gdp_yoy,2027,1.0
+Euro area,OECD,household_cons_yoy,2026,0.8
+Euro area,OECD,household_cons_yoy,2027,1.0
+Euro area,OECD,govt_cons_yoy,2026,1.7
+Euro area,OECD,govt_cons_yoy,2027,1.0
+Euro area,OECD,gross_fixed_inv_yoy,2026,1.3
+Euro area,OECD,gross_fixed_inv_yoy,2027,1.7
+Euro area,OECD,cpi_yoy,2026,3.0
+Euro area,OECD,cpi_yoy,2027,2.9
+Euro area,OECD,unemployment_rate,2026,6.4
+Euro area,OECD,unemployment_rate,2027,6.3
+Euro area,OECD,current_acct_pct_gdp,2026,1.9
+Euro area,OECD,current_acct_pct_gdp,2027,2.2
+Euro area,OECD,budget_pct_gdp,2026,-3.2
+Euro area,OECD,budget_pct_gdp,2027,-3.3
+Euro area,IMF,real_gdp_yoy,2026,1.1
+Euro area,IMF,real_gdp_yoy,2027,1.2
+Euro area,IMF,real_gdp_yoy,2028,1.4
+Euro area,IMF,cpi_yoy,2026,3.1
+Euro area,IMF,cpi_yoy,2027,2.8
+Euro area,IMF,cpi_yoy,2028,2.1
+Euro area,IMF,unemployment_rate,2026,6.3
+Euro area,IMF,unemployment_rate,2027,6.3
+Euro area,IMF,unemployment_rate,2028,6.0
+Euro area,IMF,current_acct_pct_gdp,2026,1.2
+Euro area,IMF,current_acct_pct_gdp,2027,1.3
+Euro area,IMF,current_acct_pct_gdp,2028,1.7
+Euro area,World Bank,real_gdp_yoy,2026,0.8
+Euro area,World Bank,real_gdp_yoy,2027,1.3
+Euro area,World Bank,real_gdp_yoy,2028,1.3
+China,Contributor Composite (private),real_gdp_yoy,2019,6.0
+China,Contributor Composite (private),real_gdp_yoy,2020,2.2
+China,Contributor Composite (private),real_gdp_yoy,2021,8.4
+China,Contributor Composite (private),real_gdp_yoy,2022,3.1
+China,Contributor Composite (private),real_gdp_yoy,2023,5.4
+China,Contributor Composite (private),real_gdp_yoy,2024,5.0
+China,Contributor Composite (private),real_gdp_yoy,2025,5.0
+China,Contributor Composite (private),real_gdp_yoy,2026,4.6
+China,Contributor Composite (private),real_gdp_yoy,2027,4.4
+China,Contributor Composite (private),real_gdp_yoy,2028,4.4
+China,Contributor Composite (private),fixed_asset_inv_yoy,2025,-1.4
+China,Contributor Composite (private),fixed_asset_inv_yoy,2026,-4.0
+China,Contributor Composite (private),fixed_asset_inv_yoy,2027,3.0
+China,Contributor Composite (private),fixed_asset_inv_yoy,2028,2.8
+China,Contributor Composite (private),industrial_prod_yoy,2019,5.8
+China,Contributor Composite (private),industrial_prod_yoy,2020,5.1
+China,Contributor Composite (private),industrial_prod_yoy,2021,6.7
+China,Contributor Composite (private),industrial_prod_yoy,2022,3.0
+China,Contributor Composite (private),industrial_prod_yoy,2023,4.8
+China,Contributor Composite (private),industrial_prod_yoy,2024,5.4
+China,Contributor Composite (private),industrial_prod_yoy,2025,5.9
+China,Contributor Composite (private),industrial_prod_yoy,2026,5.1
+China,Contributor Composite (private),industrial_prod_yoy,2027,4.7
+China,Contributor Composite (private),industrial_prod_yoy,2028,4.5
+China,Contributor Composite (private),retail_sales_yoy,2019,8.0
+China,Contributor Composite (private),retail_sales_yoy,2020,-1.1
+China,Contributor Composite (private),retail_sales_yoy,2021,10.2
+China,Contributor Composite (private),retail_sales_yoy,2022,-1.6
+China,Contributor Composite (private),retail_sales_yoy,2023,8.3
+China,Contributor Composite (private),retail_sales_yoy,2024,3.1
+China,Contributor Composite (private),retail_sales_yoy,2025,3.7
+China,Contributor Composite (private),retail_sales_yoy,2026,1.3
+China,Contributor Composite (private),retail_sales_yoy,2027,3.1
+China,Contributor Composite (private),retail_sales_yoy,2028,3.5
+China,Contributor Composite (private),cpi_yoy,2019,2.9
+China,Contributor Composite (private),cpi_yoy,2020,2.5
+China,Contributor Composite (private),cpi_yoy,2021,0.9
+China,Contributor Composite (private),cpi_yoy,2022,2.0
+China,Contributor Composite (private),cpi_yoy,2023,0.2
+China,Contributor Composite (private),cpi_yoy,2024,0.2
+China,Contributor Composite (private),cpi_yoy,2025,0.1
+China,Contributor Composite (private),cpi_yoy,2026,1.0
+China,Contributor Composite (private),cpi_yoy,2027,1.1
+China,Contributor Composite (private),cpi_yoy,2028,1.2
+China,Contributor Composite (private),ppi_yoy,2019,-0.3
+China,Contributor Composite (private),ppi_yoy,2020,-1.8
+China,Contributor Composite (private),ppi_yoy,2021,8.1
+China,Contributor Composite (private),ppi_yoy,2022,4.2
+China,Contributor Composite (private),ppi_yoy,2023,-3.0
+China,Contributor Composite (private),ppi_yoy,2024,-2.2
+China,Contributor Composite (private),ppi_yoy,2025,-2.6
+China,Contributor Composite (private),ppi_yoy,2026,2.5
+China,Contributor Composite (private),ppi_yoy,2027,1.2
+China,Contributor Composite (private),ppi_yoy,2028,0.5
+China,Contributor Composite (private),unemployment_rate,2019,5.2
+China,Contributor Composite (private),unemployment_rate,2020,5.6
+China,Contributor Composite (private),unemployment_rate,2021,5.1
+China,Contributor Composite (private),unemployment_rate,2022,5.6
+China,Contributor Composite (private),unemployment_rate,2023,5.2
+China,Contributor Composite (private),unemployment_rate,2024,5.1
+China,Contributor Composite (private),unemployment_rate,2025,5.2
+China,Contributor Composite (private),unemployment_rate,2026,5.2
+China,Contributor Composite (private),unemployment_rate,2027,5.1
+China,Contributor Composite (private),unemployment_rate,2028,5.0
+China,Contributor Composite (private),current_acct_pct_gdp,2019,0.7
+China,Contributor Composite (private),current_acct_pct_gdp,2020,1.7
+China,Contributor Composite (private),current_acct_pct_gdp,2021,1.9
+China,Contributor Composite (private),current_acct_pct_gdp,2022,2.4
+China,Contributor Composite (private),current_acct_pct_gdp,2023,1.4
+China,Contributor Composite (private),current_acct_pct_gdp,2024,2.5
+China,Contributor Composite (private),current_acct_pct_gdp,2025,3.8
+China,Contributor Composite (private),current_acct_pct_gdp,2026,3.7
+China,Contributor Composite (private),current_acct_pct_gdp,2027,3.3
+China,Contributor Composite (private),current_acct_pct_gdp,2028,3.3
+China,Contributor Composite (private),exports_yoy,2019,0.4
+China,Contributor Composite (private),exports_yoy,2020,2.0
+China,Contributor Composite (private),exports_yoy,2021,37.0
+China,Contributor Composite (private),exports_yoy,2022,7.8
+China,Contributor Composite (private),exports_yoy,2023,-4.2
+China,Contributor Composite (private),exports_yoy,2024,5.9
+China,Contributor Composite (private),exports_yoy,2025,5.4
+China,Contributor Composite (private),exports_yoy,2026,18.8
+China,Contributor Composite (private),exports_yoy,2027,7.8
+China,Contributor Composite (private),exports_yoy,2028,3.5
+China,Contributor Composite (private),imports_yoy,2019,-2.5
+China,Contributor Composite (private),imports_yoy,2020,-1.0
+China,Contributor Composite (private),imports_yoy,2021,30.8
+China,Contributor Composite (private),imports_yoy,2022,1.7
+China,Contributor Composite (private),imports_yoy,2023,-5.3
+China,Contributor Composite (private),imports_yoy,2024,1.3
+China,Contributor Composite (private),imports_yoy,2025,0.3
+China,Contributor Composite (private),imports_yoy,2026,24.6
+China,Contributor Composite (private),imports_yoy,2027,7.8
+China,Contributor Composite (private),imports_yoy,2028,3.6
+China,Contributor Composite (private),budget_pct_gdp,2019,-4.9
+China,Contributor Composite (private),budget_pct_gdp,2020,-6.2
+China,Contributor Composite (private),budget_pct_gdp,2021,-3.8
+China,Contributor Composite (private),budget_pct_gdp,2022,-4.6
+China,Contributor Composite (private),budget_pct_gdp,2023,-4.5
+China,Contributor Composite (private),budget_pct_gdp,2024,-4.8
+China,Contributor Composite (private),budget_pct_gdp,2025,-5.1
+China,Contributor Composite (private),budget_pct_gdp,2026,-5.4
+China,Contributor Composite (private),budget_pct_gdp,2027,-5.5
+China,Contributor Composite (private),budget_pct_gdp,2028,-5.8
+China,Contributor Composite (private),m2_yoy,2025,8.0
+China,Contributor Composite (private),m2_yoy,2026,7.8
+China,Contributor Composite (private),m2_yoy,2027,7.6
+China,Contributor Composite (private),m2_yoy,2028,6.6
+China,Contributor Composite (private),best_lending_rate_1y,2019,4.15
+China,Contributor Composite (private),best_lending_rate_1y,2020,3.85
+China,Contributor Composite (private),best_lending_rate_1y,2021,3.8
+China,Contributor Composite (private),best_lending_rate_1y,2022,3.65
+China,Contributor Composite (private),best_lending_rate_1y,2023,3.45
+China,Contributor Composite (private),best_lending_rate_1y,2024,3.1
+China,Contributor Composite (private),best_lending_rate_1y,2025,3.0
+China,Contributor Composite (private),best_lending_rate_1y,2026,2.96
+China,Contributor Composite (private),best_lending_rate_1y,2027,2.9
+China,Contributor Composite (private),best_lending_rate_1y,2028,2.83
+China,Contributor Composite (private),rate_3m,2019,3.02
+China,Contributor Composite (private),rate_3m,2020,2.76
+China,Contributor Composite (private),rate_3m,2021,2.5
+China,Contributor Composite (private),rate_3m,2022,2.42
+China,Contributor Composite (private),rate_3m,2023,2.53
+China,Contributor Composite (private),rate_3m,2024,1.69
+China,Contributor Composite (private),rate_3m,2025,1.6
+China,Contributor Composite (private),rate_3m,2026,1.41
+China,Contributor Composite (private),rate_3m,2027,1.31
+China,Contributor Composite (private),rate_3m,2028,1.28
+China,Contributor Composite (private),note_2y,2019,2.63
+China,Contributor Composite (private),note_2y,2020,2.71
+China,Contributor Composite (private),note_2y,2021,2.36
+China,Contributor Composite (private),note_2y,2022,2.34
+China,Contributor Composite (private),note_2y,2023,2.2
+China,Contributor Composite (private),note_2y,2024,1.1
+China,Contributor Composite (private),note_2y,2025,1.37
+China,Contributor Composite (private),note_2y,2026,1.29
+China,Contributor Composite (private),note_2y,2027,1.21
+China,Contributor Composite (private),note_2y,2028,1.08
+China,Contributor Composite (private),note_10y,2019,3.14
+China,Contributor Composite (private),note_10y,2020,3.15
+China,Contributor Composite (private),note_10y,2021,2.78
+China,Contributor Composite (private),note_10y,2022,2.84
+China,Contributor Composite (private),note_10y,2023,2.56
+China,Contributor Composite (private),note_10y,2024,1.68
+China,Contributor Composite (private),note_10y,2025,1.85
+China,Contributor Composite (private),note_10y,2026,1.75
+China,Contributor Composite (private),note_10y,2027,1.73
+China,Contributor Composite (private),note_10y,2028,1.72
+China,Contributor Composite (private),usdcny,2019,6.96
+China,Contributor Composite (private),usdcny,2020,6.53
+China,Contributor Composite (private),usdcny,2021,6.36
+China,Contributor Composite (private),usdcny,2022,6.9
+China,Contributor Composite (private),usdcny,2023,7.1
+China,Contributor Composite (private),usdcny,2024,7.3
+China,Contributor Composite (private),usdcny,2025,6.99
+China,Contributor Composite (private),usdcny,2026,6.68
+China,Contributor Composite (private),usdcny,2027,6.51
+China,Contributor Composite (private),usdcny,2028,6.55
+China,Contributor Composite (private),recession_prob_12m,current,15.0
+China,OECD,real_gdp_yoy,2026,4.5
+China,OECD,real_gdp_yoy,2027,4.2
+China,OECD,cpi_yoy,2026,1.4
+China,OECD,cpi_yoy,2027,1.9
+China,OECD,current_acct_pct_gdp,2026,3.8
+China,OECD,current_acct_pct_gdp,2027,4.0
+China,OECD,budget_pct_gdp,2026,-7.9
+China,OECD,budget_pct_gdp,2027,-7.9
+China,IMF,real_gdp_yoy,2026,4.5
+China,IMF,real_gdp_yoy,2027,4.0
+China,IMF,real_gdp_yoy,2028,4.0
+China,IMF,cpi_yoy,2026,1.0
+China,IMF,cpi_yoy,2027,1.4
+China,IMF,cpi_yoy,2028,1.8
+China,IMF,unemployment_rate,2026,5.1
+China,IMF,unemployment_rate,2027,5.1
+China,IMF,unemployment_rate,2028,5.1
+China,IMF,current_acct_pct_gdp,2026,4.0
+China,IMF,current_acct_pct_gdp,2027,3.9
+China,IMF,current_acct_pct_gdp,2028,3.0
+China,World Bank,real_gdp_yoy,2026,4.2
+China,World Bank,real_gdp_yoy,2027,4.3
+China,World Bank,real_gdp_yoy,2028,4.2

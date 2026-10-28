@@ -1,0 +1,9 @@
+realized_move,avg_ois_priced_3d_before_bp,note
+100bp,75.0,avg OIS priced 3 days before (bp); n=1
+75bp,70.25,n=1
+50bp,48.43,n=4
+25bp,18.76,n=4
+0bp,0.51,n=37
+-25bp,-21.73,n=7
+-50bp,-43.7,n=5
+current Oct 28 pricing,20.7,bp at time of BI writing; avg no-move pricing ex-2022 is ~2bp

@@ -1,0 +1,28 @@
+category,topic,statement,supporting_file
+finding,policy signal,Macklem said on Oct 17 it is increasingly difficult to look through energy prices; OIS odds of an Oct 28 hike are now 81 to 83%,01_boc_policy_expectations/boc_ois_implied_path_by_pricing_date.csv
+finding,economist calls,"Among 20 economists who updated after Oct 15, 14 call a hike; the 16 vs 16 headline split comes from 12 stale September calls (10 holds); all 4 top-ranked forecasters call a hike",01_boc_policy_expectations/boc_oct28_economist_calls.csv
+finding,neutral rate,BoC neutral range is 2.25 to 3.25%; economist median path reaches 2.75% by Q2 2027 while OIS prices ~4 hikes by Sep 2027,01_boc_policy_expectations/boc_economist_rate_survey_oct2026.csv
+finding,peers,"Markets price hikes from the BoE (97% Nov 5), Fed (81% by Dec 9) and ECB (85% by Dec 17); the BoC path is priced steeper than the Fed or ECB",01_boc_policy_expectations/peer_central_banks_ois_implied_paths_2026-10-27.csv
+finding,market expectations,"10Y breakeven 2.33% in Sep 2026, highest since at least 2015; 5y5y 2.37%",02_inflation_expectations/canada_10y_breakeven_monthly_2015-2026.csv
+finding,economist expectations,12-month-ahead consensus CPI expectation rose from 2.09% (Feb 2026) to 2.35% (Sep 2026); the 2027 forecast was flat at 2.0% through June then rose to 2.30% by Oct,02_inflation_expectations/consensus_cpi_12m_ahead_monthly.csv
+finding,2021 precedent,"Expectations rose from 1.8% to 3.1% through 2021 while the BoC looked through, peaking at 4.68% in 2022Q3",02_inflation_expectations/consensus_cpi_12m_ahead_quarterly.csv
+finding,individual banks,All six banks expect CPI above 2% in 2027 (2.1 to 2.6%); TD forecasts 2.5% CPI but no hikes through 2028; end-2027 rate calls range 2.25 to 3.25%,04_canada_forecasts/individual_bank_forecasts_2026-10-26.csv
+finding,oil,Brent futures stay above $90 until Oct 2027 and average ~$94 over 8 quarters; analysts are $10 to 16 below futures; gasoline forecasts barely fall through mid-2027,06_oil_and_energy/brent_futures_curve_2026-10-26.csv
+finding,terms of trade,"WCS discount widened from about -$14.5 (Jul) to -$20.7 (Oct monthly avg), widest since before TMX; Brent-WTI spread ~$14 vs a normal $3 to 5",06_oil_and_energy/wcs_minus_wti_monthly_avg_2025-10_to_2026-10.csv
+finding,global,"Consensus 2026 CPI: US 3.4%, euro area 3.0%, China 1.0%; US and euro area expected to keep tightening",05_global_forecasts/us_euroarea_china_forecasts_2026-10-26.csv
+counterargument,core inflation,CPI-trim 1.8% and median 1.9% in Sep; transportation contributed 1.43pp of the 3.1% headline,03_inflation_and_labour_actuals/cpi_contributions_by_component_sep2026.csv
+counterargument,wait and see,"C.D. Howe shadow council voted 6 to 1 to hold: wait for US midterms, Nov 5 budget, proposed 50% US auto tariff from Jan 2027",01_boc_policy_expectations/cdhowe_shadow_council_votes_2026-10-22.csv
+counterargument,recession risk,BMO puts 12-month recession odds at 55% vs 25% consensus,04_canada_forecasts/individual_bank_forecasts_2026-10-26.csv
+counterargument,contrarians,TD Securities holds; David Rosenberg says a hike would be playing with economic fire,08_calendar_and_news/boc_news_digest_2026-10-26.csv
+deck_correction,slide 16,Wage growth was 2.3% in September (deck says 2.4%),08_calendar_and_news/canada_release_calendar_2026-10-26_to_11-16.csv
+deck_correction,slide 18,Firms expecting inflation above 3% was 41% in Q3 (deck uses 44% from Q2),02_inflation_expectations/expectations_snapshot_2026-10-26.csv
+deck_correction,slide 9,Proposed 50% US tariff on Canadian autos from Jan 2027 is not in the deck,08_calendar_and_news/boc_news_digest_2026-10-26.csv
+deck_correction,slide 21,BSVAR 2027Q4 CPI of 2.7% vs economist median 1.9% and IMF/OECD 2.4 to 2.5%,04_canada_forecasts/bloomberg_economist_survey_oct_vs_sep_2026.csv
+deck_correction,slide 25,$90 Brent baseline is below the futures curve over the scenario window,06_oil_and_energy/brent_futures_curve_2026-10-26.csv
+caveat,method,All values transcribed from photos of Bloomberg screens (Excel download limit reached); series checked against Bloomberg summary stats where shown,
+caveat,OIS,WIRP figures are market prices including term premia; cite the pricing date,01_boc_policy_expectations/boc_ois_implied_path_by_pricing_date.csv
+caveat,breakevens,Canadian RRB market is thin; focus on changes rather than levels,02_inflation_expectations/canada_10y_breakeven_monthly_2015-2026.csv
+caveat,WCS,"Daily WCS series has one-day spikes (e.g. -28.25 on Oct 21, -14.00 on Oct 26); use monthly averages",06_oil_and_energy/wcs_minus_wti_daily_2025-10_to_2026-10.csv
+caveat,12m-ahead series,"Built by weighting current-year and next-year consensus by months remaining; an approximation, not a published series",02_inflation_expectations/consensus_cpi_12m_ahead_monthly.csv
+caveat,consensus,Contributor composites mix submission dates; some forecasts predate the latest oil move,
+caveat,free sources,"Use StatCan, BoC Valet and FRED for standard series (CPI, LFS, GDP, policy rate, V/U)",

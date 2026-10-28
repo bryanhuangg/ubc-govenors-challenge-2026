@@ -1,0 +1,33 @@
+economist,firm,oct28_rate_call,call_last_updated,bloomberg_accuracy_rank,call,updated_after_oct15
+Douglas Porter,Bank of Montreal,2.5,2026-10-19,1st,hike,True
+Sebastien Lavoie,Laurentian Bank Securities,2.5,2026-10-26,1st,hike,True
+Derek Holt,Scotiabank,2.5,2026-10-19,1st,hike,True
+,UBS AG,2.5,2026-09-29,1st,hike,False
+David H Sloan,4CAST/Continuum Economics,2.25,2026-09-25,,hold,False
+,Bank Julius Baer,2.25,2026-09-25,,hold,False
+,Bloomberg Economics,2.25,2026-10-22,,hold,True
+Carlos Capistran,BofA Securities,2.25,2026-10-26,,hold,True
+Avery Shenfeld,CIBC,2.5,2026-10-23,,hike,True
+Stephen Brown,Capital Economics,2.5,2026-10-22,,hike,True
+,Citigroup,2.25,2026-10-26,,hold,True
+Christian Lawrence,Rabobank,2.25,2026-09-25,,hold,False
+,Credit Agricole,2.25,2026-10-23,,hold,True
+Jean/Mendes,Desjardins Securities,2.5,2026-10-19,,hike,True
+,Fitch Ratings,2.25,2026-09-25,,hold,False
+Joseph Briggs,Goldman Sachs,2.5,2026-10-26,,hike,True
+Bennett Parrish,JP Morgan Chase,2.5,2026-10-23,,hike,True
+Ali Jaffery,KPMG,2.5,2026-10-21,,hike,True
+Poon Panichpibool,Krung Thai Bank,2.25,2026-09-25,,hold,False
+David Doyle,Macquarie Capital Markets Canada,2.5,2026-10-19,,hike,True
+Dominique Lapointe,Manulife Asset Management,2.5,2026-10-19,,hike,True
+Mark Hopkins,Moody's Analytics,2.25,2026-10-15,,hold,True
+,Morgan Stanley,2.25,2026-09-25,,hold,False
+,National Bank Financial,2.5,2026-10-20,,hike,True
+,Nomura Securities,2.5,2026-10-22,,hike,True
+,Oxford Economics,2.5,2026-09-25,,hike,False
+Tuan Nguyen,RSM US,2.25,2026-09-25,,hold,False
+,Royal Bank of Canada,2.5,2026-10-22,,hike,True
+Charles St-Arnaud,Servus Credit Union,2.25,2026-10-23,,hold,True
+Andrew Hencic,TD Economics,2.25,2026-09-25,,hold,False
+Andrew Kelvin,Toronto-Dominion Bank,2.25,2026-09-25,,hold,False
+Tom Porcelli,Wells Fargo Securities,2.25,2026-09-25,,hold,False
