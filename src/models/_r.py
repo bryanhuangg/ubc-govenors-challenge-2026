@@ -3,7 +3,7 @@
 Each R-backed model is one ``*_fit.R`` script next to its Python module. The
 script takes a panel CSV and an output directory, estimates, and writes
 ``forecast.csv`` (long: variable, horizon, mean, median, q05, q16, q84, q95)
-plus optionally ``irf.csv``. :func:`run_r_fit` handles the temp directory,
+plus optionally ``irf.csv``, ``draws.csv`` and ``stability.csv``. :func:`run_r_fit` handles the temp directory,
 the subprocess and reading the CSVs back, so each module only builds its
 argument list.
 """
@@ -44,6 +44,8 @@ class RFitResult:
     names: list[str]
     forecast: pd.DataFrame  # long: variable, horizon, mean, median, q05, q16, q84, q95
     irf: pd.DataFrame | None = None  # long: variable, shock, horizon, median[, q16, q84]
+    draws: pd.DataFrame | None = None  # draw, horizon, one column per endogenous variable (save_draws only)
+    stability: pd.DataFrame | None = None  # draw, max_modulus of the companion matrix (bsvars only)
 
     def forecast_path(self, variable: str, stat: str = "median") -> np.ndarray:
         f = self.forecast[self.forecast.variable == variable].sort_values("horizon")
@@ -54,6 +56,12 @@ class RFitResult:
         wide = self.forecast.pivot(index="horizon", columns="variable", values=stat)[self.names]
         wide.index = pd.date_range(index[-1], periods=len(wide) + 1, freq="QS")[1:]
         return wide
+
+    def draw_paths(self, variable: str) -> np.ndarray:
+        """Every simulated forecast path of ``variable``: rows = posterior draws, columns = horizon."""
+        if self.draws is None:
+            raise ValueError("fit was run without save_draws=True")
+        return self.draws.pivot(index="draw", columns="horizon", values=variable).to_numpy(dtype=float)
 
     def irf_to(self, shock: str) -> pd.DataFrame:
         """Responses of every variable to one shock: rows = horizon, columns = (stat, variable)."""
@@ -93,7 +101,11 @@ def run_r_fit(script: Path, data: pd.DataFrame, args: Sequence[object]) -> RFitR
         forecast = pd.read_csv(Path(tmp) / "forecast.csv")
         irf_path = Path(tmp) / "irf.csv"
         irf = pd.read_csv(irf_path) if irf_path.exists() else None
-    return RFitResult(list(data.columns), forecast, irf)
+        draws_path = Path(tmp) / "draws.csv"
+        draws = pd.read_csv(draws_path) if draws_path.exists() else None
+        stab_path = Path(tmp) / "stability.csv"
+        stability = pd.read_csv(stab_path) if stab_path.exists() else None
+    return RFitResult(list(data.columns), forecast, irf, draws, stability)
 
 
 def flags(data: pd.DataFrame, names: Sequence[str]) -> str:

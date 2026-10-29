@@ -12,6 +12,8 @@ for using it.
 src/helpers/          shared library: data fetchers (Valet, StatCan, FRED), policy targets,
                       panel.py (series registry -> quarterly panel the backtester takes),
                       okun.py (data and estimators for the Okun's law slack check)
+                      tariffs.py (tariff-scenario inputs), scenarios.py (conditional forecasts: impose a path, red-flag checks),
+                      triggers.py (trigger events: frequency in history and in posterior draws)
 src/models/           estimators, each a Python bridge + R script: bsvars (SBVAR), bvar (BVAR), svar (vars)
 tests/                everything we RUN to evaluate things. Not unit tests.
   backtesting/        model testing framework: candidates vs benchmarks
@@ -125,10 +127,14 @@ See `references/data_sources.md` for the inventory. The ones that bite:
 - FRED targets and candidates need `FRED_API_KEY`, read from the environment
   or from a gitignored `.env` at the repo root; without it they are skipped
   with a note, not an error. FRED's keyless CSV endpoint times out from some
-  networks; the API with a key works.
-- GSCPI (NY Fed) and Brent (EIA) have no API. `helpers/data.py` downloads
-  their Excel files once (needs `xlrd`, in the dev extras) and caches
-  `data/raw/gscpi.csv` and `data/raw/brent_monthly.csv`, which are committed.
+  networks; the API with a key works. It also hangs on a bare `Mozilla/5.0`
+  user agent, so do not send `_BROWSER` headers to FRED.
+- The US policy rate (`US_POLICY_RATE`, Fed funds target) is cached in
+  `data/raw/us_policy_rate.csv`, committed, so the panel needs no FRED key.
+- GSCPI (NY Fed), Brent (EIA) and TPU (Caldara et al.) have no API. `helpers/data.py`
+  downloads their Excel files once (needs `xlrd`, and `openpyxl` for TPU, both in the
+  dev extras) and caches `data/raw/gscpi.csv`, `data/raw/brent_monthly.csv` and
+  `data/raw/tpu_monthly.csv`, which are committed. Delete a cache file to refresh it.
 - `data/raw/boc_mpr_forecasts.csv` does not exist yet, so the MPR benchmark
   logs `DATA_UNAVAILABLE`. That is expected, not a bug.
 
@@ -139,7 +145,9 @@ The estimators run in R: `bsvars` (SBVAR), `BVAR` (reduced-form BVAR) and
 `src/models/`, with the subprocess plumbing shared in `models/_r.py`. You
 need R and `install.packages(c("bsvars", "BVAR", "vars"))`; Rscript is found
 from `RSCRIPT`, the PATH, or `C:/Program Files/R/R-*/bin`. Keep each R
-script to one job: estimate, forecast, write `forecast.csv` (and `irf.csv`);
+script to one job: estimate, forecast, write `forecast.csv` (and `irf.csv`;
+`bsvars_fit.R` also writes `stability.csv`, the largest companion-matrix
+eigenvalue modulus per draw, read into `RFitResult.stability`);
 everything else stays in Python so the backtester and notebooks do not change.
 `bsvars_fit.R` simulates forecasts itself instead of calling `bsvars::forecast()`,
 which in bsvars 4.0 freezes lags 2 to p at their last observed values (bsvars

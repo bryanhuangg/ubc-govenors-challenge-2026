@@ -25,6 +25,20 @@ gitignored, so scratch runs cost nothing and never show up in `git status`.
   and hike later, imposed on both models: paths, the policy shocks needed and the cost of waiting.
 - `okun/` — `notebooks/2026-10-11_okun_slack_check.ipynb`: the slack checks against the Bank's
   output gap (`slack_checks.csv`, the slide 15 data), the window and drifting-u* tables and figures.
+- `tariff_shock/` — `notebooks/2026-10-11_sbvar_tariff_scenarios.ipynb`: de-escalation, current
+  regime and escalation of US tariffs through TPU, the Bank's July 2025 scenario and the ETR in the
+  SBVAR, on both ETR measures: inputs, deviations, shocks needed, red-flag checks and scenario weights.
+- `triggers/` — `notebooks/2026-10-12_sbvar_triggers.ipynb`: historical frequency and SBVAR probability of
+  four triggers (expectations, oil, tariffs, growth), each trigger's effect and every combination.
+- `sbvar_respecified/` — `notebooks/2026-10-24_sbvar_respecified.ipynb`: three respecified SBVARs
+  (US policy rate, CAD after inflation, consensus expectations, policy rate first) against the final
+  model: backtest errors, RMSE and DM tests, inflation forecasts and the CPI response to a policy shock.
+- `sbvar_respecified_trim/` — `notebooks/2026-10-24_sbvar_respecified_trim.ipynb`: the three respecified
+  models with CPI-trim in place of CPI total: total and trim forecasts, and hold against a 25 bp hike, per model.
+- `final_model_q3/` — `notebooks/2026-10-28_sbvar_cpi_total_Q3.ipynb`: the final model and its CPI-trim
+  twin on data to 2026Q3: total and trim forecasts, cut/hold/hike today, hike today or wait, and GDP responses.
+- `final_model_q3_policyfirst/` — `notebooks/2026-10-28_sbvar_cpi_total_Q3_policyfirst.ipynb`: the same outputs with
+  the policy rate ordered first.
 - `eda/<slug>/` — one folder per screened variable, from `python -m eda` or
   `screen.save(...)`: `report.md` (verdict first), `summary.json` (every
   number), `figures/`.

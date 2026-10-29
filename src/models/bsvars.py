@@ -23,6 +23,14 @@ points:
   ``train_df``'s first column, the target. The median, because a handful of
   explosive draws on a short window can wreck the mean.
 
+``exogenous`` names columns that enter every equation as regressors but
+have no equation of their own (the X in SVAR-X; bsvars uses their current
+value only, no lags). The model cannot forecast them, so over the horizon
+they follow ``exo_path``: ``"hold"`` keeps each at its last value, and a
+DataFrame with ``horizon`` rows and one column per exogenous variable, in
+data units, is a scenario path. They have no structural shock, so no
+impulse responses: compare forecasts under different paths instead.
+
 Two knobs matter on short windows. ``standardize`` (default on) centres and
 scales each series inside the window before estimation and maps results
 back, because bsvars' prior precision is the same for every coefficient
@@ -42,6 +50,7 @@ plus R start-up.
 
 from __future__ import annotations
 
+import tempfile
 from pathlib import Path
 from typing import Sequence
 
@@ -68,15 +77,33 @@ def fit(
     shrink: float = 1.0,
     hyper_s_AA: float = 10.0,
     dummies: Sequence[str] = (),
+    exogenous: Sequence[str] = (),
+    exo_path: str | pd.DataFrame = "hold",
+    save_draws: bool = False,
 ) -> RFitResult:
     """Estimate with bsvars on ``data`` (columns in structural order) and
     return forecasts and, if ``irf_horizon > 0``, impulse responses, in data
     units. ``stationary`` names the columns whose own-lag prior mean should
-    be zero. See the module docstring for ``standardize`` and ``shrink``.
+    be zero; ``exogenous`` the columns with no equation of their own. See the
+    module docstring for ``standardize``, ``shrink`` and ``exo_path``.
+    ``save_draws`` keeps every simulated forecast path of the endogenous
+    variables in ``.draws`` (``.draw_paths(var)``), for probabilities.
     """
+    if set(stationary) & set(exogenous):
+        raise ValueError("stationary applies to endogenous columns only")
     args = [lags, draws, burn, horizon, irf_horizon, seed, flags(data, stationary),
-            1 if standardize else 0, f"{shrink:g}", f"{hyper_s_AA:g}", _dummy_rows(data, dummies, lags)]
-    return run_r_fit(R_SCRIPT, data, args)
+            1 if standardize else 0, f"{shrink:g}", f"{hyper_s_AA:g}", _dummy_rows(data, dummies, lags),
+            flags(data, exogenous)]
+    tail = [1] if save_draws else []
+    if not isinstance(exo_path, pd.DataFrame):
+        return run_r_fit(R_SCRIPT, data, [*args, exo_path, *tail])
+    exogenous = list(exogenous)
+    if set(exogenous) - set(exo_path.columns) or len(exo_path) != horizon or exo_path[exogenous].isna().any().any():
+        raise ValueError(f"exo_path needs {horizon} gap-free rows and columns {exogenous}")
+    with tempfile.TemporaryDirectory(prefix="rexo_") as tmp:
+        path_csv = Path(tmp) / "exo_path.csv"
+        exo_path[exogenous].to_csv(path_csv, index=False)
+        return run_r_fit(R_SCRIPT, data, [*args, path_csv, *tail])
 
 
 def make_fit(
