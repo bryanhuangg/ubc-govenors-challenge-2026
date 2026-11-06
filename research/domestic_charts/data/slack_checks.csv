@@ -1,0 +1,6 @@
+label,kind,gap,lo,hi,from
+Firms short of capacity (Q3),check,0.47,,,results_part5.txt 'cap 2026-07'
+Firms reporting labour shortages (Q3),check,-0.67,,,results_part5.txt 'lsh 2026-07'
+"Okun, drifting u* (Q3)",check,-0.37,-1.0,0.26,results_part5.txt drifting u* 2026-07 (u* drift 0.13 pt/yr)
+"Okun, real-time gaps (Q3)",check,-0.65,-1.03,-0.27,"results_part5.txt real-time 2026-07, 68% PI"
+"Bank of Canada, staff estimate (Q2)",bank,-0.9,,,"Valet INDINF_OUTGAPMPR_Q, 2026Q2 (Oct 31 vintage)"

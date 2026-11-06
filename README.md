@@ -41,6 +41,8 @@ notebooks/            worked runs, one dated file per run, committed with output
   examples/           smoke-test notebooks, one per evaluation package
 data/raw/             downloaded inputs, created on demand
 references/           papers and the data-source inventory (references/data_sources.md)
+research/             standalone analysis scripts with their inputs and results (Okun deep dive, expectations model,
+                      productivity EDA, domestic graphs); see research/README.md
 reports/              generated output, gitignored except its README
 slides/               presentation: graph and slide style, deck builder, style guide; see slides/README.md
 ```

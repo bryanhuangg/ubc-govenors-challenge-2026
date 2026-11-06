@@ -1,0 +1,84 @@
+﻿"Cube Title","Product Id","CANSIM Id",URL,"Cube Notes","Archive Status",Frequency,"Start Reference Period","End Reference Period","Total number of dimensions"
+"Indexes of labour productivity and related measures, by business sector industry, seasonally adjusted","36100207","383-0012","https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610020701",,"CURRENT - a cube available to the public and that is current","Quarterly","1981-01-01","2026-04-01","3",
+
+"Dimension ID","Dimension name","Dimension Notes","Dimension Definitions"
+"1","Geography",,""
+"2","Labour productivity measures and related variables",,""
+"3","North American Industry Classification System (NAICS)",8,""
+
+"Dimension ID","Member Name","Classification Code","Member ID","Parent Member ID",Terminated,"Member Notes","Member Definitions"
+"1","Canada","[11124]","1","","",,
+"2","Real gross domestic product (GDP)","","1","","",1,
+"2","Total number of jobs","","2","","",2,
+"2","Average hours worked","","3","","",3,
+"2","Hours worked","","4","","",4,
+"2","Labour productivity","","5","","",1;5,
+"2","Total compensation per hour worked","","6","","",6,
+"2","Unit labour cost","","7","","",1;7,
+"2","Unit labour cost in United States dollars","","8","","t",15,
+"3","Total economy","","19","","",14,
+"3","Business sector, goods","","1","19","",9,
+"3","Agriculture, forestry, fishing and hunting","[11]","2","1","",,
+"3","Mining and oil and gas extraction","[21]","3","1","",,
+"3","Utilities","[22]","4","1","",,
+"3","Construction","[23]","5","1","",,
+"3","Manufacturing","[31-33]","6","1","",,
+"3","Business sector, services","","7","19","",1;10,
+"3","Wholesale trade","[41]","8","7","",,
+"3","Retail trade","[44-45]","9","7","",,
+"3","Transportation and warehousing","[48-49]","10","7","",,
+"3","Information and cultural industries","[51]","11","7","",,
+"3","Finance, real estate and company management","","12","7","t",1,
+"3","Finance and insurance, and holding companies","","20","7","",16,
+"3","Real estate and rental and leasing","[53]","21","7","",11,
+"3","Professional, scientific and technical services","[54]","13","7","",,
+"3","Administrative and support, waste management and remediation services","[56]","14","7","",,
+"3","Arts, entertainment and recreation","[71]","15","7","",,
+"3","Accommodation and food services","[72]","16","7","",,
+"3","Other business services","","17","7","",12,
+"3","Non-business sector","","18","19","",13,
+
+Symbol Legend
+Description,Symbol
+"not available for a specific reference period","..",
+"less than the limit of detection","<LOD",
+"value rounded to 0 (zero) where there is a meaningful distinction between true zero and the value that was rounded","0s",
+"data quality: excellent","A",
+"data quality: very good","B",
+"data quality: good","C",
+"data quality: acceptable","D",
+"use with caution","E",
+"too unreliable to be published","F",
+"not applicable","...",
+"preliminary","p",
+"revised","r",
+"suppressed to meet the confidentiality requirements of the Statistics Act","x",
+"terminated","t",
+
+"Survey Code","Survey Name"
+"5042","Labour Productivity Measures - National (Quarterly)"
+
+"Subject Code","Subject Name"
+"36","Economic accounts"
+
+"Note ID",Note
+1,"Quarterly estimates of productivity in the total economy and in the industries are derived from a Fisher chained index of gross domestic product (GDP). The approach to measure the GDP in the total economy differs from the one that used in the estimates by industry. For the total economy, GDP is measured using the expenditure approach at market prices published by the Quarterly Income and Expenditure Accounts. For the estimates by industry, GDP is measured using the value added approach at basic prices published by the Industry Accounts Division. This was the Fisher chained index in the case of years for which final input-output tables are available. For the most current years or annual post-benchmarks, the real GDP is based on a fixed-weight Laspeyres chained index formula. GDP estimates in the productivity measures for the businesses producing services and for real estate, and rental and leasing exclude the rental value of owner occupied dwellings."
+2,"The estimate of the total number of jobs covers four main categories: employee jobs, work owner of an unincorporated business, own account self-employment, and unpaid family jobs. The last category is found mainly in sectors where family firms are important (agriculture and retail trade, in particular). Jobs data are consistent with the System of National Accounts."
+3,"This is the quarterly average of hours worked for jobs in all categories."
+4,"The number of hours worked in all jobs is the quarterly average for all jobs times the annual average hours worked in all jobs. Hours worked data are consistent with the System of National Accounts. According to the retained definition, hours worked means the total number of hours that a person spends working, whether paid or not. In general, this includes regular and overtime hours, breaks, travel time, training in the workplace and time lost in brief work stoppages where workers remain at their posts. On the other hand, time lost due to strikes, lockouts, annual vacation, public holidays, sick leave, maternity leave or leave for personal needs are not included in total hours worked."
+5,"Labour productivity is the ratio between real GDP and hours worked. For the estimates of productivity in the total economy, a Fisher chain index of GDP at market prices is used as measure of the output. On the other hand, in the quarterly productivity estimates for the industries, a Fisher chain index of GDP at basic prices for each industry is used as measure of the output up to the last year benchmark for which final input-output tables are available, after that by a fixed-weight volume Laspeyres chained index formula for the most recent years."
+6,"The ratio between total compensation for all jobs, and the number of hours worked. The term "hourly compensation" is often used to refer to the total compensation per hour worked."
+7,"This measures the cost of labour input required to produce one unit of output, and equals labour compensation in current dollars divided by the real output. It is often calculated as the ratio of labour compensation per hour worked and labour productivity. Unit labour cost increases when labour compensation per hour worked increases more rapidly than labour productivity. It is widely used to measure inflation pressures arising from wage growth. The measure of real value added used in the labour unit cost estimation is based on a Fisher chain index excluding the rental value of owner occupied dwellings."
+8,"The North American Industry Classification System (NAICS) is an industry classification system developed by the statistical agencies of Canada, Mexico and the United States. Created against the background of the North American Free Trade Agreement, it is designed to provide common definitions of the industrial structure of the three countries and a common statistical framework to facilitate the analysis of the three economies. NAICS is based on supply side or production oriented principles, to ensure that industrial data, classified to NAICS, is suitable for the analysis of production related issues such as industrial performance. Since 1997, the System of National Accounts' (SNA) input-output industry classification system is based on NAICS. In the National Accounts industries, the levels of the different classification systems were chosen so as to provide the most detail possible in order to maximise continuity with the previous classification systems used in Statistics Canada since 1961. Therefore, the greatest level of detail that is available over time occurs at the L level of aggregation, which corresponds, to 105 industries. This L level can also be aggregated to the M level (medium - 56 industries) and to the S level (small - 21 industries)."
+9,"This combines the business establishments of the North American Industry Classification System (NAICS) codes 11, 21, 22, 23, 31-33."
+10,"This combines the business establishments of the North American Industry Classification System (NAICS) codes 41, 44-45, 48-49, 51, 52, 53, 54, 55, 56, 61, 62, 71, 72, 81. The Gross Domestic Product (GDP) used to measure productivity excludes rent value for owner occupied dwellings from the business service producing industries."
+11,"This combines the business establishments of the North American Industry Classification System (NAICS) code 53. The gross domestic product (GDP) used to measure productivity excludes rent value for owner occupied dwellings from this industry code."
+12,"This combines the business establishments of the North American Industry Classification System (NAICS) codes 61, 62, 81."
+13,"This sector covers the activities of non-commercial establishments corresponding to the North American Industry Classification System (NAICS) codes 11 to 91. In addition, to improve the comparability of quarterly productivity measures with those published by the U.S. Bureau of Labor Statistics, private households (NAICS 814) are also included in the non-business sector. They are furthermore excluded from the business sector in table 36-10-0206-01."
+14,"All economic activities within the country. This covers both the business sector (Table 36-10-0206-01) and the non-business sector."
+15,"Unit labour cost in United States dollars is the equivalent of the ratio of Canadian unit labour cost to the exchange rate. This latter corresponds to the United States dollar value expressed in Canadian dollars."
+16,"This combines the business establishments of the North American Industry Classification System (NAICS) codes 52 and 55."
+
+"Correction ID","Correction Date","Correction Note"
+"3969","2025-07-17","On July 17, 2025, data on self-employed labour income in the health industry and related measures, including business sector unit labour cost, were updated to correct for a modelling discrepancy from the first quarter of 2024 to the first quarter of 2025. There were no impacts on other measures, including jobs, hours and labour productivity.",
+

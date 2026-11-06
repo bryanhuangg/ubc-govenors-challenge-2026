@@ -1,0 +1,21 @@
+Bank current-vintage MPR gap, last 6 quarters: {Timestamp('2025-01-01 00:00:00'): 0.1, Timestamp('2025-04-01 00:00:00'): -0.6, Timestamp('2025-07-01 00:00:00'): -0.5, Timestamp('2025-10-01 00:00:00'): -1.1, Timestamp('2026-01-01 00:00:00'): -1.3, Timestamp('2026-04-01 00:00:00'): -0.9}
+revisions vs Oct 11 panel (2024-): {Timestamp('2024-01-01 00:00:00'): 0.0, Timestamp('2024-04-01 00:00:00'): 0.1, Timestamp('2024-07-01 00:00:00'): 0.0, Timestamp('2024-10-01 00:00:00'): 0.0, Timestamp('2025-01-01 00:00:00'): 0.1, Timestamp('2025-04-01 00:00:00'): 0.1, Timestamp('2025-07-01 00:00:00'): 0.0, Timestamp('2025-10-01 00:00:00'): -0.1, Timestamp('2026-01-01 00:00:00'): 0.0}
+Unemployment (15+, quarterly avg): {Timestamp('2026-01-01 00:00:00'): 6.63, Timestamp('2026-04-01 00:00:00'): 6.67, Timestamp('2026-07-01 00:00:00'): 6.43}
+
+BOS-IMPLIED GAP (fit 2003-2019 on the current-vintage gap)
+  cap 2026-01 value 40 implied gap -0.02 R2 0.45
+  cap 2026-04 value 35 implied gap -0.51 R2 0.45
+  cap 2026-07 value 45 implied gap 0.47 R2 0.45
+  lsh 2026-01 value 21 implied gap -0.47 R2 0.67
+  lsh 2026-04 value 16 implied gap -0.98 R2 0.67
+  lsh 2026-07 value 19 implied gap -0.67 R2 0.67
+
+OKUN, REAL-TIME GAPS (2011-2019, HAC), 68% PI
+  2026-01: mean -0.75  68% PI -1.13 -0.37
+  2026-04: mean -0.76  68% PI -1.14 -0.38
+  2026-07: mean -0.65  68% PI -1.03 -0.27
+
+OKUN, DRIFTING u* (UC, sigma2.level 0.01 = 0.13 pt/yr), 68%
+  2026-01: implied -0.68  68% [-1.30, -0.07]
+  2026-04: implied -0.73  68% [-1.36, -0.11]
+  2026-07: implied -0.37  68% [-1.00, 0.26]

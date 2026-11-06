@@ -1,0 +1,371 @@
+{
+    "terms": {
+        "url": "https://www.bankofcanada.ca/terms/"
+    },
+    "seriesDetail": {
+        "INDINF_OUTGAPR_Q": {
+            "label": "Historical MPR output gap (%)",
+            "description": "Historical MPR output gap (%)",
+            "dimension": {
+                "key": "d",
+                "name": "Date"
+            }
+        }
+    },
+    "observations": [
+        {
+            "d": "2011-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.8"
+            }
+        },
+        {
+            "d": "2011-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.7"
+            }
+        },
+        {
+            "d": "2012-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.6"
+            }
+        },
+        {
+            "d": "2012-04-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.4"
+            }
+        },
+        {
+            "d": "2012-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.8"
+            }
+        },
+        {
+            "d": "2012-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.2"
+            }
+        },
+        {
+            "d": "2013-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.2"
+            }
+        },
+        {
+            "d": "2013-04-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.4"
+            }
+        },
+        {
+            "d": "2013-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.4"
+            }
+        },
+        {
+            "d": "2013-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.9"
+            }
+        },
+        {
+            "d": "2014-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.1"
+            }
+        },
+        {
+            "d": "2014-04-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.1"
+            }
+        },
+        {
+            "d": "2014-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.9"
+            }
+        },
+        {
+            "d": "2014-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.6"
+            }
+        },
+        {
+            "d": "2015-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.1"
+            }
+        },
+        {
+            "d": "2015-04-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.6"
+            }
+        },
+        {
+            "d": "2015-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.9"
+            }
+        },
+        {
+            "d": "2015-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.3"
+            }
+        },
+        {
+            "d": "2016-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.1"
+            }
+        },
+        {
+            "d": "2016-04-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.8"
+            }
+        },
+        {
+            "d": "2016-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.3"
+            }
+        },
+        {
+            "d": "2016-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.4"
+            }
+        },
+        {
+            "d": "2017-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.8"
+            }
+        },
+        {
+            "d": "2017-04-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.1"
+            }
+        },
+        {
+            "d": "2017-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.1"
+            }
+        },
+        {
+            "d": "2017-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.2"
+            }
+        },
+        {
+            "d": "2018-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.3"
+            }
+        },
+        {
+            "d": "2018-04-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.1"
+            }
+        },
+        {
+            "d": "2018-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.3"
+            }
+        },
+        {
+            "d": "2018-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.4"
+            }
+        },
+        {
+            "d": "2019-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.7"
+            }
+        },
+        {
+            "d": "2019-04-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.3"
+            }
+        },
+        {
+            "d": "2019-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.2"
+            }
+        },
+        {
+            "d": "2019-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.3"
+            }
+        },
+        {
+            "d": "2020-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-2.2"
+            }
+        },
+        {
+            "d": "2020-04-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-6.4"
+            }
+        },
+        {
+            "d": "2020-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-3.9"
+            }
+        },
+        {
+            "d": "2020-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-3.7"
+            }
+        },
+        {
+            "d": "2021-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-2.6"
+            }
+        },
+        {
+            "d": "2021-04-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-2.7"
+            }
+        },
+        {
+            "d": "2021-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.8"
+            }
+        },
+        {
+            "d": "2021-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.3"
+            }
+        },
+        {
+            "d": "2022-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "0.3"
+            }
+        },
+        {
+            "d": "2022-04-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "0.9"
+            }
+        },
+        {
+            "d": "2022-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "1.1"
+            }
+        },
+        {
+            "d": "2022-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "0.7"
+            }
+        },
+        {
+            "d": "2023-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "0.8"
+            }
+        },
+        {
+            "d": "2023-04-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "0.2"
+            }
+        },
+        {
+            "d": "2023-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.1"
+            }
+        },
+        {
+            "d": "2023-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.9"
+            }
+        },
+        {
+            "d": "2024-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.2"
+            }
+        },
+        {
+            "d": "2024-04-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.1"
+            }
+        },
+        {
+            "d": "2024-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.9"
+            }
+        },
+        {
+            "d": "2024-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.5"
+            }
+        },
+        {
+            "d": "2025-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.4"
+            }
+        },
+        {
+            "d": "2025-04-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.1"
+            }
+        },
+        {
+            "d": "2025-07-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-0.8"
+            }
+        },
+        {
+            "d": "2025-10-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.0"
+            }
+        },
+        {
+            "d": "2026-01-01",
+            "INDINF_OUTGAPR_Q": {
+                "v": "-1.3"
+            }
+        }
+    ]
+}

@@ -27,6 +27,8 @@ data/raw/             downloaded inputs (StatCan cache; licensed Bloomberg snaps
                       created on demand and NOT gitignored, so commit only what you mean to
 data/processed/       reserved for cleaned data; holds only a .gitkeep today and nothing reads from it
 references/           papers and the data-source inventory
+research/             standalone analysis scripts, each folder with its inputs, printed results and a README; run from
+                      their own folder, not packaged; graphs from research/domestic_charts go to reports/domestic_charts/
 slides/               presentation (own README): style files, graph and slide builders, style guide; its output/ is committed on purpose so the deck can be read on GitHub
 ```
 

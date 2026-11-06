@@ -1,0 +1,383 @@
+<title>Slack and Productivity EDA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column for the argument, widening to a card grid for the variable catalogue. */
+:root{
+  --bg:#f4f5f3; --surface:#fcfcfb; --ink:#14171a; --ink2:#4f5154; --muted:#85878a;
+  --grid:#e2e3df; --axis:#c3c4bf; --line:rgba(20,23,26,.10); --accent:#1c5cab;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --band:rgba(42,120,214,.07);
+  --tight:#c4501f; --tight-bg:rgba(235,104,52,.12); --loose:#1c5cab; --loose-bg:rgba(42,120,214,.12);
+  --mixed:#5b4bb5; --mixed-bg:rgba(74,58,167,.10); --ctx-bg:rgba(20,23,26,.06);
+  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1011; --surface:#1a1a19; --ink:#f4f4f2; --ink2:#c3c2b7; --muted:#8d8c86;
+  --grid:#2c2c2a; --axis:#3d3d3a; --line:rgba(255,255,255,.10); --accent:#86b6ef;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --band:rgba(57,135,229,.10);
+  --tight:#f08a5d; --tight-bg:rgba(217,89,38,.18); --loose:#86b6ef; --loose-bg:rgba(57,135,229,.18);
+  --mixed:#a59cf0; --mixed-bg:rgba(144,133,233,.16); --ctx-bg:rgba(255,255,255,.07); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1011; --surface:#1a1a19; --ink:#f4f4f2; --ink2:#c3c2b7; --muted:#8d8c86;
+  --grid:#2c2c2a; --axis:#3d3d3a; --line:rgba(255,255,255,.10); --accent:#86b6ef;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --band:rgba(57,135,229,.10);
+  --tight:#f08a5d; --tight-bg:rgba(217,89,38,.18); --loose:#86b6ef; --loose-bg:rgba(57,135,229,.18);
+  --mixed:#a59cf0; --mixed-bg:rgba(144,133,233,.16); --ctx-bg:rgba(255,255,255,.07); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;padding-inline:clamp(16px,4vw,40px);padding-block:28px 64px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:48px}
+.col{max-width:760px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(28px,4.2vw,42px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:17px;font-weight:650}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:17px;color:var(--ink2);max-width:68ch}
+header{display:grid;gap:14px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:6px;align-content:start}
+.tile .l{font-size:13px;color:var(--ink2);line-height:1.35}
+.tile .v{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.tile .n{font-size:12.5px;color:var(--muted)}
+section{display:grid;gap:18px}
+.sechead{display:grid;gap:6px}
+.sechead p{color:var(--ink2);max-width:72ch}
+/* scorecard */
+.score{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 0}
+.srow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:center;padding:9px 18px}
+.srow+.srow{border-top:1px solid var(--grid)}
+.srow .nm{font-weight:550;font-size:14px}
+.srow .val{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;text-align:right}
+.track{position:relative;height:22px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--grid)}
+.track .mid{position:absolute;left:50%;top:2px;bottom:2px;width:1px;background:var(--axis)}
+.track .dot{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--surface)}
+.shead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) minmax(0,1fr);gap:16px;padding:4px 18px 8px;font-size:12px;color:var(--muted)}
+.shead .ax{display:flex;justify-content:space-between}
+@media (max-width:640px){.srow,.shead{grid-template-columns:1fr;gap:4px}.srow .val{text-align:left}.shead .nmh,.shead .vh{display:none}}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip.supports,.chip.tighter{color:var(--tight);background:var(--tight-bg)}
+.chip.against,.chip.looser{color:var(--loose);background:var(--loose-bg)}
+.chip.mixed{color:var(--mixed);background:var(--mixed-bg)}
+.chip.context,.chip.normal{color:var(--ink2);background:var(--ctx-bg)}
+/* figures */
+.figs{display:grid;gap:22px}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;gap:14px}
+.fighead{display:grid;gap:8px}
+.fignum{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.figtext{color:var(--ink2);max-width:80ch}
+.cav{font-size:13px;color:var(--muted);max-width:80ch}
+.cav b{color:var(--ink2);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
+.two>*{min-width:0}
+.ctitle{font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.legend i.sq{width:10px;height:10px;border-radius:2px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font-family:var(--f-body);font-size:11px;fill:var(--muted)}
+.chart .lbl{fill:var(--ink2);font-weight:600}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.12);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink);white-space:nowrap;z-index:5;font-variant-numeric:tabular-nums}
+.tip .d{color:var(--muted);margin-bottom:3px}
+.tip .r{display:flex;align-items:center;gap:7px}
+.tip .r i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.tip .r b{margin-left:auto;padding-left:12px;font-weight:600}
+table.sens{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.sens th,table.sens td{padding:5px 12px;border-bottom:1px solid var(--grid);text-align:right}
+table.sens th:first-child,table.sens td:first-child{text-align:left}
+table.sens th{font-weight:600;color:var(--ink2)}
+/* catalogue */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls button{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.controls .sep{width:1px;height:22px;background:var(--grid);margin:0 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;display:grid;gap:10px;align-content:start;min-width:0}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{font-size:15px}
+.src{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 10px}
+.src code{font-family:var(--f-mono);font-size:11.5px;color:var(--ink2)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;font-size:12px}
+.kv div{display:grid;gap:1px}
+.kv span{color:var(--muted);font-size:11px}
+.kv b{font-weight:600;font-variant-numeric:tabular-nums;font-size:13px}
+.read{font-size:13.5px;color:var(--ink)}
+.cv{font-size:12.5px;color:var(--muted)}
+.cv::before{content:"Watch out: ";font-weight:600;color:var(--ink2)}
+details.more summary{cursor:pointer;font-size:12.5px;color:var(--accent);list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table.stats{border-collapse:collapse;font-size:12.5px;width:100%;font-variant-numeric:tabular-nums}
+table.stats th,table.stats td{padding:7px 10px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+table.stats th{position:sticky;top:0;background:var(--surface);color:var(--ink2);font-weight:600}
+table.stats td:first-child,table.stats th:first-child{text-align:left;white-space:normal;min-width:220px}
+.methods{display:grid;gap:10px;font-size:13.5px;color:var(--ink2)}
+.methods ul{margin:0;padding-left:18px;display:grid;gap:6px}
+footer{font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="col">
+    <div class="eyebrow" id="eyebrow">Governor's Challenge · Productivity and slack EDA</div>
+    <h1>Is slack smaller than unemployment suggests?</h1>
+    <p class="lede" id="verdict"></p>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section>
+    <div class="sechead col">
+      <h2>Slack scorecard</h2>
+      <p id="scoretext">Each gauge's latest reading, measured in standard deviations from its 2015 to 2019 average, a period when the Bank's output gap averaged about zero. Dots to the right mean tighter than normal. Gauges where a low reading is tight (unemployment, the labour market indicator) are flipped so right always means tighter.</p>
+    </div>
+    <div class="score" id="score" role="table" aria-label="Slack scorecard"></div>
+  </section>
+
+  <section>
+    <div class="sechead col">
+      <h2>Six tests of the thesis</h2>
+      <p>Each chart asks one question the presentation has to answer. Hover any chart for values. The shaded band marks the 2015 to 2019 benchmark.</p>
+    </div>
+    <div class="figs">
+      <figure id="f1"><div class="fighead"><div class="fignum">Test 1 · Okun's law</div><h3></h3><p class="figtext"></p></div>
+        <div class="two"><div><div class="legend"><span><i style="background:var(--s1)"></i>Bank of Canada output gap (MPR)</span><span><i style="background:var(--s2)"></i>Gap implied by unemployment, 15+</span></div><div class="chart" id="c-okun"></div></div>
+        <div><div class="ctitle">Implied gap today under different trend unemployment rates</div><table class="sens" id="sens"></table><p class="cav" style="margin-top:10px">Okun coefficient from the 2003 to 2019 fit, unemployment rate for <span id="sensq"></span>.</p></div></div>
+        <p class="cav fcav"><b>Caveat.</b> <span></span></p></figure>
+
+      <figure id="f2"><div class="fighead"><div class="fignum">Test 2 · Labour supply</div><h3></h3><p class="figtext"></p></div>
+        <div class="legend"><span><i style="background:var(--s1)"></i>Labour force</span><span><i style="background:var(--s2)"></i>Employment</span></div>
+        <div class="chart" id="c-supply"></div><p class="cav fcav"><b>Caveat.</b> <span></span></p></figure>
+
+      <figure id="f3"><div class="fighead"><div class="fignum">Test 3 · The productivity hole</div><h3></h3><p class="figtext"></p></div>
+        <div class="two">
+          <div><div class="ctitle">Business-sector labour productivity, index 2017 = 100</div><div class="legend"><span><i style="background:var(--s1)"></i>Actual</span><span><i style="background:var(--muted)"></i>2010 to 2019 trend, extended</span></div><div class="chart" id="c-trend"></div></div>
+          <div><div class="ctitle">Output per hour, 2019Q4 = 100</div><div class="legend"><span><i style="background:var(--s1)"></i>Canada, business sector</span><span><i style="background:var(--s2)"></i>US, nonfarm business</span></div><div class="chart" id="c-caus"></div></div>
+        </div><p class="cav fcav"><b>Caveat.</b> <span></span></p></figure>
+
+      <figure id="f4"><div class="fighead"><div class="fignum">Test 4 · Growth accounting</div><h3></h3><p class="figtext"></p></div>
+        <div class="legend"><span><i class="sq" style="background:var(--s1)"></i>Capital intensity</span><span><i class="sq" style="background:var(--s3)"></i>Labour composition</span><span><i class="sq" style="background:var(--s2)"></i>Multifactor productivity</span><span><i style="background:var(--ink);height:2px"></i>Labour productivity growth</span></div>
+        <div class="chart" id="c-ga"></div><p class="cav fcav"><b>Caveat.</b> <span></span></p></figure>
+
+      <figure id="f5"><div class="fighead"><div class="fignum">Test 5 · Hidden slack inside firms</div><h3></h3><p class="figtext"></p></div>
+        <div class="two">
+          <div><div class="ctitle">Average hours per job, % vs 2015 to 2019 average</div><div class="chart" id="c-avgh"></div></div>
+          <div><div class="ctitle">Industrial capacity utilization, pp vs 2015 to 2019 average</div><div class="chart" id="c-cu"></div></div>
+        </div><p class="cav fcav"><b>Caveat.</b> <span></span></p></figure>
+
+      <figure id="f6"><div class="fighead"><div class="fignum">Test 6 · Cost pressure</div><h3></h3><p class="figtext"></p></div>
+        <div class="legend"><span><i style="background:var(--s2)"></i>Unit labour cost</span><span><i style="background:var(--s1)"></i>Compensation per hour</span><span><i style="background:var(--s3)"></i>Labour productivity</span></div>
+        <div class="chart" id="c-cost"></div><p class="cav fcav"><b>Caveat.</b> <span></span></p></figure>
+    </div>
+  </section>
+
+  <section id="catalogue">
+    <div class="sechead col">
+      <h2>Variable catalogue</h2>
+      <p>Every series used above: where it comes from, how it is transformed, its descriptive statistics, and what it says about the thesis. The tag on each card says which way the latest reading leans.</p>
+    </div>
+    <div class="controls" id="controls"></div>
+    <div class="cards" id="cards"></div>
+    <div class="tablewrap" id="tablewrap" hidden><table class="stats" id="stable"></table></div>
+  </section>
+
+  <section class="col">
+    <h2>Method notes</h2>
+    <div class="methods">
+      <ul>
+        <li><b>Benchmark.</b> "Normal" is the 2015 to 2019 average. The Bank's current MPR gap averaged <span id="pregap"></span>% over those years, so it is a fair stand-in for "no slack".</li>
+        <li><b>Transforms.</b> Rates and survey balances are used as levels. Indexes and dollar series are year-over-year % changes (4 quarters, or 12 months). Annual MFP series are log changes, so the three contributions add up exactly to labour productivity growth.</li>
+        <li><b>Stats.</b> Percentile is the share of the full history below the latest value. z vs 2015-19 is (latest minus the 2015 to 2019 mean) divided by the 2015 to 2019 standard deviation. ADF p-value is the augmented Dickey-Fuller test on the transformed series (below 0.05 suggests stationary). Corr with gap is the quarterly correlation with the Bank's MPR output gap over 2003 to 2019, which excludes the pandemic.</li>
+        <li><b>Okun fit.</b> OLS of the MPR output gap on the quarterly-average unemployment rate, 2003Q1 to 2019Q4, constant trend unemployment. The productivity trend is a log-linear fit to 2010Q1 to 2019Q4, extended forward.</li>
+        <li><b>Files.</b> Raw downloads, the processed JSON and the scripts that built this page are in <code>productivity_eda/</code> in the team folder. Rerun <code>fetch_data.py</code>, then <code>src/compute.py</code> and <code>src/build_page.py</code>, to refresh.</li>
+      </ul>
+    </div>
+  </section>
+  <footer class="col" id="footer"></footer>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const $ = (s, el=document) => el.querySelector(s);
+const MINUS = "−";
+const fmt = (x, nd=1, sign=false) => x==null||!isFinite(x) ? "n/a" : ((sign&&x>0?"+":"") + x.toFixed(nd)).replace("-", MINUS);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const P = s => new Date(s+"T00:00:00");
+const qlab = d => { const m=d.getMonth(); return d.getFullYear() + (m%3===0 ? "Q"+(m/3+1) : ""); };
+const mlab = d => d.toLocaleDateString("en-CA",{month:"short",year:"numeric"});
+const TAGLAB = {supports:"Points to less slack", against:"Points to more slack", mixed:"Mixed", context:"Context"};
+const SIGLAB = {tighter:"Tighter than normal", normal:"About normal", looser:"Looser than normal"};
+
+function niceTicks(lo, hi, n=5){
+  const span = hi-lo || 1, step0 = span/n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=step0) || 10*mag;
+  const t=[]; for(let v=Math.ceil(lo/step)*step; v<=hi+1e-9; v+=step) t.push(+v.toFixed(10));
+  return t;
+}
+function el(tag, attrs={}, parent){ const e=document.createElementNS("http://www.w3.org/2000/svg", tag); for(const k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
+
+/* ---------- line chart ---------- */
+function lineChart(host, opt){
+  host.innerHTML=""; host._opt=opt;
+  const W = Math.max(280, host.clientWidth), H = opt.height || 240;
+  const m = {t:12, r: opt.endLabels===false?14:58, b:26, l:40};
+  const S = opt.series.map(s=>({...s, pts:s.data.map(([d,v])=>[P(d),v])}));
+  const all = S.flatMap(s=>s.pts);
+  let x0 = opt.xmin ? P(opt.xmin) : new Date(Math.min(...all.map(p=>p[0])));
+  const x1 = new Date(Math.max(...all.map(p=>p[0])));
+  let ys = all.filter(p=>p[0]>=x0).map(p=>p[1]); if(opt.hline!=null) ys.push(opt.hline); if(opt.zero) ys.push(0);
+  let lo=Math.min(...ys), hi=Math.max(...ys); const pad=(hi-lo)*0.08||1; lo-=pad; hi+=pad;
+  const ticks = niceTicks(lo, hi, opt.ticks||5); lo=Math.min(lo,ticks[0]); hi=Math.max(hi,ticks[ticks.length-1]);
+  const X = d => m.l + (d-x0)/(x1-x0)*(W-m.l-m.r), Y = v => m.t + (hi-v)/(hi-lo)*(H-m.t-m.b);
+  const svg = el("svg", {viewBox:`0 0 ${W} ${H}`, height:H, role:"img", "aria-label":opt.aria||""}, host);
+  if(opt.band){ const a=Math.max(+P(opt.band[0]),+x0), b=+P(opt.band[1]); if(b>a) el("rect",{x:X(a),y:m.t,width:X(b)-X(a),height:H-m.t-m.b,fill:css("--band")},svg); }
+  ticks.forEach(t=>{ el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:css(t===0&&opt.zero?"--axis":"--grid"),"stroke-width":1},svg);
+    const tx=el("text",{x:m.l-6,y:Y(t)+3.5,"text-anchor":"end"},svg); tx.textContent=(opt.yfmt||(v=>fmt(v,Number.isInteger(ticks[1]-ticks[0])?0:1)))(t); });
+  const yrs=x1.getFullYear()-x0.getFullYear(), every = yrs>16?4: yrs>8?2:1;
+  for(let y=x0.getFullYear()+(x0.getMonth()>0?1:0); y<=x1.getFullYear(); y++){ if(y%every) continue; const d=new Date(y,0,1); if(d<x0) continue;
+    const t=el("text",{x:X(d),y:H-8,"text-anchor":"middle"},svg); t.textContent=y; }
+  el("line",{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:css("--axis")},svg);
+  if(opt.hline!=null){ el("line",{x1:m.l,x2:W-m.r,y1:Y(opt.hline),y2:Y(opt.hline),stroke:css("--muted"),"stroke-width":1},svg);
+    const t=el("text",{x:m.l+4,y:Y(opt.hline)-4},svg); t.textContent=opt.hlineLabel||""; }
+  if(opt.vline){ const xv=X(P(opt.vline)); el("line",{x1:xv,x2:xv,y1:m.t,y2:H-m.b,stroke:css("--axis")},svg); const t=el("text",{x:xv+4,y:m.t+10},svg); t.textContent=opt.vlineLabel||""; }
+  const ends=[];
+  S.forEach(s=>{ const pts=s.pts.filter(p=>p[0]>=x0); if(!pts.length) return;
+    el("path",{d:pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(""),fill:"none",stroke:css(s.color),"stroke-width":s.width||2,"stroke-linejoin":"round","stroke-linecap":"round",opacity:s.opacity||1},svg);
+    const lp=pts[pts.length-1];
+    if(!s.noDot){ el("circle",{cx:X(lp[0]),cy:Y(lp[1]),r:4,fill:css(s.color),stroke:css("--surface"),"stroke-width":2},svg); }
+    if(opt.endLabels!==false && !s.noLabel) ends.push({x:X(lp[0])+8, y:Y(lp[1])+4, t:(opt.vfmt||(v=>fmt(v,1)))(lp[1])});
+  });
+  ends.sort((a,b)=>a.y-b.y); for(let i=1;i<ends.length;i++) if(ends[i].y-ends[i-1].y<13) ends[i].y=ends[i-1].y+13;
+  ends.forEach(e=>{ const t=el("text",{x:e.x,y:e.y,class:"lbl"},svg); t.textContent=e.t; });
+  // hover
+  const tip=document.createElement("div"); tip.className="tip"; tip.hidden=true; host.appendChild(tip);
+  const g=el("g",{},svg); const vl=el("line",{y1:m.t,y2:H-m.b,stroke:css("--axis"),visibility:"hidden"},g);
+  const dots=S.map(s=>el("circle",{r:4,fill:css(s.color),stroke:css("--surface"),"stroke-width":2,visibility:"hidden"},g));
+  const hit=el("rect",{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:"transparent"},svg);
+  const near=(pts,t)=>{ let lo=0,hi=pts.length-1; while(hi-lo>1){const mid=(lo+hi)>>1; if(pts[mid][0]<t) lo=mid; else hi=mid;} return Math.abs(pts[lo][0]-t)<Math.abs(pts[hi][0]-t)?pts[lo]:pts[hi]; };
+  const move=ev=>{ const r=svg.getBoundingClientRect(), px=(ev.clientX-r.left)*(W/r.width); const t=new Date(+x0+(px-m.l)/(W-m.l-m.r)*(x1-x0));
+    let rows=[], dref=null;
+    S.forEach((s,i)=>{ const pts=s.pts.filter(p=>p[0]>=x0); if(!pts.length) return; const p=near(pts,t); if(!dref) dref=p[0];
+      dots[i].setAttribute("cx",X(p[0])); dots[i].setAttribute("cy",Y(p[1])); dots[i].setAttribute("visibility","visible");
+      rows.push(`<div class="r"><i style="background:${css(s.color)}"></i>${s.name}<b>${(opt.vfmt||(v=>fmt(v,2)))(p[1])}</b></div>`); });
+    vl.setAttribute("x1",X(dref)); vl.setAttribute("x2",X(dref)); vl.setAttribute("visibility","visible");
+    tip.innerHTML=`<div class="d">${opt.monthly?mlab(dref):qlab(dref)}</div>`+rows.join(""); tip.hidden=false;
+    const hx=X(dref)/W*r.width; tip.style.left=(hx> r.width*0.6 ? hx-tip.offsetWidth-12 : hx+12)+"px"; tip.style.top="8px"; };
+  hit.addEventListener("pointermove",move); hit.addEventListener("pointerleave",()=>{tip.hidden=true; vl.setAttribute("visibility","hidden"); dots.forEach(d=>d.setAttribute("visibility","hidden"));});
+}
+
+/* ---------- stacked diverging bars (growth accounting) ---------- */
+function gaChart(host){
+  host.innerHTML="";
+  const rows=D.charts.growth_acct, W=Math.max(280,host.clientWidth), H=280, m={t:12,r:14,b:26,l:40};
+  const comps=[["Capital intensity","--s1",1],["Labour composition","--s3",2],["Multifactor productivity","--s2",3]];
+  let lo=0,hi=0; rows.forEach(r=>{ let p=0,n=0; comps.forEach(c=>{const v=r[c[2]]; v>0?p+=v:n+=v;}); lo=Math.min(lo,n,r[4]); hi=Math.max(hi,p,r[4]); });
+  const ticks=niceTicks(lo,hi,6); lo=Math.min(lo,ticks[0]); hi=Math.max(hi,ticks[ticks.length-1]);
+  const bw=(W-m.l-m.r)/rows.length, X=i=>m.l+i*bw+bw/2, Y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b), barW=Math.min(22,bw*0.7);
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"img","aria-label":"Labour productivity growth decomposition by year"},host);
+  ticks.forEach(t=>{el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:css(t===0?"--axis":"--grid")},svg); const tx=el("text",{x:m.l-6,y:Y(t)+3.5,"text-anchor":"end"},svg); tx.textContent=fmt(t,0);});
+  rows.forEach((r,i)=>{ let p=0,n=0;
+    comps.forEach(c=>{ const v=r[c[2]]; if(!v) return; const y0=v>0?p:n, y1=y0+v; v>0?p=y1:n=y1;
+      const top=Math.min(Y(y0),Y(y1)), h=Math.max(0,Math.abs(Y(y1)-Y(y0))-2);
+      el("rect",{x:X(i)-barW/2,y:top+(v>0?2:0),width:barW,height:h,fill:css(c[1]),rx:1.5},svg); });
+    if(r[0]%4===0||i===rows.length-1){const t=el("text",{x:X(i),y:H-8,"text-anchor":"middle"},svg); t.textContent=r[0];}
+  });
+  el("path",{d:rows.map((r,i)=>(i?"L":"M")+X(i)+","+Y(r[4])).join(""),fill:"none",stroke:css("--ink"),"stroke-width":1.5,opacity:.85},svg);
+  rows.forEach((r,i)=>el("circle",{cx:X(i),cy:Y(r[4]),r:3.5,fill:css("--ink"),stroke:css("--surface"),"stroke-width":2},svg));
+  const tip=document.createElement("div"); tip.className="tip"; tip.hidden=true; host.appendChild(tip);
+  const hit=el("rect",{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:"transparent"},svg);
+  hit.addEventListener("pointermove",ev=>{ const r=svg.getBoundingClientRect(), px=(ev.clientX-r.left)*(W/r.width); const i=Math.max(0,Math.min(rows.length-1,Math.floor((px-m.l)/bw))); const row=rows[i];
+    tip.innerHTML=`<div class="d">${row[0]}</div>`+comps.map(c=>`<div class="r"><i style="background:${css(c[1])}"></i>${c[0]}<b>${fmt(row[c[2]],2,true)} pp</b></div>`).join("")+`<div class="r"><i style="background:${css("--ink")}"></i>Labour productivity<b>${fmt(row[4],2,true)}%</b></div>`;
+    tip.hidden=false; const hx=X(i)/W*r.width; tip.style.left=(hx>r.width*0.6?hx-tip.offsetWidth-14:hx+14)+"px"; tip.style.top="8px"; });
+  hit.addEventListener("pointerleave",()=>tip.hidden=true);
+}
+
+/* ---------- page ---------- */
+function render(){
+  const T=D.text, st=k=>D.variables[k].stats;
+  $("#eyebrow").textContent=`Governor's Challenge · Productivity and slack EDA · data pulled ${D.asof}`;
+  $("#verdict").textContent=T.verdict;
+  $("#tiles").innerHTML=T.tiles.map(t=>`<div class="tile"><div class="l">${t.label}</div><div class="v">${t.value}</div><div class="n">${t.note}</div></div>`).join("");
+  // scorecard
+  const sc=T.score; const rows=sc.ids.map(k=>{const v=D.variables[k], s=v.stats; let z=v.tight==="low"?-s.z_pre:s.z_pre; const zc=Math.max(-3,Math.min(3,z));
+    const dd=(Math.abs(s.latest)<1&&Math.abs(s.pre_mean)<1)?2:1;
+    const col = s.signal==="tighter"?"var(--tight)":s.signal==="looser"?"var(--loose)":"var(--muted)";
+    return `<div class="srow" role="row"><div class="nm" role="cell">${v.name}</div><div class="track" role="cell" aria-label="z ${fmt(z,1,true)}"><div class="mid"></div><div class="dot" style="left:${50+zc/3*48}%;background:${col}"></div></div>
+      <div class="val" role="cell">${fmt(s.latest, dd)} vs ${fmt(s.pre_mean, dd)} · <span class="chip ${s.signal}">${SIGLAB[s.signal]}</span></div></div>`;}).join("");
+  $("#score").innerHTML=`<div class="shead"><div class="nmh">Gauge</div><div class="ax"><span>looser</span><span>2015-19 normal</span><span>tighter</span></div><div class="vh" style="text-align:right">Latest vs 2015-19 avg</div></div>`+rows;
+  $("#scoretext").textContent += ` Of ${sc.ids.length} gauges, ${sc.tighter} read tighter than normal, ${sc.normal} about normal and ${sc.looser} looser.`;
+  // figure text
+  ["f1","f2","f3","f4","f5","f6"].forEach(id=>{const f=$("#"+id), t=T[id]; $("h3",f).textContent=t.h; $(".figtext",f).textContent=t.p; $(".fcav span",f).textContent=t.cav;});
+  $("#sens").innerHTML=`<tr><th>Trend unemployment (u*)</th><th>Implied gap</th></tr>`+Object.entries(T.sens).map(([u,g])=>`<tr><td>${fmt(+u,1)}%</td><td>${fmt(g,1,true)}%</td></tr>`).join("")+`<tr><td>Bank of Canada estimate</td><td><b>${fmt(D.story.okun.u15.last_gap,1)}%</b></td></tr>`;
+  $("#sensq").textContent=`${D.story.okun.u15.last_date.slice(0,4)}Q1 (${fmt(D.story.okun.u15.last_u,2)}%)`;
+  $("#pregap").textContent=fmt(st("gap_mpr").pre_mean,2);
+  drawCharts(); buildCatalogue();
+  $("#footer").innerHTML=`Sources: Statistics Canada tables 14-10-0287-01, 14-10-0406-01, 16-10-0109-01, 17-10-0009-01, 17-10-0121-01, 36-10-0104-01, 36-10-0206-01, 36-10-0207-01, 36-10-0208-01; Bank of Canada Valet (output gap, wage, ULC, LMI, Business Outlook Survey and core CPI series); US Bureau of Labor Statistics via FRED (OPHNFB, ULCNFB). Interpretation draws on the Bank of Canada's <a href="https://www.bankofcanada.ca/2026/05/staff-analytical-paper-2026-19/" target="_blank" rel="noopener">2026 potential output assessment</a> and <a href="https://www.bankofcanada.ca/publications/mpr/mpr-2026-07-15/canadian-outlook/" target="_blank" rel="noopener">July 2026 MPR</a>.`;
+}
+function drawCharts(){
+  const C=D.charts;
+  lineChart($("#c-okun"),{series:[{name:"BoC output gap",color:"--s1",data:C.okun_lines.gap},{name:"Unemployment-implied",color:"--s2",data:C.okun_lines.implied_u15}],xmin:"2003-01-01",zero:true,band:["2015-01-01","2019-12-31"],vfmt:v=>fmt(v,1,true)+"%",aria:"Bank of Canada output gap versus gap implied by unemployment"});
+  lineChart($("#c-supply"),{series:[{name:"Labour force",color:"--s1",data:C.supply.lf},{name:"Employment",color:"--s2",data:C.supply.e}],zero:true,monthly:true,vline:D.story.supply.t0,vlineLabel:"Jul 2022 = 0",vfmt:v=>fmt(v,1,true)+"%",aria:"Cumulative growth of labour force and employment since July 2022"});
+  lineChart($("#c-trend"),{series:[{name:"Labour productivity",color:"--s1",data:C.prod_trend.lp},{name:"2010-19 trend",color:"--muted",data:C.prod_trend.trend,width:1.5,noDot:true,labelDy:-6}],band:["2015-01-01","2019-12-31"],vfmt:v=>fmt(v,1),aria:"Labour productivity versus trend"});
+  lineChart($("#c-caus"),{series:[{name:"Canada",color:"--s1",data:C.ca_us.ca},{name:"United States",color:"--s2",data:C.ca_us.us}],hline:100,vfmt:v=>fmt(v,1),aria:"Canada and US productivity indexed to 2019Q4"});
+  gaChart($("#c-ga"));
+  lineChart($("#c-avgh"),{series:[{name:"Average hours",color:"--s1",data:C.util.avgh}],zero:true,band:["2015-01-01","2019-12-31"],vfmt:v=>fmt(v,1,true)+"%",height:200});
+  lineChart($("#c-cu"),{series:[{name:"Capacity utilization",color:"--s1",data:C.util.cu}],zero:true,band:["2015-01-01","2019-12-31"],vfmt:v=>fmt(v,1,true)+" pp",height:200});
+  lineChart($("#c-cost"),{series:[{name:"Unit labour cost",color:"--s2",data:C.cost.ulc},{name:"Compensation per hour",color:"--s1",data:C.cost.comp},{name:"Labour productivity",color:"--s3",data:C.cost.lp}],zero:true,band:["2015-01-01","2019-12-31"],vfmt:v=>fmt(v,1,true)+"%",xmin:"2014-01-01",aria:"Unit labour cost, compensation per hour and productivity, y/y"});
+}
+
+/* ---------- catalogue ---------- */
+let FILTER="All", VIEW="cards";
+function buildCatalogue(){
+  const groups=["All",...new Set(Object.values(D.variables).map(v=>v.group))];
+  const ctr=$("#controls");
+  ctr.innerHTML=groups.map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===FILTER}">${g}</button>`).join("")+`<span class="sep"></span><button type="button" data-v="cards" aria-pressed="${VIEW==="cards"}">Cards</button><button type="button" data-v="table" aria-pressed="${VIEW==="table"}">Stats table</button>`;
+  ctr.onclick=e=>{const b=e.target.closest("button"); if(!b) return; if(b.dataset.g){FILTER=b.dataset.g;} if(b.dataset.v){VIEW=b.dataset.v;} try{localStorage.setItem("eda-view",VIEW);}catch(_){} buildCatalogue();};
+  const list=Object.entries(D.variables).filter(([k,v])=>FILTER==="All"||v.group===FILTER);
+  $("#cards").hidden = VIEW!=="cards"; $("#tablewrap").hidden = VIEW!=="table";
+  if(VIEW==="table"){ const head=["Variable","Source / ID","Freq","Span","Latest","2015-19 mean","z vs 2015-19","Percentile","Min (date)","Max (date)","SD","1-yr change","ADF p","AR(1)","Corr with gap","Reading"];
+    $("#stable").innerHTML=`<thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>`+list.map(([k,v])=>{const s=v.stats, d=Math.abs(s.latest)<1?2:1;
+      return `<tr><td>${v.name}<br><span style="color:var(--muted)">${v.view}</span></td><td style="text-align:left">${v.source}<br><code style="font-family:var(--f-mono);font-size:11px">${v.sid}</code></td><td>${v.freq}</td><td>${s.start} to ${s.end}</td><td>${fmt(s.latest,d)}</td><td>${fmt(s.pre_mean,d)}</td><td>${fmt(s.z_pre,2,true)}</td><td>${fmt(s.pctile,0)}</td><td>${fmt(s.min,d)} (${s.min_date})</td><td>${fmt(s.max,d)} (${s.max_date})</td><td>${fmt(s.sd,2)}</td><td>${fmt(s.chg_1y,2,true)}</td><td>${fmt(s.adf_p,3)}</td><td>${fmt(s.ar1,2)}</td><td>${fmt(s.corr_gap,2,true)}</td><td><span class="chip ${v.tag}">${TAGLAB[v.tag]}</span></td></tr>`;}).join("")+`</tbody>`;
+    return; }
+  const cards=$("#cards"); cards.innerHTML="";
+  list.forEach(([k,v])=>{ const s=v.stats, d=Math.abs(s.latest)<1?2:1, c=document.createElement("article"); c.className="card";
+    c.innerHTML=`<div class="top"><h3>${v.name}</h3><span class="chip ${v.tag}">${TAGLAB[v.tag]}</span></div>
+      <div class="src"><span>${v.source}</span><code>${v.sid}</code><a href="${v.url}" target="_blank" rel="noopener">source</a></div>
+      <div class="src"><span>${v.freq}</span><span>${v.view}</span><span>${s.start} to ${s.end}</span><span>n = ${s.n}</span></div>
+      <div class="chart"></div>
+      <div class="src" style="margin-top:-4px">${s.pre_mean!=null?"Grey line: 2015-19 average. Shaded band: 2015 to 2019.":"Series starts after 2019, so there is no pre-pandemic benchmark."}</div>
+      <div class="kv">
+        <div><span>Latest (${s.end})</span><b>${fmt(s.latest,d)}</b></div>
+        <div><span>2015-19 mean</span><b>${fmt(s.pre_mean,d)}</b></div>
+        <div><span>z vs 2015-19</span><b>${fmt(s.z_pre,2,true)}</b></div>
+        <div><span>Percentile</span><b>${fmt(s.pctile,0)}</b></div>
+        <div><span>Min</span><b>${fmt(s.min,d)} <small style="font-weight:400;color:var(--muted)">${s.min_date}</small></b></div>
+        <div><span>Max</span><b>${fmt(s.max,d)} <small style="font-weight:400;color:var(--muted)">${s.max_date}</small></b></div>
+      </div>
+      <details class="more"><summary>More statistics</summary><div class="kv" style="margin-top:8px">
+        <div><span>Mean (full)</span><b>${fmt(s.mean,2)}</b></div><div><span>Median</span><b>${fmt(s.median,2)}</b></div><div><span>Std. dev.</span><b>${fmt(s.sd,2)}</b></div>
+        <div><span>1-yr change</span><b>${fmt(s.chg_1y,2,true)}</b></div><div><span>ADF p-value</span><b>${fmt(s.adf_p,3)}</b></div><div><span>AR(1)</span><b>${fmt(s.ar1,2)}</b></div>
+        <div><span>Corr with gap, 2003-19</span><b>${fmt(s.corr_gap,2,true)}</b></div></div></details>
+      <p class="read">${v.reading}</p><p class="cv">${v.caveat}</p>`;
+    cards.appendChild(c);
+    const host=$(".chart",c), mo=v.freq==="Monthly";
+    lineChart(host,{series:[{name:v.name.split(",")[0],color:"--s1",data:v.s,noLabel:false}],band:["2015-01-01","2019-12-31"],hline:s.pre_mean,
+      zero: v.view.includes("change")||v.view.includes("deviation")||v.view.includes("points")||v.view.includes("vs"), height:150, ticks:4, monthly:mo,
+      vfmt:x=>fmt(x,Math.abs(x)<1?2:1), aria:v.name});
+  });
+}
+try{ VIEW=localStorage.getItem("eda-view")||"cards"; }catch(_){}
+render();
+let rt; addEventListener("resize",()=>{clearTimeout(rt); rt=setTimeout(()=>{drawCharts(); document.querySelectorAll("#cards .chart").forEach(h=>h._opt&&lineChart(h,h._opt));},150);});
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{drawCharts(); buildCatalogue();});
+new MutationObserver(()=>{drawCharts(); buildCatalogue();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+</script>

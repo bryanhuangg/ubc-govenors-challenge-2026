@@ -1,0 +1,769 @@
+{
+    "terms": {
+        "url": "https://www.bankofcanada.ca/terms/"
+    },
+    "groupDetail": {
+        "label": "Consumers reported a slight easing in their short- and long-term inflation expectations",
+        "description": "Consumers reported a slight easing in their short- and long-term inflation expectations",
+        "link": "https://www.bankofcanada.ca/?p=208746",
+        "metadata": {}
+    },
+    "seriesDetail": {
+        "CES_C1_SHORT_TERM": {
+            "label": "1-year-ahead inflation expectations",
+            "description": "Inflation expectations for each horizon: What do you expect the rate of inflation (deflation) to be? Perceptions about current inflation: What do you think the rate of inflation (deflation) was over the last 12 months?",
+            "dimension": {
+                "key": "d",
+                "name": "Date"
+            },
+            "dateFormat": "quarterly",
+            "metadata": {}
+        },
+        "CES_C1_MID_TERM": {
+            "label": "2-year-ahead inflation expectations",
+            "description": "Inflation expectations for each horizon: What do you expect the rate of inflation (deflation) to be? Perceptions about current inflation: What do you think the rate of inflation (deflation) was over the last 12 months?",
+            "dimension": {
+                "key": "d",
+                "name": "Date"
+            },
+            "dateFormat": "quarterly",
+            "metadata": {}
+        },
+        "CES_C1_LONG_TERM": {
+            "label": "5-year-ahead inflation expectations",
+            "description": "Inflation expectations for each horizon: What do you expect the rate of inflation (deflation) to be? Perceptions about current inflation: What do you think the rate of inflation (deflation) was over the last 12 months?",
+            "dimension": {
+                "key": "d",
+                "name": "Date"
+            },
+            "dateFormat": "quarterly",
+            "metadata": {}
+        },
+        "CES_C1_PERCEPTIONS": {
+            "label": "Perceptions about current inflation",
+            "description": "Inflation expectations for each horizon: What do you expect the rate of inflation (deflation) to be? Perceptions about current inflation: What do you think the rate of inflation (deflation) was over the last 12 months?",
+            "dimension": {
+                "key": "d",
+                "name": "Date"
+            },
+            "dateFormat": "quarterly",
+            "metadata": {}
+        }
+    },
+    "observations": [
+        {
+            "d": "2014-10-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.91"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.03"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.41"
+            }
+        },
+        {
+            "d": "2015-01-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.08"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.91"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.04"
+            }
+        },
+        {
+            "d": "2015-04-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.51"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.93"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.72"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.03"
+            }
+        },
+        {
+            "d": "2015-07-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.20"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.75"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.67"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.06"
+            }
+        },
+        {
+            "d": "2015-10-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.18"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.93"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.62"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.03"
+            }
+        },
+        {
+            "d": "2016-01-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.49"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.89"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.17"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.08"
+            }
+        },
+        {
+            "d": "2016-04-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.09"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.85"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.32"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.04"
+            }
+        },
+        {
+            "d": "2016-07-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.08"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.76"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.95"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.04"
+            }
+        },
+        {
+            "d": "2016-10-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.54"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.94"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.90"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.03"
+            }
+        },
+        {
+            "d": "2017-01-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.44"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.92"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.83"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.06"
+            }
+        },
+        {
+            "d": "2017-04-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.20"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.76"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.59"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.05"
+            }
+        },
+        {
+            "d": "2017-07-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.08"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.75"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.96"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.01"
+            }
+        },
+        {
+            "d": "2017-10-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.23"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.83"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.62"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.03"
+            }
+        },
+        {
+            "d": "2018-01-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.71"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.13"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "4.09"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.43"
+            }
+        },
+        {
+            "d": "2018-04-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.89"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.32"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "4.26"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.59"
+            }
+        },
+        {
+            "d": "2018-07-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.93"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.01"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.94"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.45"
+            }
+        },
+        {
+            "d": "2018-10-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.54"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.98"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.93"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.27"
+            }
+        },
+        {
+            "d": "2019-01-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.64"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.99"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.97"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.34"
+            }
+        },
+        {
+            "d": "2019-04-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.57"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.97"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.82"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.10"
+            }
+        },
+        {
+            "d": "2019-07-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.42"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.87"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.91"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.01"
+            }
+        },
+        {
+            "d": "2019-10-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.23"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.91"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.57"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.07"
+            }
+        },
+        {
+            "d": "2020-01-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.49"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.94"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.92"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.10"
+            }
+        },
+        {
+            "d": "2020-04-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.75"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.01"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.25"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.04"
+            }
+        },
+        {
+            "d": "2020-07-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.22"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.95"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.55"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.03"
+            }
+        },
+        {
+            "d": "2020-10-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.86"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.00"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.12"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.02"
+            }
+        },
+        {
+            "d": "2021-01-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "2.10"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.99"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.73"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.01"
+            }
+        },
+        {
+            "d": "2021-04-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "3.07"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.00"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.11"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "2.21"
+            }
+        },
+        {
+            "d": "2021-07-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "3.72"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.06"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.09"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "3.01"
+            }
+        },
+        {
+            "d": "2021-10-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "4.88"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "4.10"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.54"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "4.09"
+            }
+        },
+        {
+            "d": "2022-01-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "5.07"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "4.62"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.23"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "5.03"
+            }
+        },
+        {
+            "d": "2022-04-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "6.82"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "5.02"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "4.00"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "6.06"
+            }
+        },
+        {
+            "d": "2022-07-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "7.11"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "5.22"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.44"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "7.96"
+            }
+        },
+        {
+            "d": "2022-10-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "7.18"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "5.14"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.10"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "7.94"
+            }
+        },
+        {
+            "d": "2023-01-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "6.01"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "4.24"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "2.89"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "7.11"
+            }
+        },
+        {
+            "d": "2023-04-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "5.09"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.93"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "2.89"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "7.02"
+            }
+        },
+        {
+            "d": "2023-07-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "5.03"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "4.04"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "2.75"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "6.60"
+            }
+        },
+        {
+            "d": "2023-10-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "4.92"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.94"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "2.62"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "5.90"
+            }
+        },
+        {
+            "d": "2024-01-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "4.92"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.76"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.12"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "5.25"
+            }
+        },
+        {
+            "d": "2024-04-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "4.09"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.91"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.20"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "5.24"
+            }
+        },
+        {
+            "d": "2024-07-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "3.84"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.05"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.03"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "4.82"
+            }
+        },
+        {
+            "d": "2024-10-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "3.05"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "2.97"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "2.99"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "3.89"
+            }
+        },
+        {
+            "d": "2025-01-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "4.09"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.89"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.39"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "3.94"
+            }
+        },
+        {
+            "d": "2025-04-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "4.04"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.85"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.45"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "3.82"
+            }
+        },
+        {
+            "d": "2025-07-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "4.00"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.94"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.67"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "3.72"
+            }
+        },
+        {
+            "d": "2025-10-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "4.10"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.98"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.09"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "4.02"
+            }
+        },
+        {
+            "d": "2026-01-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "3.98"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.57"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.02"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "3.86"
+            }
+        },
+        {
+            "d": "2026-04-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "4.08"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.97"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.39"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "3.93"
+            }
+        },
+        {
+            "d": "2026-07-01",
+            "CES_C1_SHORT_TERM": {
+                "v": "4.03"
+            },
+            "CES_C1_MID_TERM": {
+                "v": "3.88"
+            },
+            "CES_C1_LONG_TERM": {
+                "v": "3.91"
+            },
+            "CES_C1_PERCEPTIONS": {
+                "v": "3.90"
+            }
+        }
+    ]
+}
