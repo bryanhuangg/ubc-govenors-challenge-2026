@@ -1,0 +1,57 @@
+weights {'1524': 0.156, '2554': 0.671, '55p': 0.172}
+age-fixed vs actual u: 2026Q2 6.82 6.67 2003-19 means 6.95 6.96
+LF shares now {'lf_1524': 0.138, 'lf_2554': 0.66, 'lf_55p': 0.203} 2003-19 {'1524': 0.156, '2554': 0.671, '55p': 0.172}
+u Q1 Q2 Q3 6.633 6.667 6.433
+
+BASELINE gap~u15 2003-19: n 68 beta -1.061 const 7.624 u* 7.19 R2 0.472 DW 0.16
+  se OLS 0.138 se HAC 0.277
+  implied Q1 u=6.63: 0.59  68% mean CI [0.36,0.81]  95% obs PI [-1.17,2.34]
+  implied Q2 u=6.67: 0.55  68% mean CI [0.33,0.77]  95% obs PI [-1.20,2.31]
+  implied Q3 u=6.43: 0.80  68% mean CI [0.55,1.04]  95% obs PI [-0.97,2.57]
+  resid sd 0.87 resid AR1 0.92
+  u* block-bootstrap 68% [6.97 7.19 7.41] 95% [6.78 7.74]
+
+REVERSE u~gap: u at zero gap 7.07 slope -0.445 -> implied gap Q1 0.98 Q2 0.9
+GEOMETRIC MEAN slope -1.544 u* 7.12 implied Q1 0.74
+
+WINDOWS (gap~u15)
+  1990-2019: n=120 beta=-0.64 u*=7.92 R2=0.50 implied Q1=0.82
+  1995-2019: n=100 beta=-0.61 u*=7.89 R2=0.30 implied Q1=0.77
+  2000-2019: n=80 beta=-0.98 u*=7.43 R2=0.35 implied Q1=0.78
+  2003-2019: n=68 beta=-1.06 u*=7.19 R2=0.47 implied Q1=0.59
+  2003-2008: n=24 beta=-0.70 u*=8.53 R2=0.40 implied Q1=1.33
+  2009-2019: n=44 beta=-0.92 u*=6.74 R2=0.56 implied Q1=0.10
+  2010-2019: n=40 beta=-0.60 u*=6.82 R2=0.40 implied Q1=0.11
+  2012-2019: n=32 beta=-0.63 u*=6.73 R2=0.38 implied Q1=0.06
+  2015-2019: n=20 beta=-1.23 u*=6.37 R2=0.86 implied Q1=-0.33
+  Chow 2010 F 25.93 p 0.0
+
+OOS fit 03-12 predict 13-19: RMSE 1.52 mean err -1.35  naive mean RMSE 0.78
+
+ALTERNATIVE LABOUR MEASURES (dep: MPR gap, 2003-19)
+  ur_15p: beta=-1.06 (HAC se 0.28) x*=7.19 R2=0.47 x_Q1=6.63 implied Q1=0.59 x_Q2=6.67 implied Q2=0.55
+  ur_2554: beta=-1.23 (HAC se 0.29) x*=6.10 R2=0.50 x_Q1=5.67 implied Q1=0.54 x_Q2=5.73 implied Q2=0.45
+  ur_fix: beta=-1.13 (HAC se 0.27) x*=7.16 R2=0.52 x_Q1=6.78 implied Q1=0.43 x_Q2=6.82 implied Q2=0.38
+  lmi: beta=-1.20 (HAC se 0.36) x*=7.26 R2=0.43 x_Q1=6.40 implied Q1=1.03 x_Q2=6.20 implied Q2=1.27
+
+ALTERNATIVE GAP MEASURES (x: u15, 2003-19)
+  gap: beta=-1.06 u*=7.19 R2=0.47 implied Q1=0.59 actual Q1=-1.30
+  gap_i: beta=-1.08 u*=7.30 R2=0.31 implied Q1=0.73 actual Q1=-1.40
+  gap_m: beta=-1.33 u*=6.96 R2=0.72 implied Q1=0.43 actual Q1=-2.30
+  gap_avg: beta=-1.16 u*=7.13 R2=0.51 implied Q1=0.58 actual Q1=-1.67
+  real-time gap 2011Q3-19: n=34 beta=-0.47 u*=5.05 R2=0.41 implied Q1=-0.75 actual rt Q1=-1.30
+  revisions: 2019 avg current-vintage gap 0.72 real-time -0.38  2015-19 current -0.04 rt -0.72
+
+TREND u*: beta -1.37 u* trend per yr -0.103 u* 2003 8.0 u* 2019 6.27 u* 2026 extrap 5.62 implied Q1 -1.38 R2 0.78
+
+DIFFERENCE FORM du4~g4 2003-19: beta -0.371 const 0.6 breakeven growth 1.62 R2 0.81
+  2024-04-01: g4=1.64 du4=1.07 predicted du4=-0.01
+  2025-01-01: g4=3.04 du4=0.80 predicted du4=-0.53
+  2025-04-01: g4=1.99 du4=0.63 predicted du4=-0.14
+  2025-10-01: g4=0.69 du4=0.00 predicted du4=0.34
+  2026-01-01: g4=0.06 du4=-0.07 predicted du4=0.58
+  2026-04-01: g4=1.12 du4=-0.27 predicted du4=0.18
+  with LF growth: beta_g -0.371 beta_lf -0.138 const 0.762 R2 0.83
+   2024-04-01: lfg=3.20 breakeven g=0.87 actual g=1.64
+   2025-04-01: lfg=2.09 breakeven g=1.28 actual g=1.99
+   2026-04-01: lfg=0.23 breakeven g=1.97 actual g=1.12

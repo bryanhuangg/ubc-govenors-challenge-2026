@@ -1,0 +1,14 @@
+BOS-IMPLIED GAP (fit 2003-2019)
+  cap 2026-01-01 value 40.0 implied gap -0.03 R2 0.45
+  cap 2026-04-01 value 35.0 implied gap -0.52 R2 0.45
+  lsh 2026-01-01 value 21.0 implied gap -0.47 R2 0.66
+  lsh 2026-04-01 value 16.0 implied gap -0.98 R2 0.66
+PHILLIPS TEST: CPI-trim(t+4) on CPI-trim(t) and slack(t), HAC(4)
+  2003-2019 gap: n=68 coef=0.222 t=4.78 R2=0.403
+  2003-2019 okun: n=68 coef=0.293 t=3.88 R2=0.320
+  2003-2019 gap_rt: n=34 coef=0.283 t=2.80 R2=0.188
+  2011-07-2019 gap: n=34 coef=0.157 t=2.21 R2=0.110
+  2011-07-2019 okun: n=34 coef=0.383 t=6.60 R2=0.656
+  2011-07-2019 gap_rt: n=34 coef=0.283 t=2.80 R2=0.188
+  OOS 2023-25 gap: n=10 RMSE=1.12 mean err=1.08
+  OOS 2023-25 okun: n=10 RMSE=0.88 mean err=0.83

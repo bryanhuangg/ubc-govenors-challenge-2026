@@ -1,0 +1,8 @@
+free UC params {'sigma2.irregular': 0.0, 'sigma2.level': 0.1058, 'beta.ur_15p': -1.5154}
+sig2_level=0.0025: beta=-1.31 sig2_irr=0.273 u*2019=6.48 implied=-0.20 68%=[-0.80,0.40] u* drift sd/yr=0.08 P(gap>-1.3)=0.97
+sig2_level=0.0100: beta=-1.56 sig2_irr=0.095 u*2019=6.19 implied=-0.69 68%=[-1.30,-0.08] u* drift sd/yr=0.13 P(gap>-1.3)=0.84
+sig2_level=0.0250: beta=-1.64 sig2_irr=0.046 u*2019=6.11 implied=-0.85 68%=[-1.69,-0.02] u* drift sd/yr=0.19 P(gap>-1.3)=0.70
+sig2_level=0.0500: beta=-1.62 sig2_irr=0.024 u*2019=6.09 implied=-0.87 68%=[-2.01,0.26] u* drift sd/yr=0.28 P(gap>-1.3)=0.65
+sig2_level=0.1058: beta=-1.52 sig2_irr=0.000 u*2019=6.10 implied=-0.81 68%=[-2.44,0.81] u* drift sd/yr=0.43 P(gap>-1.3)=0.62
+real-time: mean -0.75 68% PI -1.13 -0.37 P(gap>-1.3) 0.93
+Bank revisions 2011-19: mean 0.85 sd 0.42 RMS 0.95

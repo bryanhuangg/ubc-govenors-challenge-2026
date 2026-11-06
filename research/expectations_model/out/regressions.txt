@@ -1,0 +1,408 @@
+
+
+===== us_vu_2001: US: Michigan 1y on trimmed PCE(t-1), V/U(t-1), 2001- =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               exp_mich   R-squared:                       0.214
+Model:                            OLS   Adj. R-squared:                  0.198
+Method:                 Least Squares   F-statistic:                     6.542
+Date:                Sat, 24 Oct 2026   Prob (F-statistic):            0.00214
+Time:                        12:54:19   Log-Likelihood:                -111.05
+No. Observations:                 103   AIC:                             228.1
+Df Residuals:                     100   BIC:                             236.0
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          2.2692      0.295      7.694      0.000       1.691       2.847
+trim_L1        0.2891      0.214      1.353      0.176      -0.130       0.708
+vu_L1          0.4080      0.466      0.875      0.381      -0.506       1.322
+==============================================================================
+Omnibus:                       14.161   Durbin-Watson:                   0.596
+Prob(Omnibus):                  0.001   Jarque-Bera (JB):               17.804
+Skew:                           0.721   Prob(JB):                     0.000136
+Kurtosis:                       4.438   Cond. No.                         10.7
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 4 lags and without small sample correction
+
+
+===== us_vu_nl_2001: US: + V/U>1 kink, 2001- =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               exp_mich   R-squared:                       0.221
+Model:                            OLS   Adj. R-squared:                  0.197
+Method:                 Least Squares   F-statistic:                     4.692
+Date:                Sat, 24 Oct 2026   Prob (F-statistic):            0.00417
+Time:                        12:54:19   Log-Likelihood:                -110.58
+No. Observations:                 103   AIC:                             229.2
+Df Residuals:                      99   BIC:                             239.7
+Df Model:                           3                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          2.4080      0.374      6.434      0.000       1.674       3.142
+trim_L1        0.2862      0.216      1.322      0.186      -0.138       0.711
+vu_L1          0.1078      0.505      0.214      0.831      -0.882       1.097
+vu_hi_L1       0.2453      0.343      0.715      0.475      -0.427       0.918
+==============================================================================
+Omnibus:                       12.972   Durbin-Watson:                   0.609
+Prob(Omnibus):                  0.002   Jarque-Bera (JB):               15.623
+Skew:                           0.688   Prob(JB):                     0.000405
+Kurtosis:                       4.322   Cond. No.                         17.9
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 4 lags and without small sample correction
+
+
+===== us_ugap_1982: US: Michigan 1y on trimmed PCE(t-1), unemployment gap(t-1), 1982- =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               exp_mich   R-squared:                       0.227
+Model:                            OLS   Adj. R-squared:                  0.218
+Method:                 Least Squares   F-statistic:                     19.91
+Date:                Sat, 24 Oct 2026   Prob (F-statistic):           1.61e-08
+Time:                        12:54:19   Log-Likelihood:                -168.55
+No. Observations:                 179   AIC:                             343.1
+Df Residuals:                     176   BIC:                             352.7
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          2.3607      0.157     15.012      0.000       2.053       2.669
+trim_L1        0.3231      0.052      6.232      0.000       0.221       0.425
+ugap_L1       -0.0020      0.039     -0.052      0.959      -0.079       0.075
+==============================================================================
+Omnibus:                       52.621   Durbin-Watson:                   0.630
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              134.287
+Skew:                           1.248   Prob(JB):                     6.92e-30
+Kurtosis:                       6.432   Cond. No.                         9.08
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 4 lags and without small sample correction
+
+
+===== us_ugap_1990: US: same, 1990- =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               exp_mich   R-squared:                       0.224
+Model:                            OLS   Adj. R-squared:                  0.213
+Method:                 Least Squares   F-statistic:                     14.27
+Date:                Sat, 24 Oct 2026   Prob (F-statistic):           2.22e-06
+Time:                        12:54:19   Log-Likelihood:                -141.00
+No. Observations:                 147   AIC:                             288.0
+Df Residuals:                     144   BIC:                             297.0
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          1.9817      0.200      9.900      0.000       1.589       2.374
+trim_L1        0.4898      0.092      5.309      0.000       0.309       0.671
+ugap_L1        0.0573      0.039      1.462      0.144      -0.020       0.134
+==============================================================================
+Omnibus:                       43.096   Durbin-Watson:                   0.605
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              104.682
+Skew:                           1.203   Prob(JB):                     1.86e-23
+Kurtosis:                       6.362   Cond. No.                         10.7
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 4 lags and without small sample correction
+
+
+===== us_vu_pre2020: US: V/U spec, pre-2020 fit =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               exp_mich   R-squared:                       0.052
+Model:                            OLS   Adj. R-squared:                  0.026
+Method:                 Least Squares   F-statistic:                     2.066
+Date:                Sat, 24 Oct 2026   Prob (F-statistic):              0.134
+Time:                        12:54:19   Log-Likelihood:                -59.466
+No. Observations:                  76   AIC:                             124.9
+Df Residuals:                      73   BIC:                             131.9
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          2.8450      0.423      6.720      0.000       2.015       3.675
+trim_L1        0.1735      0.238      0.730      0.465      -0.292       0.639
+vu_L1         -0.4323      0.214     -2.018      0.044      -0.852      -0.012
+==============================================================================
+Omnibus:                       18.000   Durbin-Watson:                   0.805
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               69.797
+Skew:                           0.458   Prob(JB):                     6.98e-16
+Kurtosis:                       7.604   Cond. No.                         11.5
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 4 lags and without small sample correction
+
+
+===== ca_bos_trim: Canada firms (BOS): on CPI-trim(t-1), V/U(t-1) =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:           exp_bos_mean   R-squared:                       0.543
+Model:                            OLS   Adj. R-squared:                  0.534
+Method:                 Least Squares   F-statistic:                     73.97
+Date:                Sat, 24 Oct 2026   Prob (F-statistic):           2.25e-20
+Time:                        12:54:19   Log-Likelihood:                -25.014
+No. Observations:                 102   AIC:                             56.03
+Df Residuals:                      99   BIC:                             63.90
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          1.3876      0.093     14.977      0.000       1.206       1.569
+trim_L1        0.2937      0.095      3.089      0.002       0.107       0.480
+vu_L1          0.5717      0.570      1.003      0.316      -0.546       1.689
+==============================================================================
+Omnibus:                        4.919   Durbin-Watson:                   0.600
+Prob(Omnibus):                  0.085   Jarque-Bera (JB):                5.306
+Skew:                          -0.265   Prob(JB):                       0.0704
+Kurtosis:                       3.984   Cond. No.                         34.6
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 4 lags and without small sample correction
+
+
+===== ca_bos_cpi: Canada firms (BOS): on total CPI(t-1), V/U(t-1) =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:           exp_bos_mean   R-squared:                       0.530
+Model:                            OLS   Adj. R-squared:                  0.521
+Method:                 Least Squares   F-statistic:                     77.48
+Date:                Sat, 24 Oct 2026   Prob (F-statistic):           5.59e-21
+Time:                        12:54:19   Log-Likelihood:                -26.464
+No. Observations:                 102   AIC:                             58.93
+Df Residuals:                      99   BIC:                             66.80
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          1.5267      0.093     16.425      0.000       1.345       1.709
+cpi_L1         0.1486      0.044      3.350      0.001       0.062       0.236
+vu_L1          1.0391      0.438      2.371      0.018       0.180       1.898
+==============================================================================
+Omnibus:                        3.529   Durbin-Watson:                   0.680
+Prob(Omnibus):                  0.171   Jarque-Bera (JB):                2.865
+Skew:                          -0.347   Prob(JB):                        0.239
+Kurtosis:                       3.438   Cond. No.                         30.9
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 4 lags and without small sample correction
+
+
+===== ca_bos_both: Canada firms (BOS): on CPI-trim, total CPI, V/U =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:           exp_bos_mean   R-squared:                       0.568
+Model:                            OLS   Adj. R-squared:                  0.554
+Method:                 Least Squares   F-statistic:                     48.44
+Date:                Sat, 24 Oct 2026   Prob (F-statistic):           2.74e-19
+Time:                        12:54:19   Log-Likelihood:                -22.234
+No. Observations:                 102   AIC:                             52.47
+Df Residuals:                      98   BIC:                             62.97
+Df Model:                           3                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          1.4483      0.095     15.277      0.000       1.263       1.634
+trim_L1        0.2171      0.094      2.316      0.021       0.033       0.401
+cpi_L1         0.0962      0.037      2.575      0.010       0.023       0.169
+vu_L1          0.2832      0.581      0.487      0.626      -0.856       1.422
+==============================================================================
+Omnibus:                        6.329   Durbin-Watson:                   0.694
+Prob(Omnibus):                  0.042   Jarque-Bera (JB):                6.916
+Skew:                          -0.366   Prob(JB):                       0.0315
+Kurtosis:                       4.044   Cond. No.                         50.5
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 4 lags and without small sample correction
+
+
+===== ca_bos_labshort: Canada firms (BOS): on CPI-trim(t-1), BOS labour shortages(t-1) =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:           exp_bos_mean   R-squared:                       0.556
+Model:                            OLS   Adj. R-squared:                  0.547
+Method:                 Least Squares   F-statistic:                     68.47
+Date:                Sat, 24 Oct 2026   Prob (F-statistic):           2.14e-19
+Time:                        12:54:19   Log-Likelihood:                -23.629
+No. Observations:                 102   AIC:                             53.26
+Df Residuals:                      99   BIC:                             61.13
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+===============================================================================
+                  coef    std err          z      P>|z|      [0.025      0.975]
+-------------------------------------------------------------------------------
+const           1.2701      0.135      9.404      0.000       1.005       1.535
+trim_L1         0.3520      0.038      9.373      0.000       0.278       0.426
+labshort_L1     0.0071      0.005      1.524      0.127      -0.002       0.016
+==============================================================================
+Omnibus:                        5.579   Durbin-Watson:                   0.644
+Prob(Omnibus):                  0.061   Jarque-Bera (JB):                7.852
+Skew:                          -0.149   Prob(JB):                       0.0197
+Kurtosis:                       4.326   Cond. No.                         107.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 4 lags and without small sample correction
+
+
+===== ca_bos_pre2020: Canada firms (BOS): trim + V/U, pre-2020 fit =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:           exp_bos_mean   R-squared:                       0.077
+Model:                            OLS   Adj. R-squared:                  0.051
+Method:                 Least Squares   F-statistic:                     1.481
+Date:                Sat, 24 Oct 2026   Prob (F-statistic):              0.234
+Time:                        12:54:19   Log-Likelihood:                -13.813
+No. Observations:                  75   AIC:                             33.63
+Df Residuals:                      72   BIC:                             40.58
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          1.6537      0.246      6.718      0.000       1.171       2.136
+trim_L1        0.0977      0.157      0.623      0.533      -0.210       0.405
+vu_L1          0.7383      0.815      0.905      0.365      -0.860       2.336
+==============================================================================
+Omnibus:                        0.643   Durbin-Watson:                   0.608
+Prob(Omnibus):                  0.725   Jarque-Bera (JB):                0.312
+Skew:                          -0.148   Prob(JB):                        0.855
+Kurtosis:                       3.113   Cond. No.                         33.8
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 4 lags and without small sample correction
+
+
+===== ca_bos_above3: Canada firms: share expecting >3%, on CPI-trim(t-1), V/U(t-1) =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:         exp_bos_above3   R-squared:                       0.728
+Model:                            OLS   Adj. R-squared:                  0.722
+Method:                 Least Squares   F-statistic:                     92.31
+Date:                Sat, 24 Oct 2026   Prob (F-statistic):           2.36e-23
+Time:                        12:54:19   Log-Likelihood:                -388.90
+No. Observations:                 102   AIC:                             783.8
+Df Residuals:                      99   BIC:                             791.7
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const        -29.4206      3.351     -8.781      0.000     -35.988     -22.853
+trim_L1       12.9453      3.481      3.719      0.000       6.123      19.768
+vu_L1         47.2586     23.609      2.002      0.045       0.986      93.531
+==============================================================================
+Omnibus:                        7.509   Durbin-Watson:                   0.735
+Prob(Omnibus):                  0.023   Jarque-Bera (JB):                7.208
+Skew:                           0.637   Prob(JB):                       0.0272
+Kurtosis:                       3.268   Cond. No.                         34.6
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 4 lags and without small sample correction
+
+
+===== ca_csce_trim: Canada households (CSCE 1y): on CPI-trim(t-1), V/U(t-1) =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:            exp_csce_1y   R-squared:                       0.903
+Model:                            OLS   Adj. R-squared:                  0.899
+Method:                 Least Squares   F-statistic:                     166.7
+Date:                Sat, 24 Oct 2026   Prob (F-statistic):           1.57e-21
+Time:                        12:54:19   Log-Likelihood:                -27.544
+No. Observations:                  48   AIC:                             61.09
+Df Residuals:                      45   BIC:                             66.70
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.4571      0.195      2.350      0.019       0.076       0.838
+trim_L1        1.2010      0.104     11.496      0.000       0.996       1.406
+vu_L1         -0.0985      0.679     -0.145      0.885      -1.430       1.233
+==============================================================================
+Omnibus:                        2.831   Durbin-Watson:                   1.166
+Prob(Omnibus):                  0.243   Jarque-Bera (JB):                1.814
+Skew:                           0.383   Prob(JB):                        0.404
+Kurtosis:                       3.567   Cond. No.                         33.7
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 4 lags and without small sample correction
+
+
+===== ca_csce_cpi: Canada households (CSCE 1y): on total CPI(t-1), V/U(t-1) =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:            exp_csce_1y   R-squared:                       0.817
+Model:                            OLS   Adj. R-squared:                  0.809
+Method:                 Least Squares   F-statistic:                     163.9
+Date:                Sat, 24 Oct 2026   Prob (F-statistic):           2.19e-21
+Time:                        12:54:19   Log-Likelihood:                -42.833
+No. Observations:                  48   AIC:                             91.67
+Df Residuals:                      45   BIC:                             97.28
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          1.7347      0.451      3.849      0.000       0.851       2.618
+cpi_L1         0.8543      0.194      4.410      0.000       0.475       1.234
+vu_L1         -0.9212      1.967     -0.468      0.639      -4.776       2.933
+==============================================================================
+Omnibus:                        3.266   Durbin-Watson:                   0.977
+Prob(Omnibus):                  0.195   Jarque-Bera (JB):                2.025
+Skew:                           0.276   Prob(JB):                        0.363
+Kurtosis:                       2.159   Cond. No.                         48.8
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 4 lags and without small sample correction
+
+
+===== ca_csce5_cpi: Canada households (CSCE 5y): on total CPI(t-1), V/U(t-1) =====
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:            exp_csce_5y   R-squared:                       0.111
+Model:                            OLS   Adj. R-squared:                  0.069
+Method:                 Least Squares   F-statistic:                     2.763
+Date:                Sat, 24 Oct 2026   Prob (F-statistic):             0.0743
+Time:                        12:54:19   Log-Likelihood:                -20.536
+No. Observations:                  46   AIC:                             47.07
+Df Residuals:                      43   BIC:                             52.56
+Df Model:                           2                                         
+Covariance Type:                  HAC                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          3.6076      0.235     15.359      0.000       3.147       4.068
+cpi_L1        -0.1207      0.110     -1.095      0.274      -0.337       0.095
+vu_L1          0.4153      1.180      0.352      0.725      -1.898       2.729
+==============================================================================
+Omnibus:                        1.896   Durbin-Watson:                   0.887
+Prob(Omnibus):                  0.387   Jarque-Bera (JB):                1.213
+Skew:                          -0.032   Prob(JB):                        0.545
+Kurtosis:                       2.207   Cond. No.                         50.0
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity and autocorrelation robust (HAC) using 4 lags and without small sample correction

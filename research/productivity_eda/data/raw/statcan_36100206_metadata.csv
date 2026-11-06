@@ -1,0 +1,70 @@
+﻿"Cube Title","Product Id","CANSIM Id",URL,"Cube Notes","Archive Status",Frequency,"Start Reference Period","End Reference Period","Total number of dimensions"
+"Indexes of business sector labour productivity, unit labour cost and related measures, seasonally adjusted","36100206","383-0008","https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610020601",1,"CURRENT - a cube available to the public and that is current","Quarterly","1981-01-01","2026-04-01","3",
+
+"Dimension ID","Dimension name","Dimension Notes","Dimension Definitions"
+"1","Geography",,""
+"2","Sector",,""
+"3","Labour productivity measures and related measures",,""
+
+"Dimension ID","Member Name","Classification Code","Member ID","Parent Member ID",Terminated,"Member Notes","Member Definitions"
+"1","Canada","[11124]","1","","",,
+"2","Business sector","","1","","",2,
+"3","Real gross domestic product (GDP)","","2","","",3,
+"3","Total number of jobs","","5","","",4,
+"3","Average hours worked","","4","","",5,
+"3","Hours worked","","3","","",6,
+"3","Labour productivity","","1","","",7,
+"3","Total compensation per hour worked","","6","","",8,
+"3","Unit labour cost","","7","","",9,
+"3","Unit labour cost in United States dollars","","14","","t",16,
+"3","Unit non-labour payments","","8","","",10,
+"3","Implicit price deflator","","9","","",11,
+"3","Labour share","","10","","",12,
+"3","Gross domestic product (GDP)","","11","","",13,
+"3","Total compensation","","12","","",14,
+"3","Non-labour payments","","13","","",15,
+
+Symbol Legend
+Description,Symbol
+"not available for a specific reference period","..",
+"less than the limit of detection","<LOD",
+"value rounded to 0 (zero) where there is a meaningful distinction between true zero and the value that was rounded","0s",
+"data quality: excellent","A",
+"data quality: very good","B",
+"data quality: good","C",
+"data quality: acceptable","D",
+"use with caution","E",
+"too unreliable to be published","F",
+"not applicable","...",
+"preliminary","p",
+"revised","r",
+"suppressed to meet the confidentiality requirements of the Statistics Act","x",
+"terminated","t",
+
+"Survey Code","Survey Name"
+"5042","Labour Productivity Measures - National (Quarterly)"
+
+"Subject Code","Subject Name"
+"36","Economic accounts"
+
+"Note ID",Note
+1,"Quarterly series on labour productivity growth and related variables have been published for the first time on December 20th, 2000. These statistical series go back to the first quarter of 1981. The data are published two months after the reference quarter. The quarterly productivity measures are meant to assist in the analysis of the short-run relationship between the fluctuations of output, employment, compensation and hours worked. This measure is fully comparable with the United States quarterly measure."
+2,"The quarterly estimations of this table are limited to the overall business sector. This aggregate excludes government and non-profit institutions expenditures on primary factors as well as the output of households (including the rental value of owner-occupied dwellings). Corresponding exclusions are also made to labour compensation and hours worked to make output and labour input data consistent with one another."
+3,"The real output of the business sector is constructed using a Fisher-chained index, after excluding from GDP at market prices the real gross value added of the government sector, of the non-profit institutions and of households (including the rental value of owner-occupied dwellings). This approach is similar to that used for the quarterly productivity of the business sector in the United States."
+4,"The estimate of the total number of jobs covers four main categories: employee jobs, work owner of an unincorporated business, own account self-employment, and unpaid family jobs. This last category is found mainly in sectors where family firms are important (agriculture and retail trade, in particular). Jobs data are consistent with the System of National Accounts."
+5,"This is the quarterly average of hours worked for jobs in all categories."
+6,"The number of hours worked in all jobs is the quarterly average for all jobs times the annual average hours worked in all jobs. According to the retained definition, hours worked means the total number of hours that a person spends working, whether paid or not. In general, this includes regular and overtime hours, breaks, travel time, training in the workplace and time lost in brief work stoppages where workers remain at their posts. On the other hand, time lost due to strikes, lockouts, annual vacation, public holidays, sick leave, maternity leave or leave for personal needs are not included in total hours worked."
+7,"Labour productivity is a measure of real gross domestic product (GDP) per hour worked."
+8,"The ratio between total compensation for all jobs, and the number of hours worked. The term "hourly compensation" is often used to refer to the total compensation per hour worked."
+9,"This measures the cost of labour input required to produce one unit of output, and equals labour compensation in current dollars divided by the real output. It is often calculated as the ratio of labour compensation per hour worked and labour productivity. Unit labour cost increases when labour compensation per hour worked increases more rapidly than labour productivity. It is widely used to measure inflation pressures arising from wage growth."
+10,"Unit non-labour payments are the non-labour payments associated with each unit of output of goods and services, and they are calculated as the non-labour payments divided by the real output."
+11,"The implicit price deflator is equal to current-dollar output, divided by real output. The output measure is consistent with the Quarterly Income and Expenditure Accounts, prepared by the National Economic Accounts Division."
+12,"Labor share is equal to the labour compensation divided by current dollar output. The output measure is consistent with the Quarterly Income and Expenditure Accounts, prepared by the National Economic Accounts Division."
+13,"Current-dollar gross domestic product (GDP) in business sector equals current-dollar GDP in the economy less the gross value added of government, nonprofit institutions, households, and the rental of owner-occupied-dwellings. The output measure is consistent with the Quarterly Income and Expenditure Accounts."
+14,"The total compensation for all jobs consists of all payments in cash or in kind made by domestic producers to workers for services rendered. It includes wages and salaries and employer's social contributions of employees, plus an imputed labour income for self-employed workers."
+15,"Non-labour payments are the excess of current-dollar output in the business sector over corresponding labour compensation, and include non-labour costs as well as corporate profits and the profit-type income of proprietors. Non-labour costs include interest, depreciation, rent, and indirect business taxes."
+16,"Unit labour cost in United States dollars is the equivalent of the ratio of Canadian unit labour cost to the exchange rate. This latter corresponds to the United States dollar value expressed in Canadian dollars."
+
+"Correction ID","Correction Date","Correction Note"
+"3969","2025-07-17","On July 17, 2025, data on self-employed labour income in the health industry and related measures, including business sector unit labour cost, were updated to correct for a modelling discrepancy from the first quarter of 2024 to the first quarter of 2025. There were no impacts on other measures, including jobs, hours and labour productivity.",
+
